@@ -1,0 +1,404 @@
+show_idx,show_name,year,n_titles,titles,n_ratings,mean_rating
+0,'Allo 'Allo!,1984.0,3,'Allo 'Allo!: Series 1 | 'Allo 'Allo!: Series 2 | 'Allo 'Allo!: Series 3,548,3.4394768856447686
+1,21 Jump Street,1987.0,3,21 Jump Street: Season 1 | 21 Jump Street: Season 2 | 21 Jump Street: Season 3,1916,3.5026096033402925
+2,227,1985.0,1,227: Season 1,250,3.392
+3,24,2001.0,3,24: Season 1 | 24: Season 2 | 24: Season 3,14829,4.106424348686133
+4,3rd Rock from the Sun,1996.0,2,3rd Rock from the Sun: Season 1 | 3rd Rock from the Sun: Season 2,951,3.6409043112513144
+5,7th Heaven,1996.0,2,7th Heaven: Season 1 | 7th Heaven: Season 2,1773,3.493231810490694
+6,A Touch of Frost,1992.0,7,A Touch of Frost: Season 1 | A Touch of Frost: Season 2 | A Touch of Frost: Season 3 | A Touch of Frost: Season 4 | A Touch of Frost: Season 5 | A Touch of Frost: Season 6,546,3.6093799058084772
+7,Absolutely Fabulous,1992.0,5,Absolutely Fabulous: Series 1 | Absolutely Fabulous: Series 2 | Absolutely Fabulous: Series 3 | Absolutely Fabulous: Series 4 | Absolutely Fabulous: Series 5,8174,3.5530911018677105
+8,Adam-12,1968.0,1,Adam-12: Season 1,159,3.1446540880503147
+9,Adventures of Superman,1952.0,1,Adventures of Superman: Season 1,146,3.6780821917808217
+10,Agatha Christie's Marple,2004.0,1,Agatha Christie's Marple: Series 1,166,3.5542168674698793
+11,Airline,2004.0,1,Airline: Season 1,175,3.4285714285714284
+12,Airwolf,1984.0,1,Airwolf: Season 1,612,3.6437908496732025
+13,Alf,1986.0,2,Alf: Season 1 | Alf: Season 2,1376,3.548328488372093
+14,Alfred Hitchcock Presents,1955.0,1,Alfred Hitchcock Presents: Season 1,348,3.8936781609195403
+15,Alias,2001.0,4,Alias: Season 1 | Alias: Season 2 | Alias: Season 3 | Alias: Season 4,11456,3.9586752211359406
+16,All Creatures Great and Small,1978.0,5,All Creatures Great and Small: Series 1 | All Creatures Great and Small: Series 2 | All Creatures Great and Small: Series 3 | All Creatures Great and Small: Series 4 | All Creatures Great and Small: Series 5,1844,3.597677151120752
+17,All in the Family,1971.0,4,All in the Family: Season 1 | All in the Family: Season 2 | All in the Family: Season 3 | All in the Family: Season 4,3238,3.4809810582664196
+18,American Chopper,2003.0,2,American Chopper: Season 1 | American Chopper: Season 2,511,3.5538160469667317
+19,American Dreams,2002.0,1,American Dreams: Season 1,703,3.5761024182076815
+20,American Family,2002.0,1,American Family: Season 1,150,2.986666666666667
+21,American Gothic,1995.0,1,American Gothic: The Complete Series,163,3.588957055214724
+22,Andromeda,2000.0,5,Andromeda: Season 1 | Andromeda: Season 2 | Andromeda: Season 3 | Andromeda: Season 4 | Andromeda: Season 5,2028,3.302333990795529
+23,Angel,1999.0,5,Angel: Season 1 | Angel: Season 2 | Angel: Season 3 | Angel: Season 4 | Angel: Season 5,9206,3.8651296256064884
+24,Are You Being Served? Again,1992.0,1,Are You Being Served? Again: The Complete Series,590,3.8
+25,Arrested Development,2003.0,2,Arrested Development: Season 1 | Arrested Development: Season 2,10544,4.281344840667678
+26,Art: 21: Art in the 21st Century,2004.0,1,Art: 21: Art in the 21st Century: Seasons 1 and 2,64,3.3125
+27,As Time Goes By,1992.0,8,As Time Goes By: Series 1 and 2 | As Time Goes By: Series 3 | As Time Goes By: Series 4 | As Time Goes By: Series 5 | As Time Goes By: Series 6 | As Time Goes By: Series 7,2478,3.5285099350474654
+28,Ask This Old House,2002.0,1,Ask This Old House: Season 1,124,3.0403225806451615
+29,At Home with the Braithwaites,2000.0,2,At Home with the Braithwaites: Series 1 | At Home with the Braithwaites: Series 2,139,2.870503597122302
+30,Baa Baa Black Sheep,1976.0,1,Baa Baa Black Sheep: Season 1,350,3.7714285714285714
+31,Babylon 5,1994.0,5,Babylon 5: Season 1 | Babylon 5: Season 2 | Babylon 5: Season 3 | Babylon 5: Season 4 | Babylon 5: Season 5,4869,3.5424145957417674
+32,Bad Girls,1999.0,1,Bad Girls: Season 1,75,2.8533333333333335
+33,Ballykissangel,1996.0,3,Ballykissangel: Series 1 | Ballykissangel: Series 2 | Ballykissangel: Series 3,1075,3.6285271317829455
+34,Baretta,1975.0,1,Baretta: Season 1,135,2.7333333333333334
+35,Barney Miller,1975.0,1,Barney Miller: Season 1,634,3.55205047318612
+36,Battlestar Galactica,1978.0,2,Battlestar Galactica: Complete Epic Series | Battlestar Galactica: Season 1,2466,4.076439578264396
+37,Beast Wars Transformers,1996.0,3,Beast Wars Transformers: Season 1 | Beast Wars Transformers: Season 2 | Beast Wars Transformers: Season 3,577,3.4246100519930676
+38,Benny Hill,1969.0,3,Benny Hill: Complete and Unadulterated: The Naughty Early Years: Set 1 | Benny Hill: Complete and Unadulterated: The Naughty Early Years: Set 2 | Benny Hill: Complete and Unadulterated: The Naughty Early Years: Set 3,649,3.413713405238829
+39,Best of MADtv,2005.0,1,"Best of MADtv: Seasons 8, 9 and 10",76,2.9473684210526314
+40,Bewitched,1964.0,2,Bewitched: Season 1 | Bewitched: Season 2,1010,3.847029702970297
+41,Bonanza,1959.0,1,Bonanza: Season 2 Two-Pack,182,3.0
+42,Boomtown,2002.0,1,Boomtown: Season 1,564,3.7606382978723403
+43,Boy Meets Boy,2003.0,1,Boy Meets Boy: Season 1,512,3.02734375
+44,Boy Meets World,1993.0,3,Boy Meets World: Season 1 | Boy Meets World: Season 2 | Boy Meets World: Season 3,2080,3.5267628205128205
+45,Brooklyn South,1997.0,1,Brooklyn South: The Complete Series,89,2.831460674157303
+46,Buck Rogers in the 25th Century,1979.0,1,Buck Rogers in the 25th Century: The Complete Epic Series,870,3.6298850574712644
+47,Buffy the Vampire Slayer,1997.0,7,Buffy the Vampire Slayer: Season 1 | Buffy the Vampire Slayer: Season 2 | Buffy the Vampire Slayer: Season 3 | Buffy the Vampire Slayer: Season 4 | Buffy the Vampire Slayer: Season 5 | Buffy the Vampire Slayer: Season 6,13868,3.744579504717953
+48,CSI,2000.0,4,CSI: Season 1 | CSI: Season 2 | CSI: Season 3 | CSI: Season 4,13365,4.1258698092031425
+49,CSI: Miami,2002.0,2,CSI: Miami: Season 1 | CSI: Miami: Season 2,4679,3.8502885231887154
+50,CSI: New York,2004.0,1,CSI: New York: Season 1,1080,3.9990740740740742
+51,Captain Scarlet,1967.0,1,Captain Scarlet: The Complete Series,242,2.7231404958677685
+52,Carnivale,2003.0,1,Carnivale: Season 1,3213,4.117958294428883
+53,Chappelle's Show,2003.0,2,Chappelle's Show: Season 1 | Chappelle's Show: Season 2,13761,4.1144538914323086
+54,Charlie's Angels,1976.0,2,Charlie's Angels: Season 1 | Charlie's Angels: Season 2,1234,3.0571312803889787
+55,Charmed,1998.0,2,Charmed: Season 1 | Charmed: Season 2,3831,3.862699034194727
+56,Cheers,1982.0,6,Cheers: Season 1 | Cheers: Season 2 | Cheers: Season 3 | Cheers: Season 4 | Cheers: Season 5 | Cheers: Season 6,7060,3.617792728989613
+57,Chef!,1993.0,3,Chef!: Series 1 | Chef!: Series 2 | Chef!: Series 3,197,3.45346869712352
+58,Clarissa Explains It All,1991.0,1,Clarissa Explains It All: Season 1,311,3.57556270096463
+59,Cleopatra 2525,2000.0,1,Cleopatra 2525: The Complete Series,154,2.987012987012987
+60,Cold Feet,1997.0,3,Cold Feet: Season 1 | Cold Feet: Season 2 | Cold Feet: Season 3,256,3.3821614583333335
+61,Columbo,1968.0,3,Columbo: Season 1 | Columbo: Season 2 | Columbo: Season 3,1294,3.5521638330757344
+62,Coupling,2000.0,5,Coupling: Season 1 | Coupling: Season 2 | Coupling: Season 3 | Coupling: Season 4 | Coupling: Season 4: Bonus Material,4913,3.62073749915191
+63,Cracker,1993.0,3,Cracker: Series 1 | Cracker: Series 2 | Cracker: Series 3,1433,3.6773668294952317
+64,Crank Yankers,2002.0,2,Crank Yankers: Season 1: Uncensored | Crank Yankers: Season 2: Vol. 1,815,3.1282208588957054
+65,Creature Comforts,2004.0,1,Creature Comforts: Season 1,170,3.2823529411764705
+66,Crime & Punishment,1979.0,1,Crime & Punishment: The Complete Miniseries,55,2.327272727272727
+67,Crusade,1999.0,1,Crusade: The Complete Series,389,3.390745501285347
+68,Curb Your Enthusiasm,2000.0,4,Curb Your Enthusiasm: Season 1 | Curb Your Enthusiasm: Season 2 | Curb Your Enthusiasm: Season 3 | Curb Your Enthusiasm: Season 4,11720,3.80669795221843
+69,Da Ali G Show,2003.0,2,Da Ali G Show: Season 1 | Da Ali G Show: Season 2,4536,3.7628968253968256
+70,Dallas,1978.0,2,Dallas: Season 3 | Dallas: Seasons 1 & 2,596,3.4991610738255035
+71,Danger Man,1960.0,1,Danger Man: Season 1,153,3.3529411764705883
+72,Danger Mouse,1981.0,2,Danger Mouse: Seasons 1 & 2 | Danger Mouse: Seasons 3 & 4,192,3.3541666666666665
+73,Dark Angel,2000.0,2,Dark Angel: Season 1 | Dark Angel: Season 2,3664,3.66007096069869
+74,Dark Shadows,1967.0,20,Dark Shadows: The Complete Revival Series | Dark Shadows: Vol. 1 | Dark Shadows: Vol. 10 | Dark Shadows: Vol. 11 | Dark Shadows: Vol. 12 | Dark Shadows: Vol. 13,1120,3.065406191982375
+75,Dawson's Creek,1998.0,5,Dawson's Creek: Season 1 | Dawson's Creek: Season 2 | Dawson's Creek: Season 3 | Dawson's Creek: Season 4 | Dawson's Creek: Season 5,5784,3.371712194559705
+76,Dead Like Me,2003.0,2,Dead Like Me: Season 1 | Dead Like Me: Season 2,5292,4.074546485260771
+77,Deadwood,2004.0,1,Deadwood: Season 1,6379,4.137795892773162
+78,Degrassi Junior High,1986.0,3,Degrassi Junior High: Season 1 | Degrassi Junior High: Season 2 | Degrassi Junior High: Season 3,379,3.5734388742304306
+79,Degrassi: The Next Generation,2001.0,1,Degrassi: The Next Generation: Season 1,347,3.6685878962536025
+80,Desperate Housewives,2004.0,1,Desperate Housewives: Season 1,4023,4.22719363658961
+81,Diff'rent Strokes,1978.0,1,Diff'rent Strokes: Season 1,561,3.477718360071301
+82,Dilbert,1999.0,1,Dilbert: The Complete Series,584,3.405821917808219
+83,Dinner for Five,2001.0,1,Dinner for Five: Season 1,852,3.6725352112676055
+84,Dog the Bounty Hunter,2005.0,1,Dog the Bounty Hunter: The Best of Season 1,273,3.4249084249084247
+85,"Doogie Howser, M.D.",1989.0,2,"Doogie Howser, M.D.: Season 1 | Doogie Howser, M.D.: Season 2",991,3.616044399596367
+86,"Dr. Quinn, Medicine Woman",1993.0,6,"Dr. Quinn, Medicine Woman: Season 1 | Dr. Quinn, Medicine Woman: Season 2 | Dr. Quinn, Medicine Woman: Season 3 | Dr. Quinn, Medicine Woman: Season 4 | Dr. Quinn, Medicine Woman: Season 5 | Dr. Quinn, Medicine Woman: Season 6",2106,3.1980610952833177
+87,Dragnet '67,1967.0,1,Dragnet '67: Season 1,133,3.142857142857143
+88,Drawn Together,2004.0,1,Drawn Together: Season 1,610,3.495081967213115
+89,Dream On,1990.0,1,Dream On: Seasons 1 & 2,550,3.3236363636363637
+90,Dynasty,1981.0,1,Dynasty: Season 1,282,3.3865248226950353
+91,ER,1994.0,3,ER: Season 1 | ER: Season 2 | ER: Season 3,7417,3.872252932452474
+92,Earth 2,1994.0,1,Earth 2: The Complete Series,356,3.5702247191011236
+93,Ellen,1994.0,2,Ellen: Season 1 | Ellen: Season 2,793,3.3530895334174025
+94,Emergency!,1972.0,1,Emergency!: Season 1,275,3.418181818181818
+95,Entourage,2004.0,1,Entourage: Season 1,4615,3.9577464788732395
+96,Errol Morris' First Person,2000.0,1,Errol Morris' First Person: The Complete Series,119,3.588235294117647
+97,Everwood,2002.0,1,Everwood: Season 1,1338,3.8310911808669657
+98,Everybody Loves Raymond,1996.0,4,Everybody Loves Raymond: Season 1 | Everybody Loves Raymond: Season 2 | Everybody Loves Raymond: Season 3 | Everybody Loves Raymond: Season 4,3702,3.5524266162434723
+99,Family Business,2003.0,2,Family Business: Season 1 | Family Business: Season 2,993,3.2346424974823766
+100,Family Guy,1999.0,2,Family Guy: Vol. 1: Seasons 1-2 | Family Guy: Vol. 2: Season 3,14644,4.285645998361104
+101,Farscape,1999.0,4,Farscape: Season 1 | Farscape: Season 2 | Farscape: Season 3 | Farscape: Season 4,5543,3.7580431775813334
+102,Fat Actress,2005.0,1,Fat Actress: Season 1,1030,2.82621359223301
+103,Father Ted,1995.0,2,Father Ted: Series 1-2 | Father Ted: Series 3,1321,3.374337623012869
+104,Father of the Pride,2004.0,1,Father of the Pride: The Complete Series,391,3.1943734015345266
+105,Fawlty Towers,1975.0,1,Fawlty Towers: The Complete Set,4815,4.0199376947040495
+106,Felicity,1998.0,4,Felicity: Season 1 | Felicity: Season 2 | Felicity: Season 3 | Felicity: Season 4,4259,3.2930852312749472
+107,Footballers Wives,2002.0,1,Footballers Wives: Season 1,214,3.3551401869158877
+108,Foyle's War,2003.0,1,Foyle's War: Series 1,1425,3.873684210526316
+109,Fraggle Rock,1983.0,1,Fraggle Rock: Season 1,396,4.0606060606060606
+110,Frasier,1993.0,6,Frasier: Season 1 | Frasier: Season 2 | Frasier: Season 3 | Frasier: Season 4 | Frasier: Season 5 | Frasier: Season 6,5831,3.5064254273137827
+111,Freaks & Geeks,2000.0,1,Freaks & Geeks: The Complete Series,5072,4.229692429022082
+112,Friends,1994.0,9,Friends: Season 1 | Friends: Season 2 | Friends: Season 3 | Friends: Season 4 | Friends: Season 5 | Friends: Season 6,21355,3.634556867467193
+113,Full House,1987.0,1,Full House: Season 1,1852,3.546976241900648
+114,G.I. Joe,1983.0,3,G.I. Joe: Season 1: Part 1 | G.I. Joe: Season 1: Part 2 | G.I. Joe: Season 2: Part 1,1423,3.6105645350199107
+115,Gargoyles,1994.0,1,Gargoyles: Season 1,767,3.873533246414602
+116,Gilligan's Island,1964.0,3,Gilligan's Island: Season 1 | Gilligan's Island: Season 2 | Gilligan's Island: Season 3,1873,3.5006228866346327
+117,Gilmore Girls,2000.0,4,Gilmore Girls: Season 1 | Gilmore Girls: Season 2 | Gilmore Girls: Season 3 | Gilmore Girls: Season 4,6411,3.928729267404981
+118,"God, the Devil & Bob",2000.0,1,"God, the Devil & Bob: The Complete Series",231,3.0259740259740258
+119,Good Neighbors,1975.0,2,Good Neighbors: Complete Final Series | Good Neighbors: Complete Series 1-3,605,3.6231404958677684
+120,Good Times,1974.0,5,Good Times: Season 1 | Good Times: Season 2 | Good Times: Season 3 | Good Times: Season 4 | Good Times: Season 5,2433,3.3750239758871077
+121,Green Acres,1965.0,2,Green Acres: Season 1 | Green Acres: Season 2,719,3.3414464534075106
+122,H.R. Pufnstuf,1969.0,1,H.R. Pufnstuf: The Complete Series,270,3.337037037037037
+123,Hamish Macbeth,1995.0,1,Hamish Macbeth: Season 1,59,3.1864406779661016
+124,Happy Days,1974.0,1,Happy Days: Season 1,1303,3.6531082118188793
+125,Harold and the Purple Crayon,2001.0,1,Harold and the Purple Crayon: The Complete Series,70,3.2285714285714286
+126,Harsh Realm,1999.0,1,Harsh Realm: The Complete Series,298,3.1073825503355703
+127,Hart to Hart,1980.0,1,Hart to Hart: Season 1,93,3.086021505376344
+128,Have Gun Will Travel,1957.0,2,Have Gun Will Travel: Season 1 | Have Gun Will Travel: Season 2,387,3.520671834625323
+129,He-Man and the Masters of the Universe,1983.0,1,He-Man and the Masters of the Universe: Season 1: Vol. 1,170,3.6294117647058823
+130,Hercules: The Legendary Journeys,1994.0,6,Hercules: The Legendary Journeys: Season 1 | Hercules: The Legendary Journeys: Season 2 | Hercules: The Legendary Journeys: Season 3 | Hercules: The Legendary Journeys: Season 4 | Hercules: The Legendary Journeys: Season 5 | Hercules: The Legendary Journeys: Season 6,2280,3.4140423976608187
+131,Hetty Wainthropp Investigates,1996.0,2,Hetty Wainthropp Investigates: Series 1 | Hetty Wainthropp Investigates: Series 2,319,3.5172413793103448
+132,Highlander,1992.0,6,Highlander: Season 1 | Highlander: Season 2 | Highlander: Season 3 | Highlander: Season 4 | Highlander: Season 5 | Highlander: Season 6,4074,3.4840533464244805
+133,Highway to Heaven,1984.0,2,Highway to Heaven: Season 1 | Highway to Heaven: Season 2,425,3.503529411764706
+134,Hogan's Heroes,1965.0,2,Hogan's Heroes: Season 1 | Hogan's Heroes: Season 2,1211,3.757638315441784
+135,Home Improvement,1991.0,2,Home Improvement: Season 1 | Home Improvement: Season 2,2792,3.6538323782234956
+136,Home Movies,1999.0,2,Home Movies: Season 1 | Home Movies: Season 2,1509,3.8767395626242545
+137,Homicide: Life on the Street,1993.0,6,Homicide: Life on the Street: Season 3 | Homicide: Life on the Street: Season 4 | Homicide: Life on the Street: Season 5 | Homicide: Life on the Street: Season 6 | Homicide: Life on the Street: Season 7 | Homicide: Life on the Street: Seasons 1 & 2,3867,3.683402292905784
+138,"House, M.D.",2004.0,1,"House, M.D.: Season 1",1004,4.432270916334661
+139,Hunter,1984.0,1,Hunter: Season 1,208,3.264423076923077
+140,I Love Lucy,1951.0,5,I Love Lucy: Season 1 | I Love Lucy: Season 2 | I Love Lucy: Season 3 | I Love Lucy: Season 4 | I Love Lucy: Season 5,4963,3.6219423735643765
+141,In Living Color,1990.0,4,In Living Color: Season 1 | In Living Color: Season 2 | In Living Color: Season 3 | In Living Color: Season 4,5199,3.7132301083541703
+142,Jeeves and Wooster,1990.0,4,Jeeves and Wooster: Season 1 | Jeeves and Wooster: Season 2 | Jeeves and Wooster: Season 3 | Jeeves and Wooster: Season 4,2197,3.616750113791534
+143,Jem & The Holograms,1985.0,2,Jem & The Holograms: Season 3: Part 1 | Jem & The Holograms: Seasons 1 & 2,404,3.5235148514851486
+144,Jeremiah,2002.0,1,Jeremiah: Season 1,734,3.5231607629427795
+145,Joan of Arcadia,2003.0,1,Joan of Arcadia: Season 1,1007,3.920556107249255
+146,Jonny Quest,1964.0,1,Jonny Quest: Season 1,547,3.5850091407678244
+147,Just Shoot Me,1997.0,1,Just Shoot Me: Seasons 1 & 2,744,3.4018817204301075
+148,K Street,2003.0,1,K Street: The Complete Series,175,2.862857142857143
+149,Keen Eddie,2003.0,1,Keen Eddie: The Complete Series,509,3.8133595284872297
+150,Kindred: The Embraced,2000.0,1,Kindred: The Embraced: The Complete Vampire Collection,653,3.2955589586523737
+151,King of the Hill,1997.0,4,King of the Hill: Season 1 | King of the Hill: Season 2 | King of the Hill: Season 3 | King of the Hill: Season 4,4393,3.4561423476743305
+152,Kingdom Hospital,2004.0,1,Kingdom Hospital: The Complete Series,936,3.427350427350427
+153,Knight Rider,1982.0,2,Knight Rider: Season 1 | Knight Rider: Season 2,1829,3.4382176052487696
+154,Knowing Me Knowing You with Alan Partridge,1994.0,1,Knowing Me Knowing You with Alan Partridge: The Complete Series,83,3.216867469879518
+155,Kojak,1973.0,1,Kojak: Season 1,146,2.952054794520548
+156,Kolchak: The Night Stalker,1974.0,1,Kolchak: The Night Stalker: The Complete Series,263,3.7718631178707223
+157,Kung Fu,1972.0,3,Kung Fu: Season 1 | Kung Fu: Season 2 | Kung Fu: Season 3,1074,3.5428305400372437
+158,La Femme Nikita,1997.0,3,La Femme Nikita: Season 1 | La Femme Nikita: Season 2 | La Femme Nikita: Season 3,2177,3.5516766192007347
+159,Laguna Beach,2004.0,1,Laguna Beach: Season 1,854,3.5901639344262297
+160,Land of the Lost,1974.0,3,Land of the Lost: Season 1 | Land of the Lost: Season 2 | Land of the Lost: Season 3,636,3.1865828092243187
+161,Las Vegas,2003.0,2,Las Vegas: Season 1 | Las Vegas: Season 2,2168,3.831411439114391
+162,Lateline,1998.0,1,Lateline: The Complete Series,124,2.653225806451613
+163,Laverne & Shirley,1976.0,1,Laverne & Shirley: Season 1,977,3.5230296827021492
+164,Law & Order,1990.0,4,Law & Order: Season 1 | Law & Order: Season 14 | Law & Order: Season 2 | Law & Order: Season 3,6479,3.966044142614601
+165,Law & Order: Criminal Intent,2001.0,2,Law & Order: Criminal Intent: Season 3 | Law & Order: Criminal Intent: The First Year,3882,3.898634724368882
+166,Law & Order: Special Victims Unit,1999.0,3,Law & Order: Special Victims Unit: The Fifth Year | Law & Order: Special Victims Unit: The First Year | Law & Order: Special Victims Unit: The Second Year,6387,3.996764260737957
+167,Lexx,1998.0,3,Lexx: Series 2 | Lexx: Series 3 | Lexx: Series 4,617,2.706645056726094
+168,Life as We Know It,2004.0,1,Life as We Know It: The Complete Series,172,3.511627906976744
+169,Little Britain,2003.0,1,Little Britain: Series 1,306,3.6176470588235294
+170,Little House on the Prairie,1974.0,9,Little House on the Prairie: Season 1 | Little House on the Prairie: Season 2 | Little House on the Prairie: Season 3 | Little House on the Prairie: Season 4 | Little House on the Prairie: Season 5 | Little House on the Prairie: Season 6,4800,3.384369708994709
+171,Lois & Clark: The New Adventures of Superman,1993.0,1,Lois & Clark: The New Adventures of Superman: Season 1,1063,3.7958607714016934
+172,Lost,2004.0,1,Lost: Season 1,3150,4.667301587301587
+173,Lost in Space,1965.0,5,Lost in Space: Season 1 | Lost in Space: Season 2: Vol. 1 | Lost in Space: Season 2: Vol. 2 | Lost in Space: Season 3: Vol. 1 | Lost in Space: Season 3: Vol. 2,1161,3.271174275050244
+174,MADtv,1995.0,1,MADtv: Season 1,544,3.318014705882353
+175,MASH,1972.0,8,MASH: Season 1 | MASH: Season 2 | MASH: Season 3 | MASH: Season 4 | MASH: Season 5 | MASH: Season 6,9915,3.6870747784741735
+176,MTV: Making the Band 2,2002.0,1,MTV: Making the Band 2: Best of Season 1,144,2.1527777777777777
+177,MTV: Punk'd,2003.0,2,MTV: Punk'd: Season 1 | MTV: Punk'd: Season 2,2980,3.2436241610738255
+178,MacGyver,1985.0,3,MacGyver: Season 1 | MacGyver: Season 2 | MacGyver: Season 3,2392,3.7348104793756964
+179,Mad About You,1992.0,2,Mad About You: Season 1 | Mad About You: Season 2,3789,3.4299287410926365
+180,Magnum P.I.,1980.0,2,Magnum P.I.: Season 1 | Magnum P.I.: Season 2,1624,3.6299261083743843
+181,Mail Call,2002.0,2,Mail Call: The Best of Season 1 | Mail Call: The Best of Season 2,417,3.3093525179856114
+182,Malcolm in the Middle,2000.0,1,Malcolm in the Middle: Season 1,3248,3.6191502463054186
+183,Manchild,2002.0,1,Manchild: The Complete First Season,118,2.7966101694915255
+184,Mapp and Lucia,1985.0,2,Mapp and Lucia: Series 1 | Mapp and Lucia: Series 2,299,2.8327759197324416
+185,Married... with Children,1987.0,4,Married... with Children: Season 1 | Married... with Children: Season 2 | Married... with Children: Season 3 | Married... with Children: Season 4,6042,3.555417632130641
+186,Mary Tyler Moore,1970.0,2,Mary Tyler Moore: Season 1 | Mary Tyler Moore: Season 2,1242,3.6723027375201287
+187,McMillan and Wife,1971.0,1,McMillan and Wife: Season 1,108,2.935185185185185
+188,Men Behaving Badly,1992.0,2,Men Behaving Badly: Series 1 | Men Behaving Badly: Series 2,163,2.625766871165644
+189,Miami Vice,1984.0,1,Miami Vice: Season 1,1152,3.5538194444444446
+190,Michael Moore's The Awful Truth,1999.0,2,Michael Moore's The Awful Truth: Season 1 | Michael Moore's The Awful Truth: Season 2,4684,3.403074295473954
+191,Millennium,1996.0,3,Millennium: Season 1 | Millennium: Season 2 | Millennium: Season 3,1533,3.6319852141769946
+192,Miracles,2003.0,1,Miracles: The Complete Series,201,3.4925373134328357
+193,Monarch of the Glen,2000.0,3,Monarch of the Glen: Series 1 | Monarch of the Glen: Series 2 | Monarch of the Glen: Series 3,1467,3.6139513746875713
+194,Monk,2002.0,3,Monk: Season 1 | Monk: Season 2 | Monk: Season 3,6607,3.9390797638867867
+195,Monster Garage,2002.0,2,Monster Garage: Season 1 | Monster Garage: Season 2,163,3.2177914110429446
+196,Moonlighting,1985.0,1,Moonlighting: Seasons 1 & 2,1608,3.7133084577114426
+197,Mork & Mindy,1978.0,1,Mork & Mindy: Season 1,1450,3.58
+198,Mr. Show,1995.0,4,Mr. Show: Season 1 | Mr. Show: Season 2 | Mr. Show: Season 3 | Mr. Show: Season 4,6041,3.5584064448490866
+199,Murder One,1995.0,1,Murder One: Season 1,373,3.6514745308310994
+200,"Murder, She Wrote",1984.0,1,"Murder, She Wrote: Season 1",553,3.5895117540687163
+201,Murphy Brown,1988.0,1,Murphy Brown: Season 1,889,3.6659167604049494
+202,Mutant X,2001.0,2,Mutant X: Season 1 | Mutant X: Season 2,471,3.3418259023354566
+203,My Favorite Martian,1963.0,1,My Favorite Martian: Season 1,180,3.183333333333333
+204,My Little Pony,1986.0,1,My Little Pony: Season 1,250,3.452
+205,NYPD Blue,1993.0,2,NYPD Blue: Season 1 | NYPD Blue: Season 2,2497,3.540248297957549
+206,Ned and Stacey,1995.0,1,Ned and Stacey: Season 1,127,2.984251968503937
+207,Nero Wolfe,2001.0,2,Nero Wolfe: Season 1 | Nero Wolfe: Season 2,482,3.5850622406639006
+208,Newlyweds: Nick & Jessica,2003.0,2,Newlyweds: Nick & Jessica: Season 1 | Newlyweds: Nick & Jessica: Seasons 2 & 3,1776,3.2927927927927927
+209,Newsradio,1995.0,1,Newsradio: Seasons 1 and 2,1726,4.0231749710312865
+210,Night Court,1984.0,1,Night Court: Season 1,1373,3.7246904588492353
+211,Night Gallery,1970.0,1,Night Gallery: Season 1,563,3.547069271758437
+212,Nip/Tuck,2003.0,2,Nip/Tuck: Season 1 | Nip/Tuck: Season 2,7373,4.052895700528957
+213,North & South,1985.0,1,North & South: The Complete Collection,1345,3.8691449814126395
+214,Northern Exposure,1990.0,3,Northern Exposure: Season 1 | Northern Exposure: Season 2 | Northern Exposure: Season 3,4689,3.794341366318334
+215,Once and Again,1999.0,2,Once and Again: Season 1 | Once and Again: Season 2,1402,3.68830242510699
+216,One Tree Hill,2003.0,2,One Tree Hill: Season 1 | One Tree Hill: Season 2,1620,3.746913580246914
+217,Only Fools and Horses,1981.0,2,Only Fools and Horses: Series 1-3 | Only Fools and Horses: Series 4-5 (Plus Specials),457,2.9781181619256016
+218,Overhaulin',2004.0,1,Overhaulin': Season 1,75,2.8
+219,Oz,1997.0,5,Oz: Season 1 | Oz: Season 2 | Oz: Season 3 | Oz: Season 4 | Oz: Season 5,9180,3.710715323166304
+220,Party of Five,1994.0,1,Party of Five: Season 1,1525,3.7960655737704916
+221,Penn & Teller: Bullsh*t!,2003.0,2,Penn & Teller: Bullsh*t!: Season 1 | Penn & Teller: Bullsh*t!: Season 2,2734,3.7368324798829553
+222,Pimp My Ride,2004.0,1,Pimp My Ride: Season 1,497,3.2877263581488934
+223,Point Pleasant,2005.0,1,Point Pleasant: The Complete Series,128,3.3359375
+224,Popular,1999.0,2,Popular: Season 1 | Popular: Season 2,970,3.5855670103092785
+225,Prehistoric Planet,2002.0,1,Prehistoric Planet: The Complete Dino Dynasty,165,3.084848484848485
+226,Profiler,1996.0,4,Profiler: Season 1 | Profiler: Season 2 | Profiler: Season 3 | Profiler: Season 4,1979,3.4139717028802425
+227,Profit,1996.0,1,Profit: Season 1,144,3.5208333333333335
+228,Project Greenlight,2001.0,2,Project Greenlight: Season 1 | Project Greenlight: Season 2,1042,3.1343570057581576
+229,Punky Brewster,1984.0,2,Punky Brewster: Season 1 | Punky Brewster: Season 2,1203,3.549459684123026
+230,Quantum Leap,1989.0,3,Quantum Leap: Season 1 | Quantum Leap: Season 2 | Quantum Leap: Season 3,6017,3.827405683895629
+231,Queer as Folk,2001.0,4,Queer as Folk: Season 1 | Queer as Folk: Season 2 | Queer as Folk: Season 3 | Queer as Folk: Season 4,7199,3.363788952169283
+232,"Quincy, M.E.",1976.0,1,"Quincy, M.E.: Seasons 1 & 2",311,3.6012861736334405
+233,Reba,2001.0,1,Reba: Season 1,824,3.558252427184466
+234,Red Dwarf,1988.0,10,Red Dwarf: Series 1 | Red Dwarf: Series 1: Bonus Material | Red Dwarf: Series 2 | Red Dwarf: Series 2: Bonus Material | Red Dwarf: Series 3 | Red Dwarf: Series 3: Bonus Material,3627,3.53146736775769
+235,Remington Steele,1982.0,1,Remington Steele: Season 1,507,3.8224852071005917
+236,Ren & Stimpy,1991.0,3,Ren & Stimpy: Season 3 and a Half-ish | Ren & Stimpy: Season 5 and Some More of 4 | Ren & Stimpy: Seasons 1 and 2,3144,3.7462892281594575
+237,Renegade,1992.0,1,Renegade: Season 1,115,2.860869565217391
+238,Reno 911,2003.0,2,Reno 911: Season 1 | Reno 911: Season 2,4354,3.807762976573266
+239,Rescue Me,2004.0,1,Rescue Me: Season 1,1962,4.340978593272172
+240,Resurrection Blvd.,2000.0,1,Resurrection Blvd.: Season 1,129,2.9689922480620154
+241,Rides,2004.0,1,Rides: Season 1,86,2.895348837209302
+242,Rocky & Bullwinkle & Friends,1960.0,3,Rocky & Bullwinkle & Friends: Season 1 | Rocky & Bullwinkle & Friends: Season 2 | Rocky & Bullwinkle & Friends: Season 3,1080,3.5952160493827163
+243,Roseanne,1988.0,1,Roseanne: Season 1,706,3.6997167138810196
+244,Rosemary & Thyme,2003.0,1,Rosemary & Thyme: Series 1,121,3.5867768595041323
+245,Roswell,1999.0,3,Roswell: Season 1 | Roswell: Season 2 | Roswell: Season 3,3032,3.7485158311345645
+246,Rumpole of the Bailey,1978.0,6,Rumpole of the Bailey: Series 1 and 2 | Rumpole of the Bailey: Series 3 | Rumpole of the Bailey: Series 4 | Rumpole of the Bailey: Series 5 | Rumpole of the Bailey: Series 6 | Rumpole of the Bailey: Series 7,569,3.56195079086116
+247,Russell Simmons Presents Def Poetry,2002.0,3,Russell Simmons Presents Def Poetry: Season 1 | Russell Simmons Presents Def Poetry: Season 2 | Russell Simmons Presents Def Poetry: Season 3,438,3.348934550989345
+248,S.W.A.T.,1975.0,1,S.W.A.T.: Season 1,290,3.0620689655172413
+249,Samurai Jack,2001.0,2,Samurai Jack: Season 1 | Samurai Jack: Season 2,1666,3.8340336134453783
+250,Sanford and Son,1972.0,6,Sanford and Son: Season 1 | Sanford and Son: Season 2 | Sanford and Son: Season 3 | Sanford and Son: Season 4 | Sanford and Son: Season 5 | Sanford and Son: Season 6,2633,3.4196417268008608
+251,Sapphire and Steel,1979.0,1,Sapphire and Steel: The Complete Series,113,2.601769911504425
+252,Saved by the Bell,1989.0,4,Saved by the Bell: Season 1 | Saved by the Bell: Season 2 | Saved by the Bell: Season 5 | Saved by the Bell: Seasons 3 & 4,3784,3.3364385130373506
+253,Saved by the Bell: The College Years,1993.0,1,Saved by the Bell: The College Years: Season 1,1135,3.541850220264317
+254,Saved by the Bell: The New Class,1993.0,4,Saved by the Bell: The New Class: Season 1 | Saved by the Bell: The New Class: Season 2 | Saved by the Bell: The New Class: Season 3 | Saved by the Bell: The New Class: Season 4,260,2.7259615384615383
+255,Scooby-Doo Where Are You?,1969.0,1,Scooby-Doo Where Are You?: Seasons 1 & 2,1642,3.8574908647990256
+256,Scrubs,2001.0,1,Scrubs: Season 1,6555,4.224713958810069
+257,Sealab 2021,2001.0,3,Sealab 2021: Season 1 | Sealab 2021: Season 2 | Sealab 2021: Season 3,3128,3.874627024722933
+258,Second Sight,1999.0,2,Second Sight: Series 1 | Second Sight: Series 2,1181,3.6765453005927182
+259,Seinfeld,1989.0,3,Seinfeld: Season 3 | Seinfeld: Season 4 | Seinfeld: Seasons 1 & 2,10147,4.248924148352551
+260,Sex and the City,1998.0,7,Sex and the City: Season 1 | Sex and the City: Season 2 | Sex and the City: Season 3 | Sex and the City: Season 4 | Sex and the City: Season 5 | Sex and the City: Season 6: Part 1,23693,3.76468526970996
+261,Silk Stalkings,1991.0,3,Silk Stalkings: Season 1 | Silk Stalkings: Season 2 | Silk Stalkings: Season 3,525,3.431746031746032
+262,Sister Wendy,1992.0,1,Sister Wendy: The Complete Collection,322,3.3819875776397517
+263,Six Feet Under,2001.0,4,Six Feet Under: Season 1 | Six Feet Under: Season 2 | Six Feet Under: Season 3 | Six Feet Under: Season 4,17095,4.121239153748659
+264,Sledge Hammer!,1986.0,2,Sledge Hammer!: Season 1 | Sledge Hammer!: Season 2,515,3.245631067961165
+265,Sliders,1995.0,2,Sliders: Season 3 | Sliders: Seasons 1 and 2,2228,3.783213644524237
+266,Smallville,2001.0,4,Smallville: Season 1 | Smallville: Season 2 | Smallville: Season 3 | Smallville: Season 4,8150,3.8324642126789366
+267,Soap,1977.0,4,Soap: Season 1 | Soap: Season 2 | Soap: Season 3 | Soap: Season 4,2505,3.6130738522954093
+268,Soul Food,2000.0,1,Soul Food: Season 1,1662,3.3664259927797833
+269,South Park,1997.0,6,South Park: Season 1 | South Park: Season 2 | South Park: Season 3 | South Park: Season 4 | South Park: Season 5 | South Park: Season 6,16290,3.885346838551259
+270,Spider-Man: The New Animated Series,2003.0,1,Spider-Man: The New Animated Series: Season 1,1417,3.6316160903316868
+271,SpongeBob SquarePants,1999.0,3,SpongeBob SquarePants: Season 1 | SpongeBob SquarePants: Season 2 | SpongeBob SquarePants: Season 3,2716,3.837322042218949
+272,Star Trek: Deep Space Nine,1993.0,7,Star Trek: Deep Space Nine: Season 1 | Star Trek: Deep Space Nine: Season 2 | Star Trek: Deep Space Nine: Season 3 | Star Trek: Deep Space Nine: Season 4 | Star Trek: Deep Space Nine: Season 5 | Star Trek: Deep Space Nine: Season 6,6866,3.55504868711248
+273,Star Trek: Enterprise,2001.0,3,Star Trek: Enterprise: Season 1 | Star Trek: Enterprise: Season 2 | Star Trek: Enterprise: Season 3,3545,3.944945933239304
+274,Star Trek: The Next Generation,1987.0,7,Star Trek: The Next Generation: Season 1 | Star Trek: The Next Generation: Season 2 | Star Trek: The Next Generation: Season 3 | Star Trek: The Next Generation: Season 4 | Star Trek: The Next Generation: Season 5 | Star Trek: The Next Generation: Season 6,12277,3.718273038628174
+275,Star Trek: Voyager,1995.0,7,Star Trek: Voyager: Season 1 | Star Trek: Voyager: Season 2 | Star Trek: Voyager: Season 3 | Star Trek: Voyager: Season 4 | Star Trek: Voyager: Season 5 | Star Trek: Voyager: Season 6,6549,3.555815500730755
+276,Stargate SG-1,1997.0,8,Stargate SG-1: Season 1 | Stargate SG-1: Season 2 | Stargate SG-1: Season 3 | Stargate SG-1: Season 4 | Stargate SG-1: Season 5 | Stargate SG-1: Season 6,9356,3.5865001323316847
+277,Starsky & Hutch,1975.0,3,Starsky & Hutch: Season 1 | Starsky & Hutch: Season 2 | Starsky & Hutch: Season 3,705,3.2607565011820334
+278,Stingray,1963.0,1,Stingray: The Complete Series,111,2.5765765765765765
+279,Strangers with Candy,1999.0,3,Strangers with Candy: Season 1 | Strangers with Candy: Season 2 | Strangers with Candy: Season 3,3495,3.3758702908917497
+280,Stripperella,2003.0,1,Stripperella: Season 1 (Uncensored),271,2.870848708487085
+281,Supercar,1960.0,1,Supercar: The Complete Series,76,2.539473684210526
+282,Survivor,2000.0,3,Survivor: Season 1: Borneo | Survivor: Season 1: The Greatest and Most Outrageous Moments | Survivor: Season 2: The Australian Outback,2224,3.171088129496403
+283,Sweet Valley High,1994.0,1,Sweet Valley High: Season 1,160,2.64375
+284,T.J. Hooker,1982.0,1,T.J. Hooker: Seasons 1 & 2,86,2.8488372093023258
+285,Taboo,2002.0,1,Taboo: Season 1,130,2.8615384615384616
+286,Tales from the Crypt,1989.0,2,Tales from the Crypt: Season 1 | Tales from the Crypt: Season 2,1159,3.6924072476272647
+287,Taxi,1978.0,3,Taxi: Season 1 | Taxi: Season 2 | Taxi: Season 3,1252,3.5489882854100103
+288,Teen Titans,2003.0,2,Teen Titans: Season 1 | Teen Titans: Season 2,639,3.956964006259781
+289,That '70s Show,1998.0,2,That '70s Show: Season 1 | That '70s Show: Season 2,5375,3.881860465116279
+290,The 4400,2004.0,1,The 4400: Season 1,3516,4.07707622298066
+291,The A-Team,1983.0,2,The A-Team: Season 1 | The A-Team: Season 2,2184,3.6233974358974357
+292,The Adventures of Pete & Pete,1993.0,1,The Adventures of Pete & Pete: Season 1,748,3.7566844919786098
+293,The Amazing Race,2001.0,1,The Amazing Race: Season 1,585,4.035897435897436
+294,The Andy Griffith Show,1960.0,3,The Andy Griffith Show: Season 1 | The Andy Griffith Show: Season 2 | The Andy Griffith Show: Season 3,1714,3.6696810579541035
+295,The Anna Nicole Show,2002.0,1,The Anna Nicole Show: Season 1,241,2.340248962655602
+296,The Apprentice,2004.0,1,The Apprentice: Season 1,1085,3.4608294930875574
+297,The Batman,2004.0,1,The Batman: Season 1,161,3.3167701863354035
+298,The Bernie Mac Show,2001.0,1,The Bernie Mac Show: Season 1,1084,3.632841328413284
+299,The Bob Newhart Show,1972.0,2,The Bob Newhart Show: Season 1 | The Bob Newhart Show: Season 2,727,3.718019257221458
+300,The Brady Bunch,1969.0,3,The Brady Bunch: Season 1 | The Brady Bunch: Season 2 | The Brady Bunch: Season 3,1337,3.5351533283470458
+301,The Challenge of the Superfriends,1978.0,2,The Challenge of the Superfriends: Season 1 | The Challenge of the Superfriends: Season 2,630,3.6182539682539683
+302,The Commish,1991.0,2,The Commish: Season 1 | The Commish: Season 2,281,3.092526690391459
+303,The Cosby Show,1984.0,1,The Cosby Show: Season 1,2010,3.969651741293532
+304,The Critic,1994.0,1,The Critic: The Complete Series,1882,3.6524973432518597
+305,The Dame Edna Experience,1987.0,2,The Dame Edna Experience: Series 1 | The Dame Edna Experience: Series 2,263,2.6901140684410647
+306,The Dead Zone,2002.0,3,The Dead Zone: Season 1 | The Dead Zone: Season 2 | The Dead Zone: Season 3,4034,3.7904478598578746
+307,The Dick Van Dyke Show,1961.0,5,The Dick Van Dyke Show: Season 1 | The Dick Van Dyke Show: Season 2 | The Dick Van Dyke Show: Season 3 | The Dick Van Dyke Show: Season 4 | The Dick Van Dyke Show: Season 5,2289,3.567933595456531
+308,The Doris Day Show,1968.0,1,The Doris Day Show: Season 1,68,2.485294117647059
+309,The Dukes of Hazzard,1979.0,4,The Dukes of Hazzard: Season 1 | The Dukes of Hazzard: Season 2 | The Dukes of Hazzard: Season 3 | The Dukes of Hazzard: Season 4,2546,3.5048769311338046
+310,The Flintstones,1960.0,3,The Flintstones: Season 1 | The Flintstones: Season 2 | The Flintstones: Season 3,1826,3.728550565899963
+311,The Forsyte Saga,2002.0,2,The Forsyte Saga: Series 1 | The Forsyte Saga: Series 2,1349,3.7746478873239435
+312,The Fresh Prince of Bel Air,1990.0,2,The Fresh Prince of Bel Air: Season 1 | The Fresh Prince of Bel Air: Season 2,2913,3.768451767936835
+313,The Golden Girls,1985.0,2,The Golden Girls: Season 1 | The Golden Girls: Season 2,3002,3.676215856095936
+314,The Greatest American Hero,1981.0,3,The Greatest American Hero: Season 1 | The Greatest American Hero: Season 2 | The Greatest American Hero: Season 3,1412,3.534112370160529
+315,The Hardy Boys Nancy Drew Mysteries,1977.0,1,The Hardy Boys Nancy Drew Mysteries: Season 1,344,3.1656976744186047
+316,The House of Eliott,1991.0,1,The House of Eliott: Series 1,83,3.8674698795180724
+317,The Irish R.M.,1982.0,1,The Irish R.M.: Series 1,132,2.977272727272727
+318,The Jacques Cousteau Odyssey,1977.0,1,The Jacques Cousteau Odyssey: The Complete Series,56,2.7857142857142856
+319,The Jamie Foxx Show,1996.0,1,The Jamie Foxx Show: Season 1,421,3.5843230403800477
+320,The Jamie Kennedy Experiment,2002.0,3,The Jamie Kennedy Experiment: Season 1 | The Jamie Kennedy Experiment: Season 2 | The Jamie Kennedy Experiment: Season 3,832,3.017828525641026
+321,The Jeff Foxworthy Show,1995.0,1,The Jeff Foxworthy Show: Season 1,371,3.293800539083558
+322,The Jeffersons,1975.0,4,The Jeffersons: Season 1 | The Jeffersons: Season 2 | The Jeffersons: Season 3 | The Jeffersons: Season 4,1898,3.541491043203372
+323,The Jetsons,1962.0,1,The Jetsons: Season 1,1324,3.819486404833837
+324,The Job,2001.0,1,The Job: The Complete Series,623,3.7191011235955056
+325,The Joe Schmo Show: Uncensored,2003.0,1,The Joe Schmo Show: Uncensored: Season 1,558,3.390681003584229
+326,The Kids in the Hall,1989.0,3,The Kids in the Hall: Season 1 | The Kids in the Hall: Season 2 | The Kids in the Hall: Season 3,4812,3.9296896647270714
+327,The King of Queens,1998.0,4,The King of Queens: Season 1 | The King of Queens: Season 2 | The King of Queens: Season 3 | The King of Queens: Season 4,3345,3.4815645241654214
+328,The L Word,2004.0,2,The L Word: Season 1 | The L Word: Season 2,3199,3.796342607064708
+329,The Larry Sanders Show,1992.0,1,The Larry Sanders Show: Season 1,2454,3.6010594947025263
+330,The League of Gentlemen,1999.0,3,The League of Gentlemen: Series 1 | The League of Gentlemen: Series 2 | The League of Gentlemen: Series 3,704,3.163589015151515
+331,The Lone Gunmen,2001.0,1,The Lone Gunmen: The Complete Series,402,3.527363184079602
+332,The Lost World,1999.0,2,The Lost World: Season 1 | The Lost World: Season 2,228,3.0285087719298245
+333,The Man Show,1999.0,4,The Man Show: Season 1: Vol. 1 | The Man Show: Season 1: Vol. 2 | The Man Show: Season 2 | The Man Show: Season 3,2777,3.1286760292882008
+334,The Mind of the Married Man,2001.0,1,The Mind of the Married Man: Season 1,100,2.94
+335,The Mole,2001.0,1,The Mole: Season 1,216,3.412037037037037
+336,The Monkees,1966.0,2,The Monkees: Season 1 | The Monkees: Season 2,910,3.265934065934066
+337,The Munsters,1964.0,2,The Munsters: Season 1 | The Munsters: Season 2,956,3.649058577405858
+338,The Muppet Show,1976.0,1,The Muppet Show: Season 1,1593,4.2310106716886375
+339,The Nanny,1993.0,1,The Nanny: Season 1,322,3.562111801242236
+340,The New Avengers,1976.0,2,The New Avengers: Season 1 | The New Avengers: Season 2,180,2.8055555555555554
+341,The Newsroom,1996.0,1,The Newsroom: The Complete Series,74,2.7567567567567566
+342,The O.C.,2003.0,2,The O.C.: Season 1 | The O.C.: Season 2,3778,3.974060349391212
+343,The Office,2001.0,4,The Office: Season 1 | The Office: Series 1 | The Office: Series 1: Bonus Material | The Office: Series 2,12197,3.8531537809843948
+344,The Osbournes,2002.0,3,The Osbournes: Season 1 (Uncensored) | The Osbournes: Season 2 (Uncensored) | The Osbournes: Season 2 1/2,3072,3.1233723958333335
+345,The Outer Limits: The Original Series,1963.0,2,The Outer Limits: The Original Series: Season 1 | The Outer Limits: The Original Series: Season 2,1294,3.391808346213292
+346,The Outsiders,1983.0,1,The Outsiders: The Complete Novel (Extended Edition),503,3.94831013916501
+347,The Partridge Family,1970.0,1,The Partridge Family: Season 1,240,3.2333333333333334
+348,The Pretender,1996.0,2,The Pretender: Season 1 | The Pretender: Season 2,1590,3.877044025157233
+349,The Real World: New York,1992.0,1,The Real World: New York: Season 1,625,3.3184
+350,The Shield,2002.0,3,The Shield: Season 1 | The Shield: Season 2 | The Shield: Season 3,6887,3.979647645322104
+351,The Simple Life,2003.0,2,The Simple Life: Season 1 | The Simple Life: Season 2,1848,2.711038961038961
+352,The Simpsons,1989.0,6,The Simpsons: Season 1 | The Simpsons: Season 2 | The Simpsons: Season 3 | The Simpsons: Season 4 | The Simpsons: Season 5 | The Simpsons: Season 6,20716,4.157221471326511
+353,The Sopranos,1999.0,5,The Sopranos: Season 1 | The Sopranos: Season 2 | The Sopranos: Season 3 | The Sopranos: Season 4 | The Sopranos: Season 5,22208,4.199266030259366
+354,The Thin Blue Line,1995.0,1,The Thin Blue Line: The Complete Lineup,558,3.682795698924731
+355,The Twilight Zone,1960.0,44,The Twilight Zone: Season 1 | The Twilight Zone: Vol. 1 | The Twilight Zone: Vol. 10 | The Twilight Zone: Vol. 11 | The Twilight Zone: Vol. 12 | The Twilight Zone: Vol. 13,10683,3.397422741950035
+356,The Twilight Zone: The 80s,1985.0,1,The Twilight Zone: The 80s: Season 1,475,3.6210526315789475
+357,The Vicar of Dibley,1994.0,3,The Vicar of Dibley: Series 1 | The Vicar of Dibley: Series 2 and Specials | The Vicar of Dibley: Series 3,2115,3.695193065405831
+358,The Waltons,1972.0,2,The Waltons: Season 1 | The Waltons: Season 2,778,3.577763496143959
+359,The Wayans Bros.,1995.0,1,The Wayans Bros.: Season 1,348,3.6350574712643677
+360,The West Wing,1999.0,4,The West Wing: Season 1 | The West Wing: Season 2 | The West Wing: Season 3 | The West Wing: Season 4,7498,3.9534987107673154
+361,The Wire,2003.0,2,The Wire: Season 1 | The Wire: Season 2,4155,3.900361010830325
+362,The X-Files,1996.0,9,The X-Files: Season 1 | The X-Files: Season 2 | The X-Files: Season 3 | The X-Files: Season 4 | The X-Files: Season 5 | The X-Files: Season 6,14113,3.7709417130890244
+363,Three's Company,1977.0,4,Three's Company: Season 1 | Three's Company: Season 2 | Three's Company: Season 3 | Three's Company: Season 4,3090,3.3585760517799352
+364,Thundercats,1985.0,1,Thundercats: Season 1: Vol. 1,707,4.048090523338048
+365,Tilt,2005.0,1,Tilt: Season 1,247,3.3562753036437245
+366,Titus,2000.0,1,Titus: Seasons 1 & 2,388,3.463917525773196
+367,To the Manor Born,1979.0,1,To the Manor Born: The Complete Series,587,3.8296422487223167
+368,Too Close for Comfort,1980.0,1,Too Close for Comfort: Season 1,164,2.902439024390244
+369,Top Cat,1961.0,1,Top Cat: The Complete Series,64,3.203125
+370,Touched by an Angel,1994.0,2,Touched by an Angel: Season 1 | Touched by an Angel: Season 2,995,3.578391959798995
+371,Touching Evil,1997.0,3,Touching Evil: Series 1 | Touching Evil: Series 2 | Touching Evil: Series 3,845,3.808284023668639
+372,Tour of Duty,1987.0,3,Tour of Duty: Season 1 | Tour of Duty: Season 2 | Tour of Duty: Season 3,374,3.485294117647059
+373,Trailer Park Boys,2001.0,3,Trailer Park Boys: Season 3 | Trailer Park Boys: Season 4 | Trailer Park Boys: Seasons 1 & 2,60,4.433333333333334
+374,Transformers,1984.0,4,Transformers: Season 1 | Transformers: Season 2: Part I | Transformers: Season 3: Part 1 | Transformers: Season 3: Part 2/Season 4,2221,3.561196157886838
+375,Tripping the Rift,2004.0,1,Tripping the Rift: Season 1,79,3.949367088607595
+376,Tru Calling,2003.0,1,Tru Calling: Season 1,1796,3.8062360801781736
+377,Twin Peaks,1990.0,1,Twin Peaks: Season 1,5810,4.081067125645439
+378,Two's Company,1975.0,1,Two's Company: Series 1,82,2.926829268292683
+379,Undeclared,2001.0,1,Undeclared: The Complete Series,739,3.935047361299053
+380,Unscripted,2005.0,1,Unscripted: The Complete Series,133,2.9849624060150375
+381,Upright Citizens Brigade,1998.0,1,Upright Citizens Brigade: Season 1,1111,3.7533753375337535
+382,"Upstairs, Downstairs",1971.0,5,"Upstairs, Downstairs: Season 1 | Upstairs, Downstairs: Season 2 | Upstairs, Downstairs: Season 3 | Upstairs, Downstairs: Season 4 | Upstairs, Downstairs: Season 5",2478,3.460566316922249
+383,V,1983.0,1,V: The Complete TV Series,2073,3.890014471780029
+384,Veronica Mars,2004.0,1,Veronica Mars: Season 1,919,4.540805223068553
+385,Viva La Bam,2003.0,2,Viva La Bam: Season 1 | Viva La Bam: Seasons 2 and 3,2053,3.4481246955674623
+386,Wacky Races,2004.0,1,Wacky Races: The Complete Series,99,3.0707070707070705
+387,Wanted: Dead or Alive,1958.0,1,Wanted: Dead or Alive: Season 1,124,3.1693548387096775
+388,What's Happening!!,1976.0,3,What's Happening!!: Season 1 | What's Happening!!: Season 2 | What's Happening!!: Season 3,1089,3.5004591368227733
+389,Who's the Boss?,1984.0,1,Who's the Boss?: Season 1,1160,3.431896551724138
+390,Wildboyz,2003.0,2,Wildboyz: Season 1 | Wildboyz: Season 2,757,3.4801849405548215
+391,Will & Grace,1998.0,4,Will & Grace: Season 1 | Will & Grace: Season 2 | Will & Grace: Season 3 | Will & Grace: Season 4,9108,3.736294100424535
+392,Wire in the Blood,2004.0,1,Wire in the Blood: Season 2,542,3.904059040590406
+393,Wiseguy,1987.0,2,Wiseguy: Season 1: Part 1 | Wiseguy: Season 1: Part 2,622,3.319935691318328
+394,Without a Trace,2002.0,1,Without a Trace: Season 1,1724,3.9443155452436196
+395,Wodehouse Playhouse,1975.0,2,Wodehouse Playhouse: Series 1 | Wodehouse Playhouse: Series 2,261,2.8697318007662833
+396,Wonder Woman,1976.0,3,Wonder Woman: Season 1 | Wonder Woman: Season 2 | Wonder Woman: Season 3,1534,3.4791395045632334
+397,Wonderfalls,2004.0,1,Wonderfalls: The Complete Series,2418,4.056658395368073
+398,World Poker Tour,2003.0,2,World Poker Tour: Season 1 | World Poker Tour: Season 2,146,3.1335616438356166
+399,X-Men: Evolution,2000.0,2,X-Men: Evolution: Season 1 | X-Men: Evolution: Season 2,1884,3.592887473460722
+400,Xena: Warrior Princess,1995.0,6,Xena: Warrior Princess: Season 1 | Xena: Warrior Princess: Season 2 | Xena: Warrior Princess: Season 3 | Xena: Warrior Princess: Season 4 | Xena: Warrior Princess: Season 5 | Xena: Warrior Princess: Season 6,3484,3.3159825870646764
+401,"Yes, Minister",1980.0,1,"Yes, Minister: Complete Collection",757,3.7331571994715986
+402,"Yes, Prime Minister",1986.0,1,"Yes, Prime Minister: The Complete Collection",695,3.772661870503597
