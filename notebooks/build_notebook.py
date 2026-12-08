@@ -70,7 +70,7 @@ nb.cells = [
     code("display(Image(F / 'groups.png'))"),
     md("## 8. Claude Haiku 5.5 vs. ClubRec\nSame clubs, same metrics. Prompt designs: **app** (production prompt, "
        "free text), **catalog** (must pick from the 403 shows), **hybrid** (ClubRec proposes 30, Claude re-ranks + explains)."),
-    code("c = j('claude_eval.json')\nprint('clubs:', c['n_clubs'], '| usage:', json.dumps(c['usage']))\n"
+    code("c = j('claude_eval.json')\nprint('clubs:', c['n_clubs'], '| totals:', json.dumps(c['totals_all_responses']))\n"
          "pd.DataFrame(c['overall']).set_index('system').sort_values('member_hit', ascending=False)"),
     code("pd.DataFrame(c['by_kind']).pivot(index='system', columns='kind', values=['member_hit','misery'])"),
     code("display(Image(F / 'claude_comparison.png'))\nfor ex in c['examples'][:2]: print(json.dumps(ex, indent=1))"),

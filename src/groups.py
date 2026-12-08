@@ -16,13 +16,14 @@ Group metrics on held-out test ratings (per club, then averaged):
 - all-satisfied@10:    1 if every member has a hit (strict fairness)
 - misery@10:           fraction of clubs whose top 10 includes a show some member rated <= 2 stars
 
-    python src/groups.py
+    python src/groups.py               # reuses results/clubs.json; add --new-clubs to rebuild it
 
 AI attribution: written with Claude Code (Claude Opus 5.5). See ATTRIBUTION.md.
 """
 from __future__ import annotations
 
 import json
+import sys
 from typing import Callable
 
 import numpy as np
@@ -164,8 +165,14 @@ def individual_reference(ds: Dataset, clubs: list[dict], scorer) -> pd.DataFrame
 def main():
     ds = load()
     model = load_clubrec(ds)
-    clubs = make_clubs(ds, model)
-    (ROOT / "results" / "clubs.json").write_text(json.dumps(clubs))
+    # The club roster is canonical once created (results/clubs.json, committed), so every evaluation and the
+    # Claude response cache refer to exactly the same clubs. Pass --new-clubs to regenerate it.
+    path = ROOT / "results" / "clubs.json"
+    if path.exists() and "--new-clubs" not in sys.argv:
+        clubs = json.loads(path.read_text())
+    else:
+        clubs = make_clubs(ds, model)
+        path.write_text(json.dumps(clubs))
     R = ds.matrix(("train",))
     pop, knn = Popularity().fit(R), ItemKNN().fit(R)
     scorers = {"ClubRec": clubrec_scorer(model), "Item-kNN": knn.score, "Popularity": pop.score}

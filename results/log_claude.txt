@@ -2,8 +2,8 @@
 system                                                                                                                                                              
 Claude: app                0.1082       0.0482         0.0000  0.0083        0.0710   4.9417            0.495           0.0083         1.0000    0.0026      18.1271
 Claude: catalog            0.2118       0.0747         0.0083  0.0333        0.0703   9.9500            1.000           0.0500         1.0000    0.0018      12.4082
-Claude: hybrid             0.2207       0.0900         0.0083  0.0250        0.1017   9.9917            1.000           0.0000         0.9882    0.0017       9.6737
-ClubRec: average           0.2051       0.0809         0.0000  0.0333        0.0674  10.0000            1.000           0.0000            NaN    0.0000          NaN
+Claude: hybrid             0.2190       0.0898         0.0083  0.0250        0.1007  10.0000            1.000           0.0000         0.9875    0.0017       9.6781
+ClubRec: average           0.2051       0.0808         0.0000  0.0333        0.0657  10.0000            1.000           0.0000            NaN    0.0000          NaN
 ClubRec: least misery      0.1732       0.0703         0.0000  0.0417        0.0669  10.0000            1.000           0.0000            NaN    0.0000          NaN
 Item-kNN: average          0.1635       0.0688         0.0000  0.0167        0.0803  10.0000            1.000           0.0000            NaN    0.0000          NaN
 Popularity                 0.2131       0.0810         0.0083  0.0250        0.0908  10.0000            1.000           0.0000            NaN    0.0000          NaN
@@ -11,19 +11,21 @@ Popularity                 0.2131       0.0810         0.0083  0.0250        0.0
 kind        system                                                               
 like-minded Claude: app                0.1108       0.0488         0.0000  0.0167
             Claude: catalog            0.2036       0.0776         0.0000  0.0333
-            Claude: hybrid             0.2336       0.1046         0.0000  0.0333
+            Claude: hybrid             0.2303       0.1046         0.0000  0.0333
             ClubRec: average           0.2158       0.0971         0.0000  0.0333
             ClubRec: least misery      0.1817       0.0784         0.0000  0.0500
             Item-kNN: average          0.1408       0.0689         0.0000  0.0167
             Popularity                 0.2169       0.0850         0.0000  0.0167
 random      Claude: app                0.1056       0.0475         0.0000  0.0000
             Claude: catalog            0.2200       0.0718         0.0167  0.0333
-            Claude: hybrid             0.2078       0.0755         0.0167  0.0167
-            ClubRec: average           0.1944       0.0647         0.0000  0.0333
+            Claude: hybrid             0.2078       0.0751         0.0167  0.0167
+            ClubRec: average           0.1944       0.0644         0.0000  0.0333
             ClubRec: least misery      0.1647       0.0622         0.0000  0.0333
             Item-kNN: average          0.1861       0.0687         0.0000  0.0167
             Popularity                 0.2092       0.0770         0.0167  0.0333
-Claude usage: {"calls": 360, "cache_hits": 0, "errors": 0, "input_tokens": 1649755, "output_tokens": 1116802, "cache_read_input_tokens": 665284, "cache_creation_input_tokens": 11276, "cost_usd": 0.7314388399999996}
+Claude usage this run: {"calls": 0, "cache_hits": 360, "errors": 0, "input_tokens": 0, "output_tokens": 0, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "cost_usd": 0.0}
+All responses (incl. cached): {"responses": 360, "cost_usd": 0.7316919399999999, "mean_latency_sec": 13.404472222222223}
+pruned 24 unused cache files
 {
  "ci": {
   "Claude: app": {
@@ -37,9 +39,9 @@ Claude usage: {"calls": 360, "cache_hits": 0, "errors": 0, "input_tokens": 16497
    "ci_high": 0.24805555555555556
   },
   "Claude: hybrid": {
-   "member_hit": 0.22069444444444442,
-   "ci_low": 0.18249652777777778,
-   "ci_high": 0.26028472222222215
+   "member_hit": 0.21902777777777777,
+   "ci_low": 0.17985069444444443,
+   "ci_high": 0.25875694444444436
   },
   "ClubRec: average": {
    "member_hit": 0.2051388888888889,
@@ -72,8 +74,8 @@ Claude usage: {"calls": 360, "cache_hits": 0, "errors": 0, "input_tokens": 16497
    "p_value": 0.0624
   },
   "Claude: hybrid": {
-   "diff_vs_clubrec_lm": 0.047499999999999994,
-   "p_value": 0.0064
+   "diff_vs_clubrec_lm": 0.04583333333333333,
+   "p_value": 0.0088
   },
   "ClubRec: average": {
    "diff_vs_clubrec_lm": 0.03194444444444444,

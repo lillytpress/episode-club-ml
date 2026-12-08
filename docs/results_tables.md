@@ -8,7 +8,7 @@
 | SVD-MF | 1.039 | 0.804 | 0.024 | 0.148 | 0.088 | 0.219 | 0.583 |
 | ClubRec, full (MLP + side features) | 1.108 | 0.807 | 0.038 | 0.254 | 0.146 | 0.339 | 0.983 |
 | **ClubRec, selected (no_mlp_branch)** | 1.046 | 0.819 | **0.039** | **0.263** | **0.153** | **0.351** | 0.968 |
-| ClubRec, rating-optimal (T1_d64_bpr0.5_l2.05) | **1.024** | **0.772** | 0.031 | 0.207 | 0.119 | 0.279 | 0.452 |
+| ClubRec, rating-optimal (T1_d64_bpr0.5_l2.05) | **1.021** | **0.775** | 0.031 | 0.211 | 0.120 | 0.283 | 0.417 |
 
 ### Hyperparameter tuning (round 2, two-head; selected on val NDCG@10)
 
@@ -55,10 +55,10 @@ hit = share of members with ≥ 1 loved show in the club's top 10; misery = shar
 |  | hit (like-minded) | hit (random) | ndcg (like-minded) | ndcg (random) | misery (like-minded) | misery (random) |
 |---|---|---|---|---|---|---|
 | Popularity · average | 0.194 | 0.196 | 0.084 | 0.080 | 0.043 | 0.052 |
-| ClubRec (personal lists) · individual | 0.182 | 0.206 | 0.069 | 0.073 | — | — |
 | ClubRec · borda | 0.181 | 0.183 | 0.071 | 0.066 | 0.035 | 0.065 |
-| ClubRec · average | 0.178 | 0.180 | 0.071 | 0.065 | 0.045 | 0.072 |
-| ClubRec · least misery | 0.167 | 0.169 | 0.067 | 0.065 | 0.045 | 0.068 |
+| ClubRec (personal lists) · individual | 0.180 | 0.208 | 0.069 | 0.073 | — | — |
+| ClubRec · average | 0.178 | 0.179 | 0.071 | 0.065 | 0.045 | 0.072 |
+| ClubRec · least misery | 0.167 | 0.169 | 0.066 | 0.064 | 0.045 | 0.068 |
 | Item-kNN · average | 0.149 | 0.159 | 0.066 | 0.062 | 0.022 | 0.052 |
 | Item-kNN · borda | 0.115 | 0.138 | 0.049 | 0.051 | 0.015 | 0.052 |
 | Item-kNN · least misery | 0.106 | 0.120 | 0.041 | 0.048 | 0.020 | 0.043 |
@@ -67,15 +67,15 @@ hit = share of members with ≥ 1 loved show in the club's top 10; misery = shar
 
 |  | hit@10 ↑ | NDCG@10 ↑ | hit@3 ↑ | misery@10 ↓ | in catalog | valid picks | grounded reasons | $/club | latency s |
 |---|---|---|---|---|---|---|---|---|---|
-| Claude: hybrid | **0.221** | **0.090** | **0.102** | 0.025 | 1.000 | 9.992 | 0.988 | 0.002 | 9.674 |
+| Claude: hybrid | **0.219** | **0.090** | **0.101** | 0.025 | 1.000 | 10.000 | 0.988 | 0.002 | 9.678 |
 | Popularity | 0.213 | 0.081 | 0.091 | 0.025 | 1.000 | 10.000 | — | 0.000 | — |
 | Claude: catalog | 0.212 | 0.075 | 0.070 | 0.033 | 1.000 | 9.950 | 1.000 | 0.002 | 12.408 |
-| ClubRec: average | 0.205 | 0.081 | 0.067 | 0.033 | 1.000 | 10.000 | — | 0.000 | — |
+| ClubRec: average | 0.205 | 0.081 | 0.066 | 0.033 | 1.000 | 10.000 | — | 0.000 | — |
 | ClubRec: least misery | 0.173 | 0.070 | 0.067 | 0.042 | 1.000 | 10.000 | — | 0.000 | — |
 | Item-kNN: average | 0.164 | 0.069 | 0.080 | 0.017 | 1.000 | 10.000 | — | 0.000 | — |
 | Claude: app | 0.108 | 0.048 | 0.071 | 0.008 | 0.495 | 4.942 | 1.000 | 0.003 | 18.127 |
 
-Total Claude usage: 360 calls, $0.73, 665,284 prompt-cache read tokens.
+Claude responses: 360, total cost $0.73 (summed from per-response usage stored in the cache).
 
 ### Paired significance (per-user NDCG@10, 35,442 test users; p = 0 means < 0.0002)
 
@@ -83,7 +83,7 @@ Total Claude usage: 360 calls, $0.73, 665,284 prompt-cache read tokens.
 |---|---|---|---|---|---|---|
 | Item-kNN | 0.153 | 0.141 | 0.079 | 0.000 | 0.227 | 0.196 |
 | Popularity | 0.153 | 0.108 | 0.416 | 0.000 | 0.250 | 0.157 |
-| SVD-MF | 0.153 | 0.088 | 0.731 | 0.000 | 0.288 | 0.170 |
+| SVD-MF | 0.153 | 0.088 | 0.732 | 0.000 | 0.288 | 0.170 |
 
 ### Fold-in used by the web app (test set)
 

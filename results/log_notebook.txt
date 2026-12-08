@@ -1,3 +1,3 @@
 [NbConvertApp] Converting notebook notebooks/results_walkthrough.ipynb to notebook
 [IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
-[NbConvertApp] Writing 1328595 bytes to notebooks/results_walkthrough.ipynb
+[NbConvertApp] Writing 1328162 bytes to notebooks/results_walkthrough.ipynb

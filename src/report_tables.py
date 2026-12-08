@@ -114,8 +114,8 @@ def main():
                       "grounded reasons", "$/club", "latency s"]
         out += [f"### Claude Haiku 5.5 vs. ML recommenders ({c['n_clubs']} clubs, identical metrics)", "",
                 table(df, bold_best={"hit@10 ↑": "max", "NDCG@10 ↑": "max", "hit@3 ↑": "max"}), "",
-                f"Total Claude usage: {c['usage']['calls']} calls, ${c['usage']['cost_usd']:.2f}, "
-                f"{c['usage']['cache_read_input_tokens']:,} prompt-cache read tokens.", ""]
+                f"Claude responses: {c['totals_all_responses']['responses']}, total cost "
+                f"${c['totals_all_responses']['cost_usd']:.2f} (summed from per-response usage stored in the cache).", ""]
 
     sig = j("significance.json")
     if sig:

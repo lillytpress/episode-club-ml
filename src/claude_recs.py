@@ -32,7 +32,7 @@ import torch
 from pydantic import BaseModel, Field
 
 from baselines import ItemKNN, Popularity
-from claude_client import ClaudeRecommender
+from claude_client import ClaudeRecommender, prune_cache
 from data import ROOT, load
 from metrics import bootstrap_ci, paired_bootstrap_p
 from groups import (NAMES, aggregate, club_context, club_seen, clubrec_scorer, evaluate_list, load_clubrec,
@@ -166,6 +166,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-clubs", type=int, default=40, help="per club kind")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--prune-cache", action="store_true", help="delete cached responses this run didn't use")
     args = ap.parse_args()
 
     ds = load()
@@ -266,7 +267,13 @@ def main():
     summary_kind = df.groupby(["kind", "system"])[["member_hit", "member_ndcg", "all_satisfied", "misery"]].mean().round(4)
     print(summary.to_string())
     print(summary_kind.to_string())
-    print("Claude usage:", json.dumps(claude.stats))
+    claude_rows = df[df["system"].str.startswith("Claude")]
+    totals = {"responses": int(len(claude_rows)), "cost_usd": float(claude_rows["cost_usd"].sum()),
+              "mean_latency_sec": float(claude_rows["latency_sec"].mean())}
+    print("Claude usage this run:", json.dumps(claude.stats))
+    print("All responses (incl. cached):", json.dumps(totals))
+    if args.prune_cache:
+        print("pruned", prune_cache(claude), "unused cache files")
     # Uncertainty: bootstrap CIs over clubs, and paired tests against ClubRec (least misery).
     ci = {}
     for system, g in df.groupby("system"):
@@ -284,7 +291,7 @@ def main():
     out = {"overall": summary.reset_index().to_dict(orient="records"), "ci_member_hit": ci,
            "paired_vs_clubrec_least_misery": paired,
            "by_kind": summary_kind.reset_index().to_dict(orient="records"),
-           "usage": claude.stats, "n_clubs": len(clubs), "examples": examples,
+           "usage_this_run": claude.stats, "totals_all_responses": totals, "n_clubs": len(clubs), "examples": examples,
            "errors": df["error"].dropna().tolist() if "error" in df else []}
     (ROOT / "results" / "claude_eval.json").write_text(json.dumps(out, indent=2, default=float))
 

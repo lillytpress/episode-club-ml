@@ -79,6 +79,7 @@ class ClaudeRecommender:
         self.cache_dir = cache_dir
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.lock = threading.Lock()
+        self.used_keys: set[str] = set()
         self.stats = {"calls": 0, "cache_hits": 0, "errors": 0, "input_tokens": 0, "output_tokens": 0,
                       "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "cost_usd": 0.0}
 
@@ -91,6 +92,8 @@ class ClaudeRecommender:
             cache_system: bool = False) -> dict:
         """Returns {"output": dict | None, "usage": {...}, "cached": bool, "error": str | None}."""
         key = self._key(system, user, schema, effort)
+        with self.lock:
+            self.used_keys.add(key)
         path = self.cache_dir / f"{key}.json"
         if path.exists():
             with self.lock:
@@ -143,3 +146,13 @@ class ClaudeRecommender:
         result = {"output": resp.parsed_output.model_dump(), "usage": usage, "error": None}
         path.write_text(json.dumps(result))
         return {**result, "cached": False}
+
+
+def prune_cache(client: "ClaudeRecommender") -> int:
+    """Delete cached responses that the last evaluation run did not use. Returns how many were removed."""
+    removed = 0
+    for f in client.cache_dir.glob("*.json"):
+        if f.stem not in client.used_keys:
+            f.unlink()
+            removed += 1
+    return removed

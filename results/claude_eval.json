@@ -30,25 +30,25 @@
     },
     {
       "system": "Claude: hybrid",
-      "member_hit": 0.2207,
-      "member_ndcg": 0.09,
+      "member_hit": 0.219,
+      "member_ndcg": 0.0898,
       "all_satisfied": 0.0083,
       "misery": 0.025,
-      "member_hit@3": 0.1017,
-      "n_valid": 9.9917,
+      "member_hit@3": 0.1007,
+      "n_valid": 10.0,
       "in_catalog_rate": 1.0,
       "seen_violations": 0.0,
-      "grounded_rate": 0.9882,
+      "grounded_rate": 0.9875,
       "cost_usd": 0.0017,
-      "latency_sec": 9.6737
+      "latency_sec": 9.6781
     },
     {
       "system": "ClubRec: average",
       "member_hit": 0.2051,
-      "member_ndcg": 0.0809,
+      "member_ndcg": 0.0808,
       "all_satisfied": 0.0,
       "misery": 0.0333,
-      "member_hit@3": 0.0674,
+      "member_hit@3": 0.0657,
       "n_valid": 10.0,
       "in_catalog_rate": 1.0,
       "seen_violations": 0.0,
@@ -111,9 +111,9 @@
       "ci_high": 0.24805555555555556
     },
     "Claude: hybrid": {
-      "member_hit": 0.22069444444444442,
-      "ci_low": 0.18249652777777778,
-      "ci_high": 0.26028472222222215
+      "member_hit": 0.21902777777777777,
+      "ci_low": 0.17985069444444443,
+      "ci_high": 0.25875694444444436
     },
     "ClubRec: average": {
       "member_hit": 0.2051388888888889,
@@ -146,8 +146,8 @@
       "p_value": 0.0624
     },
     "Claude: hybrid": {
-      "diff_vs_clubrec_lm": 0.047499999999999994,
-      "p_value": 0.0064
+      "diff_vs_clubrec_lm": 0.04583333333333333,
+      "p_value": 0.0088
     },
     "ClubRec: average": {
       "diff_vs_clubrec_lm": 0.03194444444444444,
@@ -182,7 +182,7 @@
     {
       "kind": "like-minded",
       "system": "Claude: hybrid",
-      "member_hit": 0.2336,
+      "member_hit": 0.2303,
       "member_ndcg": 0.1046,
       "all_satisfied": 0.0,
       "misery": 0.0333
@@ -239,7 +239,7 @@
       "kind": "random",
       "system": "Claude: hybrid",
       "member_hit": 0.2078,
-      "member_ndcg": 0.0755,
+      "member_ndcg": 0.0751,
       "all_satisfied": 0.0167,
       "misery": 0.0167
     },
@@ -247,7 +247,7 @@
       "kind": "random",
       "system": "ClubRec: average",
       "member_hit": 0.1944,
-      "member_ndcg": 0.0647,
+      "member_ndcg": 0.0644,
       "all_satisfied": 0.0,
       "misery": 0.0333
     },
@@ -276,15 +276,20 @@
       "misery": 0.0333
     }
   ],
-  "usage": {
-    "calls": 360,
-    "cache_hits": 0,
+  "usage_this_run": {
+    "calls": 0,
+    "cache_hits": 360,
     "errors": 0,
-    "input_tokens": 1649755,
-    "output_tokens": 1116802,
-    "cache_read_input_tokens": 665284,
-    "cache_creation_input_tokens": 11276,
-    "cost_usd": 0.7314388399999996
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "totals_all_responses": {
+    "responses": 360,
+    "cost_usd": 0.7316919399999999,
+    "mean_latency_sec": 13.404472222222223
   },
   "n_clubs": 120,
   "examples": [
@@ -322,15 +327,15 @@
       "picks": [
         {
           "title": "Freaks & Geeks",
-          "reason": "Predicted highest for the group at 4.2 for Ana, 4.5 for Ben, 4.4 for Cam and 4.6 for Dee, and Dee's actual ratings lean generous (Newsradio 5.0, Party of Five 5.0)."
+          "reason": "Dee's 5.0 for Newsradio and Cam's 5.0 for Arrested Development show a taste for sharp comedy, and Freaks & Geeks is predicted highest of all for Dee (4.6) and Ben (4.5)."
         },
         {
           "title": "Scrubs",
-          "reason": "Predicted 4.2 for Ana, 4.5 for Ben, 4.3 for Cam and 4.6 for Dee; Ana already rated ER 4.0 and Cam rated ER 4.0, so a comedy-drama in that vein should land well."
+          "reason": "Ben and Dee both rated ER 5.0, and Scrubs is predicted 4.5 for Ben and 4.6 for Dee, so the hospital-comedy fans in the club should be on board."
         },
         {
           "title": "Fawlty Towers",
-          "reason": "Predicted 4.1 for Ana, 4.4 for Ben, 4.3 for Cam and 4.5 for Dee, and Cam's history of 5.0s for Frasier and I Love Lucy suggests a strong fit with her sitcom taste."
+          "reason": "Cam rated Frasier 5.0 and Ana rated Curb Your Enthusiasm 5.0, both sitcoms built on awkward social comedy, and Fawlty Towers is predicted 4.1 to 4.5 across the group."
         }
       ]
     },

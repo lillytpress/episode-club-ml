@@ -57,11 +57,11 @@ metrics: member hit@10 / NDCG@10, all-satisfied, misery@10.
 ### Headline results
 - **ClubRec beats every baseline on ranking:** test NDCG@10 **0.153** vs. 0.141 for Item-kNN, the strongest
   baseline (+7.9%, paired bootstrap over 35k users, p < 0.001). Its rating error (RMSE 1.046) ties
-  Popularity and SVD-MF. The rating-optimal config reaches the best RMSE of any model (**1.024**).
+  Popularity and SVD-MF. The rating-optimal config reaches the best RMSE of any model (**1.021**).
 - **The model the web app runs (fold-in) is even stronger:** NDCG **0.177** vs. 0.155 for Item-kNN given the
   same rating history (+14%).
 - **For clubs, a hybrid works best:** ClubRec proposes 30 candidates and **Claude Haiku 5.5 re-ranks and
-  explains** (member hit@10 **0.221**, best NDCG and hit@3). Claude with the production prompt scores only
+  explains** (member hit@10 **0.219**, best NDCG and hit@3). Claude with the production prompt scores only
   0.108, because half its picks are shows that don't exist in a 1998–2005 catalog.
 - **Least misery didn't pay off:** it slightly lowered member hit rate without measurably reducing misery.
 
@@ -75,7 +75,7 @@ metrics: member hit@10 / NDCG@10, all-satisfied, misery@10.
 | SVD-MF | 1.039 | 0.804 | 0.024 | 0.148 | 0.088 | 0.219 | 0.583 |
 | ClubRec, full (MLP + side features) | 1.108 | 0.807 | 0.038 | 0.254 | 0.146 | 0.339 | 0.983 |
 | **ClubRec, selected (no MLP branch)** | 1.046 | 0.819 | **0.039** | **0.263** | **0.153** | **0.351** | 0.968 |
-| ClubRec, rating-optimal config (T1) | **1.024** | **0.772** | 0.031 | 0.207 | 0.119 | 0.279 | 0.452 |
+| ClubRec, rating-optimal config (T1) | **1.021** | **0.775** | 0.031 | 0.211 | 0.120 | 0.283 | 0.417 |
 
 ![Model comparison](docs/figures/model_comparison.png)
 
@@ -168,15 +168,15 @@ T6 was selected. Training curves of the deployed model (early-stopped at epoch 1
 |  | hit (like-minded) | hit (random) | misery (like-minded) | misery (random) |
 |---|---|---|---|---|
 | Popularity | **0.194** | 0.196 | 0.043 | 0.052 |
-| ClubRec · personal lists (no compromise) | 0.182 | **0.206** | — | — |
+| ClubRec · personal lists (no compromise) | 0.180 | **0.208** | — | — |
 | ClubRec · Borda | 0.181 | 0.183 | 0.035 | 0.065 |
-| ClubRec · average | 0.178 | 0.180 | 0.045 | 0.072 |
+| ClubRec · average | 0.178 | 0.179 | 0.045 | 0.072 |
 | ClubRec · least misery | 0.167 | 0.169 | 0.045 | 0.068 |
 | Item-kNN · average | 0.149 | 0.159 | 0.022 | 0.052 |
 
 ![Groups](docs/figures/groups.png)
 
-- Least misery is slightly *worse* than average for member hit (random clubs −0.011, p = 0.02), and the misery
+- Least misery is slightly *worse* than average for member hit (−0.011 in both random and like-minded clubs, p = 0.03), and the misery
   reduction is not significant (p = 0.57): ≤ 2★ ratings are rare (16% of all ratings), so there is little
   misery to prevent.
 - Aggregating mixed tastes pulls the list toward crowd favorites, which is why Popularity is hard to beat for
@@ -187,7 +187,7 @@ T6 was selected. Training curves of the deployed model (early-stopped at epoch 1
 
 |  | hit@10 ↑ | NDCG@10 ↑ | hit@3 ↑ | misery@10 ↓ | picks in catalog | $/club | latency |
 |---|---|---|---|---|---|---|---|
-| **Claude: hybrid** (ClubRec top 30 → Claude re-ranks) | **0.221** | **0.090** | **0.102** | 0.025 | 100% | $0.0017 | 9.7 s |
+| **Claude: hybrid** (ClubRec top 30 → Claude re-ranks) | **0.219** | **0.090** | **0.101** | 0.025 | 100% | $0.0017 | 9.7 s |
 | Popularity | 0.213 | 0.081 | 0.091 | 0.025 | 100% | — | — |
 | Claude: catalog-constrained | 0.212 | 0.075 | 0.070 | 0.033 | 100% | $0.0018 | 12.4 s |
 | ClubRec · average | 0.205 | 0.081 | 0.067 | 0.033 | 100% | — | — |
@@ -197,15 +197,15 @@ T6 was selected. Training curves of the deployed model (early-stopped at epoch 1
 
 ![Claude comparison](docs/figures/claude_comparison.png)
 
-- **Hybrid > ClubRec least misery** (+0.047, p = 0.006). Hybrid, catalog-Claude, Popularity, and ClubRec-average
+- **Hybrid > ClubRec least misery** (+0.046, p = 0.009). Hybrid, catalog-Claude, Popularity, and ClubRec-average
   overlap within their 95% CIs (±0.035), so with 120 clubs they are statistically tied.
 - **The production prompt fails on catalog, not taste:** half its picks are post-2005 shows (it knows
   modern TV), which count as misses here. When constrained to the catalog, Claude roughly matches the ML models.
 - **Claude adds explanations:** 99–100% of reasons cite a specific member and show from the data
   ("Ana's 5.0 for Six Feet Under…"), which no ML baseline provides. One weakness: the deployed model's star
   predictions barely vary between candidates (see §4), so Claude leans on members' real ratings to justify picks.
-- **Cost:** 360 calls for **$0.73** total; the 11k-token catalog prompt was served from Anthropic's prompt cache
-  (665k cached tokens).
+- **Cost:** 360 Claude responses for **$0.73** total (plus $0.04 to re-run 24 prompts after a model-file change);
+  the 11k-token catalog prompt was served from Anthropic's prompt cache (665k cached tokens on the first run).
 
 ### 8. Deployment and production features
 - **Episode Club "From the vault: Classic TV picks"** (new API route + UI): each member is folded in from

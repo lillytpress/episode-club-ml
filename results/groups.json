@@ -13,7 +13,7 @@
     "model":"ClubRec",
     "method":"borda",
     "member_hit":0.1808,
-    "member_ndcg":0.0715,
+    "member_ndcg":0.0713,
     "all_satisfied":0.0,
     "misery":0.035
   },
@@ -22,7 +22,7 @@
     "model":"ClubRec",
     "method":"least_misery",
     "member_hit":0.1665,
-    "member_ndcg":0.067,
+    "member_ndcg":0.0664,
     "all_satisfied":0.0025,
     "misery":0.045
   },
@@ -30,8 +30,8 @@
     "kind":"like-minded",
     "model":"ClubRec (personal lists)",
     "method":"individual",
-    "member_hit":0.1818,
-    "member_ndcg":0.0691,
+    "member_hit":0.1805,
+    "member_ndcg":0.0686,
     "all_satisfied":0.0,
     "misery":null
   },
@@ -75,8 +75,8 @@
     "kind":"random",
     "model":"ClubRec",
     "method":"average",
-    "member_hit":0.1798,
-    "member_ndcg":0.0647,
+    "member_hit":0.1791,
+    "member_ndcg":0.0649,
     "all_satisfied":0.0,
     "misery":0.0725
   },
@@ -85,7 +85,7 @@
     "model":"ClubRec",
     "method":"borda",
     "member_hit":0.1833,
-    "member_ndcg":0.0656,
+    "member_ndcg":0.0663,
     "all_satisfied":0.0,
     "misery":0.065
   },
@@ -94,7 +94,7 @@
     "model":"ClubRec",
     "method":"least_misery",
     "member_hit":0.1686,
-    "member_ndcg":0.065,
+    "member_ndcg":0.0641,
     "all_satisfied":0.0025,
     "misery":0.0675
   },
@@ -102,8 +102,8 @@
     "kind":"random",
     "model":"ClubRec (personal lists)",
     "method":"individual",
-    "member_hit":0.2062,
-    "member_ndcg":0.0727,
+    "member_hit":0.208,
+    "member_ndcg":0.0734,
     "all_satisfied":0.0025,
     "misery":null
   },

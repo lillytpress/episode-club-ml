@@ -1,16 +1,16 @@
        kind                    model       method  member_hit  member_ndcg  all_satisfied  misery
 like-minded                  ClubRec      average      0.1781       0.0711         0.0050  0.0450
-like-minded                  ClubRec        borda      0.1808       0.0715         0.0000  0.0350
-like-minded                  ClubRec least_misery      0.1665       0.0670         0.0025  0.0450
-like-minded ClubRec (personal lists)   individual      0.1818       0.0691         0.0000     NaN
+like-minded                  ClubRec        borda      0.1808       0.0713         0.0000  0.0350
+like-minded                  ClubRec least_misery      0.1665       0.0664         0.0025  0.0450
+like-minded ClubRec (personal lists)   individual      0.1805       0.0686         0.0000     NaN
 like-minded                 Item-kNN      average      0.1491       0.0660         0.0000  0.0225
 like-minded                 Item-kNN        borda      0.1149       0.0487         0.0000  0.0150
 like-minded                 Item-kNN least_misery      0.1056       0.0413         0.0025  0.0200
 like-minded               Popularity      average      0.1942       0.0842         0.0025  0.0425
-     random                  ClubRec      average      0.1798       0.0647         0.0000  0.0725
-     random                  ClubRec        borda      0.1833       0.0656         0.0000  0.0650
-     random                  ClubRec least_misery      0.1686       0.0650         0.0025  0.0675
-     random ClubRec (personal lists)   individual      0.2062       0.0727         0.0025     NaN
+     random                  ClubRec      average      0.1791       0.0649         0.0000  0.0725
+     random                  ClubRec        borda      0.1833       0.0663         0.0000  0.0650
+     random                  ClubRec least_misery      0.1686       0.0641         0.0025  0.0675
+     random ClubRec (personal lists)   individual      0.2080       0.0734         0.0025     NaN
      random                 Item-kNN      average      0.1587       0.0617         0.0000  0.0525
      random                 Item-kNN        borda      0.1383       0.0513         0.0000  0.0525
      random                 Item-kNN least_misery      0.1199       0.0482         0.0000  0.0425
@@ -18,8 +18,8 @@ like-minded               Popularity      average      0.1942       0.0842      
 {
  "random": {
   "member_hit": {
-   "least_misery_minus_average": -0.011166666666666667,
-   "p_value": 0.0216
+   "least_misery_minus_average": -0.010541666666666666,
+   "p_value": 0.0288
   },
   "misery": {
    "least_misery_minus_average": -0.005,
@@ -31,9 +31,9 @@ like-minded               Popularity      average      0.1942       0.0842      
   },
   "member_hit_ci": {
    "average": [
-    0.17975000000000002,
-    0.159621875,
-    0.19866874999999998
+    0.179125,
+    0.15920729166666664,
+    0.198125
    ],
    "least_misery": [
     0.16858333333333334,
@@ -73,8 +73,8 @@ like-minded               Popularity      average      0.1942       0.0842      
    ],
    "borda": [
     0.18075,
-    0.16241666666666668,
-    0.19942083333333332
+    0.16212395833333332,
+    0.19941874999999998
    ]
   }
  }
