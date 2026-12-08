@@ -1,0 +1,33 @@
+{
+  "norms": {
+    "rating_user_p": {
+      "mean": 0.0205,
+      "median": 0.0159
+    },
+    "rating_show_q": {
+      "mean": 0.0097,
+      "median": 0.0085
+    },
+    "engagement_user_e": {
+      "mean": 2.2516,
+      "median": 2.2522
+    },
+    "engagement_show_e": {
+      "mean": 5.5841,
+      "median": 5.9642
+    }
+  },
+  "std_across_shows": {
+    "show_bias_b_i": 0.2152,
+    "rating_dot_pq": 2.93e-05,
+    "engagement_dot_e": 2.3148
+  },
+  "latency_cpu_1_thread": {
+    "trained_model_full_catalog_256_users_ms": 23.753,
+    "trained_model_users_per_sec": 10778,
+    "foldin_one_member_ms": 0.113,
+    "club_of_5_foldin_plus_least_misery_top5_ms": 0.59,
+    "n_shows": 403,
+    "dim": 128
+  }
+}

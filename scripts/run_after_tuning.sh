@@ -4,9 +4,10 @@
 # AI attribution: written with Claude Code (Claude Opus 5.5). See ATTRIBUTION.md.
 set -uo pipefail   # keep going if one stage fails; check results/log_*.txt
 cd "$(dirname "$0")/../src"
-PY=../.venv/bin/python
+PY=${PY:-python}   # e.g. PY=../.venv/bin/python
 R=../results
 
+# Only needed when tuning/ablation workers were launched in parallel by hand:
 while pgrep -f "run_experiments.py --stage tune" > /dev/null; do sleep 20; done
 echo "[pipeline] $(date) tuning done"
 $PY run_experiments.py --stage tune --only NONE > $R/log_tune_merge.txt 2>&1   # merge runs -> tuning.json

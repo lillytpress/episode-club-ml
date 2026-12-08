@@ -52,6 +52,6 @@ and exclude shows the user already rated in the "seen" splits.
 - **Rented ≠ watched with friends**: these are individual DVD renters. Clubs are simulated by grouping
   real users, not observed groups.
 - **Selection bias**: people rate what they chose to rent (missing not at random), so ratings skew
-  positive (66% are ≥ 4★).
+  positive (63% are ≥ 4★).
 - **Season averaging** blurs shows whose quality changed across seasons.
 - The k-core drops niche shows and light users, so results describe moderately active viewers.

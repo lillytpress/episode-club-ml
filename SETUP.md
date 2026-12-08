@@ -6,7 +6,7 @@ Tested on macOS (Apple Silicon), Python 3.13. Everything runs on CPU; a full rep
 ## 1. Environment
 
 ```bash
-git clone <this repo> episode-club-ml && cd episode-club-ml
+git clone https://github.com/lillytpress/episode-club-ml.git && cd episode-club-ml
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -25,58 +25,117 @@ To rebuild it from the raw data (697 MB download, about 20 s to process):
 mkdir -p data/raw
 curl -L -o data/raw/nf_prize_dataset.tar.gz \
   https://archive.org/download/nf_prize_dataset.tar/nf_prize_dataset.tar.gz
-python -I src/prepare_data.py --raw data/raw/nf_prize_dataset.tar.gz --out data/processed
+python src/prepare_data.py --raw data/raw/nf_prize_dataset.tar.gz --out data/processed
 ```
 
 See `docs/data_card.md` for how TV series are detected and how seasons are collapsed into shows.
 
 ## 3. Experiments
 
-Run from the `src/` directory (modules import each other by name):
+Run from the `src/` directory (modules import each other by name). Every script writes its metrics to
+`results/` and is deterministic given the committed data and seeds.
 
 ```bash
 cd src
 python run_experiments.py --stage baselines   # ~10 s
 python run_experiments.py --stage tune        # 8 two-head configs, ~40 min (resumable; --only/--threads for parallel workers)
-python run_experiments.py --stage final       # trains the selected config -> models/clubrec.pt
+python run_experiments.py --stage final       # trains the best tuning config
 python run_experiments.py --stage ablation    # 6 variants, ~25 min with 3 parallel workers
-python run_experiments.py --stage select      # picks the best ablation variant on validation, retrains, deploys it
+python run_experiments.py --stage select      # picks the best ablation variant on validation, retrains -> models/clubrec.pt
 python error_analysis.py
-python groups.py                              # 800 simulated clubs + group aggregation + paired tests
+python groups.py                              # 800 simulated clubs + group aggregation + paired tests (~2 min)
 python foldin.py                              # fold-in check + exports app/clubrec_shows.json
+python parity_fixture.py                      # Python reference picks for the app's parity test
+python inspect_model.py                       # parameter norms per head + inference latency
 python significance.py                        # paired bootstrap vs baselines + rating-optimal variant
 python fairness_check.py                      # baselines with the same train+val history as the fold-in
-python claude_recs.py --n-clubs 60            # Claude Haiku 5.5, 3 prompt designs (cached; ~$0.73 uncached)
+python claude_recs.py                         # Claude Haiku 5.5: 120 clubs x 3 prompt designs (cached; ~$0.73 uncached)
 python make_figures.py && python report_tables.py
 ```
 
-Or run everything after tuning in one go: `bash scripts/run_after_tuning.sh`. That script waits for
-tuning workers and runs final + ablation; then `bash scripts/run_after_ablation.sh` runs the rest.
-Round-1 (v1 single-head) tuning results are kept in `results/tuning_v1_single_head.json`.
+Or, after tuning, run the rest in one go from the repo root: `bash scripts/run_after_tuning.sh`, then
+`bash scripts/run_after_ablation.sh` (activate the venv first, or set `PY=$PWD/.venv/bin/python`).
+The round-1 (v1 single-head) grid is `TUNING_GRID_V1` in `run_experiments.py`, kept as a record of the
+first iteration; its results are in `results/tuning_v1_single_head.json`.
 
-`results/` holds every metric as JSON/CSV; `results/log_*.txt` are the console logs.
+`results/` holds every metric as JSON/CSV; `results/log_*.txt` are the console logs. `models/clubrec.pt` is
+the selected (deployed) model; `models/clubrec_full.pt` is the full T6 model behind the "full" rows, kept so
+they can be re-checked without retraining.
 
-### Claude API key
+## 4. Claude API (how a grader can test it)
 
-`claude_recs.py` reads `ANTHROPIC_API_KEY` from the environment (or a local, git-ignored `.env`).
-Responses are cached in `results/claude_cache/` (committed), so **re-running the evaluation without a
-key reproduces the reported numbers from the cache** with zero API calls.
+- **Without a key (default):** every Claude response used in the report is cached in `results/claude_cache/`
+  (committed), so `python claude_recs.py` reproduces the reported numbers with **zero API calls and $0**.
+- **With a key, making live calls:** put `ANTHROPIC_API_KEY=...` in your environment or in a git-ignored
+  `.env` file at the repo root, then run a small fresh evaluation and restore the reported results afterwards:
 
-## 4. Notebook
+  ```bash
+  cd src
+  mv ../results/claude_cache ../results/claude_cache.reported
+  python claude_recs.py --n-clubs 2          # 4 clubs x 3 prompts = 12 live calls, about $0.03
+  rm -rf ../results/claude_cache && mv ../results/claude_cache.reported ../results/claude_cache
+  git checkout ../results/                   # restore the reported numbers
+  ```
+
+The client (`src/claude_client.py`) logs tokens and cost per call, rate-limits with a token bucket, retries
+transient errors, and caches responses on disk.
+
+## 5. Notebook
 
 `notebooks/results_walkthrough.ipynb` loads `results/` and walks through every table and figure
-(no training). Open it with `jupyter lab notebooks/`.
+(no training). Open it with `jupyter lab notebooks/`. It is generated by `notebooks/build_notebook.py`.
 
-## 5. Web app (Episode Club)
+## 6. Web app (Episode Club): grader walkthrough
 
-Episode Club is a separate Next.js app (my own; see ATTRIBUTION.md for its history): https://episodeclub.vercel.app.
-This project adds the **"From the vault: Classic TV picks"** section to each club page:
+Episode Club is a separate Next.js app (my own; see ATTRIBUTION.md for its history), live at
+https://episodeclub.vercel.app. This project added the **"From the vault: Classic TV picks"** section to each
+club page. To see it (about 3 minutes):
 
-- `src/lib/clubrec/clubrec.ts`: TypeScript port of the fold-in + least-misery scoring
-- `src/lib/clubrec/clubrec_shows.json`: show parameters exported by `src/foldin.py`
-- `src/lib/clubrec/limits.ts`: TTL cache + per-user token-bucket rate limiter
-- `src/app/api/clubs/[clubId]/classic-picks/route.ts`: authenticated API route
-- `src/components/ClassicPicks.tsx`: UI
+1. Go to https://episodeclub.vercel.app/signup, create an account, and confirm your email.
+2. Create a club, then add a show to it (the section appears once the club has at least one show).
+3. Rate a few shows that exist in the 1998–2005 catalog (e.g. *The Sopranos*, *Friends*, *Seinfeld*,
+   *The West Wing*). With no catalog matches you get crowd favorites; each matched rating personalizes picks.
+4. On the club page, scroll to **From the vault: Classic TV picks** and click **Dig up classic picks**. Each
+   pick shows every member's predicted stars and an "Add to club" button.
 
-To update the model in the app after retraining: copy `app/clubrec_shows.json` to
-`episode-club/src/lib/clubrec/clubrec_shows.json`. App tests: `node --test src/lib/clubrec/*.test.ts`.
+Signed-out requests to the API route return 401; more than 5 quick requests return 429 with `Retry-After`.
+
+The app code written for this project is mirrored in [`app/`](app/) (see `app/README.md`). Its tests run here
+without the rest of the app (Node ≥ 23.6, which runs TypeScript directly):
+
+```bash
+node --test app/episode-club-feature/*.test.ts     # 10 tests, including Python <-> TypeScript parity
+```
+
+To update the model in the app after retraining: copy `app/clubrec_shows.json` and
+`app/parity_fixture.json` into Episode Club's `src/lib/clubrec/`.
+
+## 7. Repository layout
+
+```
+src/                  all Python code
+  data.py             dataset loading + show side features
+  prepare_data.py     Netflix Prize → TV shows, k-core, temporal split
+  model.py, train.py  ClubRec (custom PyTorch, two heads) + training loop with early stopping
+  baselines.py        Global mean, Popularity, Item-kNN, SVD-MF
+  metrics.py          RMSE, MAE, P/R/NDCG/Hit@10, coverage, bootstrap CIs and paired tests
+  run_experiments.py  baselines / tune / final / ablation / select stages
+  error_analysis.py   error slices, popularity bias, failure cases
+  groups.py           club simulation + average / least-misery / Borda
+  claude_client.py    cached, rate-limited Anthropic client (structured outputs, retries, cost logging)
+  claude_recs.py      Claude Haiku 5.5 × 3 prompt designs vs. ML on the same clubs
+  foldin.py           fold-in for new users + export for the web app
+  parity_fixture.py   Python reference picks for the app's parity test
+  inspect_model.py    parameter norms per head + inference latency
+  significance.py     paired bootstrap tests vs. baselines + rating-optimal variant
+  fairness_check.py   baselines given the same history as the fold-in
+  make_figures.py, report_tables.py
+scripts/              pipeline orchestration (run_after_tuning.sh, run_after_ablation.sh)
+data/processed/       ratings.parquet, shows.csv, summary.json (raw data is downloaded, see step 2)
+models/               clubrec.pt (deployed no-MLP variant), clubrec_full.pt (full T6 model); float16 weights
+results/              every metric as JSON/CSV, Claude response cache, training logs
+notebooks/            results_walkthrough.ipynb (+ build_notebook.py, which generates it)
+docs/                 figures/, data_card.md, results_tables.md, PLAN.md (original plan)
+app/                  model export + parity fixture used by Episode Club, and the mirrored app feature code
+videos/               demo + technical walkthrough videos
+```

@@ -20,13 +20,12 @@ from __future__ import annotations
 import json
 
 import numpy as np
-import torch
 
 from data import ROOT, load
 from groups import load_clubrec
 from metrics import evaluate_ranking, rmse
 
-LAMBDA = 5.0  # ridge strength (picked on validation users, see main())
+LAMBDA = 5.0  # default ridge strength; main() replaces it with the best value on validation (20.0, results/foldin.json)
 
 
 def show_params(model) -> dict:

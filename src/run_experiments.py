@@ -13,9 +13,7 @@ import argparse
 import json
 import time
 from dataclasses import replace
-from pathlib import Path
 
-import numpy as np
 import torch
 
 from baselines import GlobalMean, Popularity, ItemKNN, SVDMF

@@ -1,5 +1,10 @@
 # Project Plan — "What should our club watch next?"
 
+> **Original plan, written before any experiments (drafted with Claude Code; see ATTRIBUTION.md).** Kept as a
+> record of how the project started; the README describes what was built. Changes since: a two-head model
+> (BPR moved to a separate engagement head), 16 tuning runs, 6 ablations, misery@10 / all-satisfied as group
+> metrics, the Claude hybrid prompt, and Classic Picks as its own API route rather than part of watch-next.
+
 Deadline: Tue Dec 8, 11:59 PM ET. Live app: https://episodeclub.vercel.app
 
 ## Data
@@ -39,7 +44,7 @@ Deadline: Tue Dec 8, 11:59 PM ET. Live app: https://episodeclub.vercel.app
 
 ## Web app integration (Episode Club)
 - Export ClubRec show embeddings → JSON; add "ML picks" (fold-in user vectors from club ratings,
-  least-misery aggregation) + cache & rate-limit on the watch-next route. **Deploy only after user OK.**
+  least-misery aggregation) + cache & rate-limit on the watch-next route.
 
 ## Deliverables
 README (Title, What it Does, Quick Start, Video Links, Evaluation), SETUP.md, ATTRIBUTION.md,

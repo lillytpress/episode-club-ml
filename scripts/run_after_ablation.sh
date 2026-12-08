@@ -4,8 +4,9 @@
 # AI attribution: written with Claude Code (Claude Opus 5.5). See ATTRIBUTION.md.
 set -uo pipefail   # keep going if one stage fails; check results/log_*.txt
 cd "$(dirname "$0")/../src"
-PY=../.venv/bin/python
+PY=${PY:-python}   # e.g. PY=../.venv/bin/python
 R=../results
+# Only needed when tuning/ablation workers were launched in parallel by hand:
 while pgrep -f "run_experiments.py --stage ablation" > /dev/null; do sleep 20; done
 $PY run_experiments.py --stage ablation --only NONE > $R/log_ablation_merge.txt 2>&1
 echo "[pipeline] $(date) ablation merged"
@@ -23,6 +24,6 @@ echo "[pipeline] $(date) claude done"
 $PY make_figures.py > /dev/null 2>&1
 $PY report_tables.py > /dev/null 2>&1
 cd ..
-.venv/bin/python notebooks/build_notebook.py
-.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/results_walkthrough.ipynb > results/log_notebook.txt 2>&1
+${PY:-python} notebooks/build_notebook.py
+jupyter nbconvert --to notebook --execute --inplace notebooks/results_walkthrough.ipynb > /dev/null 2>&1
 echo "[pipeline] $(date) all done"

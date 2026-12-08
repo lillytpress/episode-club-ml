@@ -13,10 +13,10 @@ the JSON the live app sends):
 Scored with the same group metrics as src/groups.py on held-out test ratings, plus: catalog-match
 rate, already-watched violations, and how often reasons cite a member *and* a show from the data.
 
-    python src/claude_recs.py --n-clubs 40     # 40 random + 40 like-minded clubs, 3 prompts each
+    python src/claude_recs.py --n-clubs 60     # 60 random + 60 like-minded = 120 clubs, 3 prompts each
 
 AI attribution: written with Claude Code (Claude Opus 5.5). The "app" system prompt is copied from
-Episode Club (written by the student before this course). See ATTRIBUTION.md.
+Episode Club (written by the student for its watch-next feature before this project began). See ATTRIBUTION.md.
 """
 from __future__ import annotations
 
@@ -164,7 +164,7 @@ def grounded(reason: str, names: dict, club_show_names: set[str]) -> bool:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--n-clubs", type=int, default=40, help="per club kind")
+    ap.add_argument("--n-clubs", type=int, default=60, help="per club kind (60 -> 120 clubs, as reported)")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--prune-cache", action="store_true", help="delete cached responses this run didn't use")
     args = ap.parse_args()

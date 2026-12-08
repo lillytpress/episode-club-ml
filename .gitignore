@@ -7,3 +7,4 @@ __pycache__/
 .ipynb_checkpoints/
 # Raw Netflix Prize archive (697 MB) — download with the command in SETUP.md
 data/raw/
+.ruff_cache/

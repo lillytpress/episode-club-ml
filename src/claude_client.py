@@ -39,12 +39,12 @@ def _load_key() -> None:
     """Use ANTHROPIC_API_KEY from the environment, else from a local .env file (never committed)."""
     if os.environ.get("ANTHROPIC_API_KEY"):
         return
-    for env in (ROOT / ".env", Path.home() / "episode-club" / ".env.local"):
-        if env.exists():
-            for line in env.read_text().splitlines():
-                if line.startswith("ANTHROPIC_API_KEY="):
-                    os.environ["ANTHROPIC_API_KEY"] = line.split("=", 1)[1].strip().strip('"')
-                    return
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            if line.startswith("ANTHROPIC_API_KEY="):
+                os.environ["ANTHROPIC_API_KEY"] = line.split("=", 1)[1].strip().strip('"')
+                return
 
 
 class TokenBucket:
