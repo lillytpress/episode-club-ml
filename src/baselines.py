@@ -104,12 +104,12 @@ class SVDMF(Biases):
         resid = Rr.copy()
         rows = np.repeat(np.arange(R.shape[0]), np.diff(Rr.indptr))
         resid.data = Rr.data - (self.mu + self.b_u[rows] + self.b_i[Rr.indices])
-        U, s, Vt = svds(resid, k=k)
+        U, s, Vt = svds(resid, k=k, random_state=0)  # fixed start vector: reproducible runs
         self.P = (U * np.sqrt(s)).astype(np.float32)
         self.Q = (Vt.T * np.sqrt(s)).astype(np.float32)
         # Ranking variant on the binary watch matrix (PureSVD): better for top-K than residuals.
         B = (Rr > 0).astype(np.float32)
-        _, _, Vb = svds(B, k=k)
+        _, _, Vb = svds(B, k=k, random_state=0)
         self.Vb = Vb.astype(np.float32)
         self.B = B
         return self

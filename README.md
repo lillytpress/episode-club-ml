@@ -25,7 +25,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cd src
 python run_experiments.py --stage baselines     # 10 s, uses the committed processed data
-python groups.py && python report_tables.py     # club simulation with the committed model (~2 min)
+python groups.py && python report_tables.py     # 800-club simulation with the committed model (~10 s)
 python claude_recs.py                            # Claude evaluation, replayed from the committed cache: no key, $0
 cd .. && jupyter lab notebooks/results_walkthrough.ipynb
 ```

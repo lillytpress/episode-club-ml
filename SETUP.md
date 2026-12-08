@@ -43,7 +43,7 @@ python run_experiments.py --stage final       # trains the best tuning config
 python run_experiments.py --stage ablation    # 6 variants, ~25 min with 3 parallel workers
 python run_experiments.py --stage select      # picks the best ablation variant on validation, retrains -> models/clubrec.pt
 python error_analysis.py
-python groups.py                              # 800 simulated clubs + group aggregation + paired tests (~2 min)
+python groups.py                              # 800 simulated clubs + group aggregation + paired tests (~10 s)
 python foldin.py                              # fold-in check + exports app/clubrec_shows.json
 python parity_fixture.py                      # Python reference picks for the app's parity test
 python inspect_model.py                       # parameter norms per head + inference latency
