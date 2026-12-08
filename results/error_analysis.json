@@ -1,0 +1,356 @@
+{
+  "by_user_activity": [
+    {
+      "user_activity": "<=10",
+      "n": 13530.0,
+      "rmse": 1.0198791629482529,
+      "mae": 0.7917893912121804,
+      "mean_bias": -0.03978229991833789
+    },
+    {
+      "user_activity": "11-20",
+      "n": 36486.0,
+      "rmse": 1.0287455869962792,
+      "mae": 0.8013463353996635,
+      "mean_bias": 0.0011842278561809197
+    },
+    {
+      "user_activity": "21-40",
+      "n": 23422.0,
+      "rmse": 1.052280187211729,
+      "mae": 0.8241312758781968,
+      "mean_bias": 0.06141298248548346
+    },
+    {
+      "user_activity": ">40",
+      "n": 19420.0,
+      "rmse": 1.086936344176447,
+      "mae": 0.8669510490885616,
+      "mean_bias": 0.20273484233084973
+    }
+  ],
+  "by_show_popularity": [
+    {
+      "show_pop": "<=200",
+      "n": 6382.0,
+      "rmse": 1.0104312951693937,
+      "mae": 0.800516469275878,
+      "mean_bias": 0.0645496915416086
+    },
+    {
+      "show_pop": "201-1k",
+      "n": 19565.0,
+      "rmse": 0.9581687857170279,
+      "mae": 0.7513643930138831,
+      "mean_bias": -0.007091403019889608
+    },
+    {
+      "show_pop": "1k-5k",
+      "n": 39858.0,
+      "rmse": 1.049431865921242,
+      "mae": 0.8258753330785596,
+      "mean_bias": 0.05486757065886773
+    },
+    {
+      "show_pop": ">5k",
+      "n": 27053.0,
+      "rmse": 1.1076553828394908,
+      "mae": 0.8635916715828709,
+      "mean_bias": 0.08946713010941654
+    }
+  ],
+  "by_true_rating": [
+    {
+      "true_star": 1,
+      "n": 7460.0,
+      "mean_pred": 3.197371482849121,
+      "rmse": 2.2855994389080925,
+      "mean_bias": 2.1969378593321673
+    },
+    {
+      "true_star": 2,
+      "n": 6422.0,
+      "mean_pred": 3.47310733795166,
+      "rmse": 1.5469925286700663,
+      "mean_bias": 1.4672721896296474
+    },
+    {
+      "true_star": 3,
+      "n": 19019.0,
+      "mean_pred": 3.6272382736206055,
+      "rmse": 0.750321207920925,
+      "mean_bias": 0.6250240150061216
+    },
+    {
+      "true_star": 4,
+      "n": 28868.0,
+      "mean_pred": 3.8481905460357666,
+      "rmse": 0.4317866148164908,
+      "mean_bias": -0.1573987747148506
+    },
+    {
+      "true_star": 5,
+      "n": 31089.0,
+      "mean_pred": 4.0863776206970215,
+      "rmse": 1.0007580331996304,
+      "mean_bias": -0.909487072979095
+    }
+  ],
+  "hit10_by_user_activity": [
+    {
+      "bucket": "<=10",
+      "mean": 0.32346744256044946,
+      "size": 9967
+    },
+    {
+      "bucket": "11-20",
+      "mean": 0.35436327624373765,
+      "size": 17166
+    },
+    {
+      "bucket": "21-40",
+      "mean": 0.3682503648451435,
+      "size": 6167
+    },
+    {
+      "bucket": ">40",
+      "mean": 0.39822595704948643,
+      "size": 2142
+    }
+  ],
+  "popularity_bias": {
+    "mean_pop_percentile_recommended": 0.9161674447176341,
+    "mean_pop_percentile_loved_in_test": 0.7241270137455874,
+    "share_recs_from_top10pct_shows": 0.7425568534507082,
+    "share_loved_from_top10pct_shows": 0.3063862954741854,
+    "catalog_coverage@10": 0.967741935483871
+  },
+  "most_recommended": [
+    {
+      "show": "The Sopranos",
+      "share_of_users": 0.382935500253936
+    },
+    {
+      "show": "Friends",
+      "share_of_users": 0.372354833248688
+    },
+    {
+      "show": "The X-Files",
+      "share_of_users": 0.3697590429434005
+    },
+    {
+      "show": "The Simpsons",
+      "share_of_users": 0.367050392190057
+    },
+    {
+      "show": "Sex and the City",
+      "share_of_users": 0.3635517183003216
+    },
+    {
+      "show": "24",
+      "share_of_users": 0.35881157948197057
+    },
+    {
+      "show": "Six Feet Under",
+      "share_of_users": 0.3479205462445686
+    },
+    {
+      "show": "South Park",
+      "share_of_users": 0.340528186896902
+    },
+    {
+      "show": "Alias",
+      "share_of_users": 0.2787370915862536
+    },
+    {
+      "show": "Family Guy",
+      "share_of_users": 0.27041363354212516
+    }
+  ],
+  "worst_shows": [
+    {
+      "show": "The Simple Life",
+      "n": 122.0,
+      "mae": 1.282193820984637,
+      "bias": 0.775917193928703,
+      "true_mean": 2.290983606557377
+    },
+    {
+      "show": "Queer as Folk",
+      "n": 299.0,
+      "mae": 1.261699966762377,
+      "bias": 0.5264178842738054,
+      "true_mean": 2.9124860646599777
+    },
+    {
+      "show": "Babylon 5",
+      "n": 266.0,
+      "mae": 1.1175817169939963,
+      "bias": 0.23091666304079211,
+      "true_mean": 3.4372180451127816
+    },
+    {
+      "show": "Viva La Bam",
+      "n": 225.0,
+      "mae": 1.1152093760172526,
+      "bias": 0.17746398078070746,
+      "true_mean": 3.311111111111111
+    },
+    {
+      "show": "Buffy the Vampire Slayer",
+      "n": 512.0,
+      "mae": 1.0748113103964854,
+      "bias": 0.31528682340202585,
+      "true_mean": 3.460463169642857
+    },
+    {
+      "show": "The Jamie Kennedy Experiment",
+      "n": 90.0,
+      "mae": 1.069135187290333,
+      "bias": 0.1758811632792155,
+      "true_mean": 3.138888888888889
+    },
+    {
+      "show": "Boomtown",
+      "n": 65.0,
+      "mae": 1.0590704441070558,
+      "bias": 0.347104707131019,
+      "true_mean": 3.3384615384615386
+    },
+    {
+      "show": "Sex and the City",
+      "n": 719.0,
+      "mae": 1.0573289963210433,
+      "bias": 0.37835553016273527,
+      "true_mean": 3.418752897542884
+    },
+    {
+      "show": "Curb Your Enthusiasm",
+      "n": 798.0,
+      "mae": 1.0552184503080453,
+      "bias": 0.3183906463752116,
+      "true_mean": 3.506892230576441
+    },
+    {
+      "show": "Laguna Beach",
+      "n": 331.0,
+      "mae": 1.0429135578996827,
+      "bias": 0.15541831244154639,
+      "true_mean": 3.495468277945619
+    }
+  ],
+  "failure_cases": [
+    {
+      "user_idx": 22258,
+      "n_history": 15,
+      "top_history": [
+        "All in the Family (5.0)",
+        "Freaks & Geeks (5.0)",
+        "The Larry Sanders Show (5.0)",
+        "Sex and the City (4.9)",
+        "Dead Like Me (4.5)"
+      ],
+      "loved_in_test": [
+        "Star Trek: Deep Space Nine",
+        "Star Trek: The Next Generation"
+      ],
+      "recommended": [
+        "Six Feet Under",
+        "Gilmore Girls",
+        "The Sopranos",
+        "The O.C.",
+        "Monk"
+      ]
+    },
+    {
+      "user_idx": 1504,
+      "n_history": 14,
+      "top_history": [
+        "Strangers with Candy (5.0)",
+        "Oz (5.0)",
+        "Six Feet Under (5.0)",
+        "Michael Moore's The Awful Truth (5.0)",
+        "Friends (5.0)"
+      ],
+      "loved_in_test": [
+        "Dead Like Me",
+        "Angel"
+      ],
+      "recommended": [
+        "The Sopranos",
+        "Curb Your Enthusiasm",
+        "The Kids in the Hall",
+        "The Office",
+        "South Park"
+      ]
+    },
+    {
+      "user_idx": 32968,
+      "n_history": 39,
+      "top_history": [
+        "Quantum Leap (5.0)",
+        "Night Court (5.0)",
+        "Stargate SG-1 (4.8)",
+        "MASH (4.6)",
+        "Highlander (4.5)"
+      ],
+      "loved_in_test": [
+        "Quincy, M.E.",
+        "21 Jump Street",
+        "Cheers",
+        "Taxi"
+      ],
+      "recommended": [
+        "Babylon 5",
+        "The 4400",
+        "Friends",
+        "Alias",
+        "Monk"
+      ]
+    },
+    {
+      "user_idx": 41539,
+      "n_history": 15,
+      "top_history": [
+        "The Simpsons (5.0)",
+        "The Twilight Zone (4.8)",
+        "24 (4.7)",
+        "Mork & Mindy (4.0)",
+        "Absolutely Fabulous (4.0)"
+      ],
+      "loved_in_test": [
+        "Family Business",
+        "Law & Order"
+      ],
+      "recommended": [
+        "Friends",
+        "Sex and the City",
+        "South Park",
+        "Star Trek: The Next Generation",
+        "Six Feet Under"
+      ]
+    },
+    {
+      "user_idx": 20546,
+      "n_history": 12,
+      "top_history": [
+        "Smallville (4.0)",
+        "Hercules: The Legendary Journeys (4.0)",
+        "The Challenge of the Superfriends (4.0)",
+        "Dead Like Me (4.0)",
+        "Xena: Warrior Princess (4.0)"
+      ],
+      "loved_in_test": [
+        "Transformers"
+      ],
+      "recommended": [
+        "Buffy the Vampire Slayer",
+        "Angel",
+        "Star Trek: The Next Generation",
+        "Stargate SG-1",
+        "Family Guy"
+      ]
+    }
+  ],
+  "overall_hit@10": 0.35074205744596804
+}

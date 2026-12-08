@@ -28,9 +28,13 @@ nb.cells = [
          "shows.sort_values('n_ratings', ascending=False).head(10)[['show_name','year','n_titles','n_ratings','mean_rating']]"),
     md("## 2. Model comparison on the test set\nRating accuracy (RMSE, MAE) and top-10 ranking (Precision, Recall, "
        "NDCG, HitRate, catalog coverage). Relevant = held-out show rated ≥ 4★."),
-    code("base, final = j('baselines.json'), j('final.json')\n"
-         "rows = {k: v['test'] for k, v in base.items()}\nrows['ClubRec (ours)'] = final['test']\n"
+    code("base, final = j('baselines.json'), j('final.json')\nsel = j('final_selected.json')\n"
+         "rows = {k: v['test'] for k, v in base.items()}\nrows['ClubRec full'] = final['test']\n"
+         "rows[f\"ClubRec selected ({sel['variant']})\"] = sel['test']\n"
+         "sig = j('significance.json')\nrows['ClubRec rating-optimal'] = sig['rating_optimal_variant']['test']\n"
          "pd.DataFrame(rows).T.drop(columns='n_eval_users')"),
+    md("**Is the gain over Item-kNN real?** Paired bootstrap over per-user NDCG@10 on the test set:"),
+    code("pd.DataFrame(sig['paired_ndcg_tests_test_split']).T"),
     code("display(Image(F / 'model_comparison.png'))"),
     md("## 3. Hyperparameter tuning\n**Round 1 (v1, single head)** showed BPR on the rating output destroys calibration: "
        "ranking improves while val RMSE climbs above the global-mean baseline. Weight decay does not help."),
@@ -46,7 +50,10 @@ nb.cells = [
          ".sort_values('val_ndcg@10', ascending=False)"),
     code("display(Image(F / 'tuning.png'))"),
     md("## 4. Training curves of the selected model"),
-    code("print('selected:', final['winner'])\nprint(json.dumps(final['config'], indent=1))\ndisplay(Image(F / 'training_curves.png'))"),
+    md("After the ablation (section 5), the variant with the best **validation** NDCG (with a calibration guard on val RMSE) "
+       "was retrained and deployed. Its curves:"),
+    code("print('tuned config:', final['winner'], '| deployed variant:', sel['variant'])\nprint(sel['selection_rule'])\n"
+         "print(json.dumps(sel['config'], indent=1))\ndisplay(Image(F / 'training_curves.png'))"),
     md("## 5. Ablation study\nEach row retrains the selected config with one component removed."),
     code("a = j('ablation.json')\npd.DataFrame({k: v['test'] for k, v in a.items()}).T"
          "[['rmse','mae','ndcg@10','recall@10','hit@10','coverage']]"),
@@ -70,7 +77,7 @@ nb.cells = [
     md("## 9. Fold-in (what the web app runs)\nThe app can't retrain per club, so it fits each member's vector from "
        "their ratings with frozen show parameters (ridge regression, MLP branch dropped)."),
     code("fo = j('foldin.json')\nprint('lambda =', fo['lambda'])\n"
-         "pd.DataFrame({'ClubRec (full)': final['test'], 'Fold-in (app)': fo['test']}).T[['rmse','ndcg@10','recall@10','hit@10']]"),
+         "pd.DataFrame({'ClubRec deployed (full network)': sel['test'], 'Fold-in (app)': fo['test']}).T[['rmse','ndcg@10','recall@10','hit@10']]"),
     md("## 10. Live demo: one club"),
     code("import numpy as np, torch\nfrom data import load\nfrom groups import load_clubrec, aggregate, club_seen, club_context, topk_for_club\n"
          "ds = load(); model = load_clubrec(ds)\nclubs = j('clubs.json'); club = clubs[0]\n"

@@ -1,7 +1,7 @@
 # Setup
 
 Tested on macOS (Apple Silicon), Python 3.13. Everything runs on CPU; a full reproduction takes about
-1.5 hours (most of it hyperparameter tuning). No GPU is needed.
+2 hours (most of it hyperparameter tuning and ablations). No GPU is needed.
 
 ## 1. Environment
 
@@ -37,15 +37,22 @@ Run from the `src/` directory (modules import each other by name):
 ```bash
 cd src
 python run_experiments.py --stage baselines   # ~10 s
-python run_experiments.py --stage tune        # ~40 min, 8 two-head configs (resumable)
-python run_experiments.py --stage final       # trains the selected config, saves models/clubrec.pt
-python run_experiments.py --stage ablation    # ~15 min, 6 variants
+python run_experiments.py --stage tune        # 8 two-head configs, ~40 min (resumable; --only/--threads for parallel workers)
+python run_experiments.py --stage final       # trains the selected config -> models/clubrec.pt
+python run_experiments.py --stage ablation    # 6 variants, ~25 min with 3 parallel workers
+python run_experiments.py --stage select      # picks the best ablation variant on validation, retrains, deploys it
 python error_analysis.py
-python groups.py                              # simulated clubs + group aggregation
+python groups.py                              # 800 simulated clubs + group aggregation + paired tests
 python foldin.py                              # fold-in check + exports app/clubrec_shows.json
-python claude_recs.py --n-clubs 40            # Claude Haiku 5.5, 3 prompt designs (needs API key, < $0.50)
-python make_figures.py                        # docs/figures/*.png
+python significance.py                        # paired bootstrap vs baselines + rating-optimal variant
+python fairness_check.py                      # baselines with the same train+val history as the fold-in
+python claude_recs.py --n-clubs 60            # Claude Haiku 5.5, 3 prompt designs (cached; ~$0.73 uncached)
+python make_figures.py && python report_tables.py
 ```
+
+Or run everything after tuning in one go: `bash scripts/run_after_tuning.sh`. That script waits for
+tuning workers and runs final + ablation; then `bash scripts/run_after_ablation.sh` runs the rest.
+Round-1 (v1 single-head) tuning results are kept in `results/tuning_v1_single_head.json`.
 
 `results/` holds every metric as JSON/CSV; `results/log_*.txt` are the console logs.
 

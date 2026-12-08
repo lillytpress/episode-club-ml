@@ -166,9 +166,39 @@ def stage_ablation(ds, device, epochs, only=None):
     dump("ablation.json", res)
 
 
+def stage_select(ds, device, epochs):
+    """Model selection after the ablation, on validation only: the variant with the best val NDCG@10
+    whose val RMSE is at most 0.02 worse than the full model's (a calibration guard, since least-misery
+    aggregation needs meaningful star predictions). Retrains it and saves it as models/clubrec.pt;
+    the full model is kept as models/clubrec_full.pt."""
+    ab = load_json("ablation.json")
+    full_rmse = ab["full"]["val"]["rmse"]
+    ok = {k: v for k, v in ab.items() if v["val"]["rmse"] <= full_rmse + 0.02}
+    winner = max(ok, key=lambda k: ok[k]["val"]["ndcg@10"])
+    print(f"[select] candidates: { {k: round(v['val']['ndcg@10'], 4) for k, v in ok.items()} } -> {winner}", flush=True)
+    full_ck = MODELS / "clubrec.pt"
+    if not (MODELS / "clubrec_full.pt").exists():
+        full_ck.rename(MODELS / "clubrec_full.pt")
+    if winner == "full":
+        (MODELS / "clubrec.pt").write_bytes((MODELS / "clubrec_full.pt").read_bytes())
+        res = {**load_json("final.json"), "variant": "full"}
+    else:
+        cfg, _ = best_config(epochs)
+        cfg = replace(cfg, **ABLATIONS[winner])
+        model, hist = train_clubrec(ds, cfg, device, val_users=None)
+        torch.save({"state_dict": model.state_dict(), "config": cfg.to_dict(), "n_users": ds.n_users,
+                    "n_shows": ds.n_shows, "mu": float(model.mu)}, MODELS / "clubrec.pt")
+        res = {"variant": winner, "winner": f"{load_json('final.json')['winner']} − {winner}",
+               "config": cfg.to_dict(), "history": hist,
+               "val": clubrec_eval(ds, model, device, "val"), "test": clubrec_eval(ds, model, device, "test")}
+    res["selection_rule"] = "best val NDCG@10 among ablation variants with val RMSE <= full + 0.02"
+    print("[select] test:", json.dumps(res["test"]))
+    dump("final_selected.json", res)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", default="all", choices=["all", "baselines", "tune", "final", "ablation"])
+    ap.add_argument("--stage", default="all", choices=["all", "baselines", "tune", "final", "ablation", "select"])
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--only", nargs="*", help="tune/ablation: run only these names")
     ap.add_argument("--threads", type=int, default=0, help="torch threads (0 = default)")
@@ -187,6 +217,8 @@ def main():
         stage_final(ds, device, args.epochs)
     if args.stage in ("all", "ablation"):
         stage_ablation(ds, device, args.epochs, args.only)
+    if args.stage in ("all", "select"):
+        stage_select(ds, device, args.epochs)
 
 
 if __name__ == "__main__":

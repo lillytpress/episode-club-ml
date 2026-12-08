@@ -46,7 +46,7 @@ def hbar(ax, labels, values, highlight=None, fmt="{:.3f}", color=None):
 
 
 def training_curves():
-    final = j("final.json")
+    final = j("final_selected.json") or j("final.json")
     if not final:
         return
     h = pd.DataFrame(final["history"])
@@ -121,7 +121,10 @@ def model_comparison():
     if not (base and final):
         return
     rows = {k: v["test"] for k, v in base.items()}
-    rows["ClubRec (ours)"] = final["test"]
+    rows["ClubRec full"] = final["test"]
+    sel = j("final_selected.json")
+    if sel and sel.get("variant") != "full":
+        rows[f"ClubRec selected ({sel['variant'].replace('_', ' ')})"] = sel["test"]
     labels = list(rows)
     fig, axes = plt.subplots(1, 4, figsize=(15, 3.2))
     for ax, (m, title) in zip(axes, [("ndcg@10", "NDCG@10 ↑"), ("recall@10", "Recall@10 ↑"),

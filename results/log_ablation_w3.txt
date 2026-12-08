@@ -1,0 +1,33 @@
+device=cpu users=43676 shows=403 train=752286 val=92858 test=92858
+[ablation] no_side_features: {'use_side': False}
+  ep  1 loss 4.2498 train_rmse 0.9920 val_rmse 1.0445 val_ndcg 0.1172 (43s)
+  ep  2 loss 2.9728 train_rmse 0.9643 val_rmse 1.0333 val_ndcg 0.1266 (54s)
+  ep  3 loss 2.6037 train_rmse 0.9355 val_rmse 1.0341 val_ndcg 0.1492 (53s)
+  ep  4 loss 2.3780 train_rmse 0.9048 val_rmse 1.0304 val_ndcg 0.1617 (50s)
+  ep  5 loss 2.2108 train_rmse 0.8738 val_rmse 1.0310 val_ndcg 0.1698 (52s)
+  ep  6 loss 2.0773 train_rmse 0.8490 val_rmse 1.0326 val_ndcg 0.1731 (51s)
+  ep  7 loss 1.9695 train_rmse 0.8237 val_rmse 1.0318 val_ndcg 0.1780 (51s)
+  ep  8 loss 1.8776 train_rmse 0.7898 val_rmse 1.0361 val_ndcg 0.1785 (43s)
+  ep  9 loss 1.8026 train_rmse 0.7607 val_rmse 1.0435 val_ndcg 0.1795 (40s)
+  ep 10 loss 1.7234 train_rmse 0.7338 val_rmse 1.0471 val_ndcg 0.1767 (41s)
+  ep 11 loss 1.6630 train_rmse 0.7070 val_rmse 1.0507 val_ndcg 0.1787 (40s)
+  ep 12 loss 1.6039 train_rmse 0.6768 val_rmse 1.0566 val_ndcg 0.1779 (41s)
+  ep 13 loss 1.5570 train_rmse 0.6506 val_rmse 1.0607 val_ndcg 0.1763 (41s)
+  ep 14 loss 1.5064 train_rmse 0.6268 val_rmse 1.0645 val_ndcg 0.1750 (40s)
+  early stop at epoch 14 (best val NDCG 0.1795)
+[ablation] no_side_features test: {"rmse": 1.0569022978534235, "mae": 0.7905587743183572, "precision@10": 0.03943908357316179, "recall@10": 0.26187512369918614, "ndcg@10": 0.14973649943456674, "hit@10": 0.3502059703177022, "coverage": 0.9255583126550868, "n_eval_users": 35442}
+[ablation] no_l2_regularization: {'l2_emb': 0.0, 'l2_eng': 0.0}
+  ep  1 loss 4.0027 train_rmse 0.9521 val_rmse 1.0398 val_ndcg 0.1208 (36s)
+  ep  2 loss 2.6323 train_rmse 0.6877 val_rmse 1.0143 val_ndcg 0.1378 (36s)
+  ep  3 loss 1.9229 train_rmse 0.4232 val_rmse 1.0202 val_ndcg 0.1549 (37s)
+  ep  4 loss 1.5654 train_rmse 0.2983 val_rmse 1.0242 val_ndcg 0.1634 (39s)
+  ep  5 loss 1.3545 train_rmse 0.2293 val_rmse 1.0313 val_ndcg 0.1689 (36s)
+  ep  6 loss 1.2087 train_rmse 0.1917 val_rmse 1.0360 val_ndcg 0.1701 (36s)
+  ep  7 loss 1.0926 train_rmse 0.1685 val_rmse 1.0398 val_ndcg 0.1729 (36s)
+  ep  8 loss 1.0031 train_rmse 0.1581 val_rmse 1.0423 val_ndcg 0.1714 (36s)
+  ep  9 loss 0.9335 train_rmse 0.1513 val_rmse 1.0449 val_ndcg 0.1719 (36s)
+  ep 10 loss 0.8726 train_rmse 0.1469 val_rmse 1.0463 val_ndcg 0.1723 (37s)
+  ep 11 loss 0.8265 train_rmse 0.1437 val_rmse 1.0486 val_ndcg 0.1696 (38s)
+  ep 12 loss 0.7820 train_rmse 0.1393 val_rmse 1.0491 val_ndcg 0.1685 (38s)
+  early stop at epoch 12 (best val NDCG 0.1729)
+[ablation] no_l2_regularization test: {"rmse": 1.0536048735005847, "mae": 0.8078483970185426, "precision@10": 0.03770103267309971, "recall@10": 0.2518947246037874, "ndcg@10": 0.14536118728849287, "hit@10": 0.3372552339032786, "coverage": 0.8684863523573201, "n_eval_users": 35442}

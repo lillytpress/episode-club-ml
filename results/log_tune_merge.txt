@@ -1,0 +1,2 @@
+device=cpu users=43676 shows=403 train=752286 val=92858 test=92858
+[tune] best so far: T6_d128_bpr5_l2r.5_l2e.005 0.17497460322527117

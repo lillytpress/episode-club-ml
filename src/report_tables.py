@@ -48,7 +48,13 @@ def main():
     base, final = j("baselines.json"), j("final.json")
     if base and final:
         rows = {k: v["test"] for k, v in base.items()}
-        rows["**ClubRec (ours)**"] = final["test"]
+        rows["ClubRec, full (MLP + side features)"] = final["test"]
+        sel = j("final_selected.json")
+        if sel and sel.get("variant") != "full":
+            rows[f"**ClubRec, selected ({sel['variant']})**"] = sel["test"]
+        sig = j("significance.json")
+        if sig and "rating_optimal_variant" in sig:
+            rows[f"ClubRec, rating-optimal ({sig['rating_optimal_variant']['config_name']})"] = sig["rating_optimal_variant"]["test"]
         df = pd.DataFrame(rows).T[["rmse", "mae", "precision@10", "recall@10", "ndcg@10", "hit@10", "coverage"]]
         df.columns = ["RMSE ↓", "MAE ↓", "P@10 ↑", "R@10 ↑", "NDCG@10 ↑", "Hit@10 ↑", "Coverage"]
         out += ["### Test set: model comparison", "",
@@ -111,11 +117,26 @@ def main():
                 f"Total Claude usage: {c['usage']['calls']} calls, ${c['usage']['cost_usd']:.2f}, "
                 f"{c['usage']['cache_read_input_tokens']:,} prompt-cache read tokens.", ""]
 
+    sig = j("significance.json")
+    if sig:
+        df = pd.DataFrame(sig["paired_ndcg_tests_test_split"]).T[["clubrec_ndcg", "baseline_ndcg", "rel_improvement", "p_value",
+                                                                   "share_users_clubrec_better", "share_users_baseline_better"]]
+        df.columns = ["ClubRec NDCG", "baseline NDCG", "rel. gain", "p (paired bootstrap)", "users ClubRec better", "users baseline better"]
+        out += [f"### Paired significance (per-user NDCG@10, {sig['n_users']:,} test users; p = 0 means < 0.0002)", "", table(df), ""]
+
     fo = j("foldin.json")
-    if fo and final:
-        df = pd.DataFrame({"ClubRec (full model)": final["test"], "Fold-in (what the app runs)": fo["test"]}).T
+    sel = j("final_selected.json") or final
+    if fo and sel:
+        df = pd.DataFrame({"ClubRec selected, trained embeddings (train-only history)": sel["test"], "Fold-in (what the app runs)": fo["test"]}).T
         df = df[["rmse", "ndcg@10", "recall@10", "hit@10"]]
-        out += ["### Fold-in used by the web app (test set)", "", table(df), ""]
+        fair = j("foldin_fairness.json")
+        if fair:
+            for k, v in fair.items():
+                if not k.startswith("Fold-in"):
+                    df.loc[k] = [float("nan"), v["ndcg@10"], v["recall@10"], v["hit@10"]]
+        out += ["### Fold-in used by the web app (test set)", "",
+                "The fold-in uses each user's train+val ratings as history; the baselines marked \"train+val history\" "
+                "get the same history for a fair comparison.", "", table(df), ""]
 
     (ROOT / "docs" / "results_tables.md").write_text("\n".join(out))
     print("\n".join(out))

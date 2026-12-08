@@ -1,0 +1,1 @@
+device=cpu users=43676 shows=403 train=752286 val=92858 test=92858

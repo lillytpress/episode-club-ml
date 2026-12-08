@@ -1,0 +1,428 @@
+{
+  "overall": [
+    {
+      "system": "Claude: app",
+      "member_hit": 0.1082,
+      "member_ndcg": 0.0482,
+      "all_satisfied": 0.0,
+      "misery": 0.0083,
+      "member_hit@3": 0.071,
+      "n_valid": 4.9417,
+      "in_catalog_rate": 0.495,
+      "seen_violations": 0.0083,
+      "grounded_rate": 1.0,
+      "cost_usd": 0.0026,
+      "latency_sec": 18.1271
+    },
+    {
+      "system": "Claude: catalog",
+      "member_hit": 0.2118,
+      "member_ndcg": 0.0747,
+      "all_satisfied": 0.0083,
+      "misery": 0.0333,
+      "member_hit@3": 0.0703,
+      "n_valid": 9.95,
+      "in_catalog_rate": 1.0,
+      "seen_violations": 0.05,
+      "grounded_rate": 1.0,
+      "cost_usd": 0.0018,
+      "latency_sec": 12.4082
+    },
+    {
+      "system": "Claude: hybrid",
+      "member_hit": 0.2207,
+      "member_ndcg": 0.09,
+      "all_satisfied": 0.0083,
+      "misery": 0.025,
+      "member_hit@3": 0.1017,
+      "n_valid": 9.9917,
+      "in_catalog_rate": 1.0,
+      "seen_violations": 0.0,
+      "grounded_rate": 0.9882,
+      "cost_usd": 0.0017,
+      "latency_sec": 9.6737
+    },
+    {
+      "system": "ClubRec: average",
+      "member_hit": 0.2051,
+      "member_ndcg": 0.0809,
+      "all_satisfied": 0.0,
+      "misery": 0.0333,
+      "member_hit@3": 0.0674,
+      "n_valid": 10.0,
+      "in_catalog_rate": 1.0,
+      "seen_violations": 0.0,
+      "grounded_rate": NaN,
+      "cost_usd": 0.0,
+      "latency_sec": NaN
+    },
+    {
+      "system": "ClubRec: least misery",
+      "member_hit": 0.1732,
+      "member_ndcg": 0.0703,
+      "all_satisfied": 0.0,
+      "misery": 0.0417,
+      "member_hit@3": 0.0669,
+      "n_valid": 10.0,
+      "in_catalog_rate": 1.0,
+      "seen_violations": 0.0,
+      "grounded_rate": NaN,
+      "cost_usd": 0.0,
+      "latency_sec": NaN
+    },
+    {
+      "system": "Item-kNN: average",
+      "member_hit": 0.1635,
+      "member_ndcg": 0.0688,
+      "all_satisfied": 0.0,
+      "misery": 0.0167,
+      "member_hit@3": 0.0803,
+      "n_valid": 10.0,
+      "in_catalog_rate": 1.0,
+      "seen_violations": 0.0,
+      "grounded_rate": NaN,
+      "cost_usd": 0.0,
+      "latency_sec": NaN
+    },
+    {
+      "system": "Popularity",
+      "member_hit": 0.2131,
+      "member_ndcg": 0.081,
+      "all_satisfied": 0.0083,
+      "misery": 0.025,
+      "member_hit@3": 0.0908,
+      "n_valid": 10.0,
+      "in_catalog_rate": 1.0,
+      "seen_violations": 0.0,
+      "grounded_rate": NaN,
+      "cost_usd": 0.0,
+      "latency_sec": NaN
+    }
+  ],
+  "ci_member_hit": {
+    "Claude: app": {
+      "member_hit": 0.10819444444444445,
+      "ci_low": 0.08125,
+      "ci_high": 0.13791666666666666
+    },
+    "Claude: catalog": {
+      "member_hit": 0.21180555555555555,
+      "ci_low": 0.17831249999999998,
+      "ci_high": 0.24805555555555556
+    },
+    "Claude: hybrid": {
+      "member_hit": 0.22069444444444442,
+      "ci_low": 0.18249652777777778,
+      "ci_high": 0.26028472222222215
+    },
+    "ClubRec: average": {
+      "member_hit": 0.2051388888888889,
+      "ci_low": 0.16749305555555558,
+      "ci_high": 0.24222569444444444
+    },
+    "ClubRec: least misery": {
+      "member_hit": 0.17319444444444443,
+      "ci_low": 0.13957986111111112,
+      "ci_high": 0.20542013888888885
+    },
+    "Item-kNN: average": {
+      "member_hit": 0.1634722222222222,
+      "ci_low": 0.13277777777777777,
+      "ci_high": 0.19555902777777776
+    },
+    "Popularity": {
+      "member_hit": 0.21305555555555553,
+      "ci_low": 0.17541319444444442,
+      "ci_high": 0.2514166666666665
+    }
+  },
+  "paired_vs_clubrec_least_misery": {
+    "Claude: app": {
+      "diff_vs_clubrec_lm": -0.06499999999999999,
+      "p_value": 0.0008
+    },
+    "Claude: catalog": {
+      "diff_vs_clubrec_lm": 0.03861111111111111,
+      "p_value": 0.0624
+    },
+    "Claude: hybrid": {
+      "diff_vs_clubrec_lm": 0.047499999999999994,
+      "p_value": 0.0064
+    },
+    "ClubRec: average": {
+      "diff_vs_clubrec_lm": 0.03194444444444444,
+      "p_value": 0.0004
+    },
+    "Item-kNN: average": {
+      "diff_vs_clubrec_lm": -0.00972222222222222,
+      "p_value": 0.5892
+    },
+    "Popularity": {
+      "diff_vs_clubrec_lm": 0.03986111111111111,
+      "p_value": 0.0092
+    }
+  },
+  "by_kind": [
+    {
+      "kind": "like-minded",
+      "system": "Claude: app",
+      "member_hit": 0.1108,
+      "member_ndcg": 0.0488,
+      "all_satisfied": 0.0,
+      "misery": 0.0167
+    },
+    {
+      "kind": "like-minded",
+      "system": "Claude: catalog",
+      "member_hit": 0.2036,
+      "member_ndcg": 0.0776,
+      "all_satisfied": 0.0,
+      "misery": 0.0333
+    },
+    {
+      "kind": "like-minded",
+      "system": "Claude: hybrid",
+      "member_hit": 0.2336,
+      "member_ndcg": 0.1046,
+      "all_satisfied": 0.0,
+      "misery": 0.0333
+    },
+    {
+      "kind": "like-minded",
+      "system": "ClubRec: average",
+      "member_hit": 0.2158,
+      "member_ndcg": 0.0971,
+      "all_satisfied": 0.0,
+      "misery": 0.0333
+    },
+    {
+      "kind": "like-minded",
+      "system": "ClubRec: least misery",
+      "member_hit": 0.1817,
+      "member_ndcg": 0.0784,
+      "all_satisfied": 0.0,
+      "misery": 0.05
+    },
+    {
+      "kind": "like-minded",
+      "system": "Item-kNN: average",
+      "member_hit": 0.1408,
+      "member_ndcg": 0.0689,
+      "all_satisfied": 0.0,
+      "misery": 0.0167
+    },
+    {
+      "kind": "like-minded",
+      "system": "Popularity",
+      "member_hit": 0.2169,
+      "member_ndcg": 0.085,
+      "all_satisfied": 0.0,
+      "misery": 0.0167
+    },
+    {
+      "kind": "random",
+      "system": "Claude: app",
+      "member_hit": 0.1056,
+      "member_ndcg": 0.0475,
+      "all_satisfied": 0.0,
+      "misery": 0.0
+    },
+    {
+      "kind": "random",
+      "system": "Claude: catalog",
+      "member_hit": 0.22,
+      "member_ndcg": 0.0718,
+      "all_satisfied": 0.0167,
+      "misery": 0.0333
+    },
+    {
+      "kind": "random",
+      "system": "Claude: hybrid",
+      "member_hit": 0.2078,
+      "member_ndcg": 0.0755,
+      "all_satisfied": 0.0167,
+      "misery": 0.0167
+    },
+    {
+      "kind": "random",
+      "system": "ClubRec: average",
+      "member_hit": 0.1944,
+      "member_ndcg": 0.0647,
+      "all_satisfied": 0.0,
+      "misery": 0.0333
+    },
+    {
+      "kind": "random",
+      "system": "ClubRec: least misery",
+      "member_hit": 0.1647,
+      "member_ndcg": 0.0622,
+      "all_satisfied": 0.0,
+      "misery": 0.0333
+    },
+    {
+      "kind": "random",
+      "system": "Item-kNN: average",
+      "member_hit": 0.1861,
+      "member_ndcg": 0.0687,
+      "all_satisfied": 0.0,
+      "misery": 0.0167
+    },
+    {
+      "kind": "random",
+      "system": "Popularity",
+      "member_hit": 0.2092,
+      "member_ndcg": 0.077,
+      "all_satisfied": 0.0167,
+      "misery": 0.0333
+    }
+  ],
+  "usage": {
+    "calls": 360,
+    "cache_hits": 0,
+    "errors": 0,
+    "input_tokens": 1649755,
+    "output_tokens": 1116802,
+    "cache_read_input_tokens": 665284,
+    "cache_creation_input_tokens": 11276,
+    "cost_usd": 0.7314388399999996
+  },
+  "n_clubs": 120,
+  "examples": [
+    {
+      "club_id": "R000",
+      "members": {
+        "m1": "Ana",
+        "m2": "Ben",
+        "m3": "Cam",
+        "m4": "Dee"
+      },
+      "picks": [
+        {
+          "title": "Fawlty Towers",
+          "reason": "It has the highest predicted group average (4.1 for Ana, 3.7 for Ben, 4.3 for Cam and Dee), and Ben's 3.7 is still solidly positive. Ana's 4.0 on Cheers and Cam's 4.0 on The Jeffersons suggest a taste for sitcoms with sharp characters."
+        },
+        {
+          "title": "Twin Peaks",
+          "reason": "Predicted to be liked across the group (4.1 Ana, 3.7 Ben, 4.3 Cam and Dee), with Cam and Dee the strongest fans. Cam's 4.5 for The Sopranos and Ana's 4.5 for The X-Files point to appetite for dark, mysterious drama."
+        },
+        {
+          "title": "The West Wing",
+          "reason": "Predicted 4.1 for Ana, 3.7 for Ben, and 4.3 for both Cam and Dee. Ana's 5.0 for Six Feet Under and 5.0 for The Wire suggest she rewards strong, well-written drama."
+        }
+      ]
+    },
+    {
+      "club_id": "R001",
+      "members": {
+        "m1": "Ana",
+        "m2": "Ben",
+        "m3": "Cam",
+        "m4": "Dee"
+      },
+      "picks": [
+        {
+          "title": "Freaks & Geeks",
+          "reason": "Predicted highest for the group at 4.2 for Ana, 4.5 for Ben, 4.4 for Cam and 4.6 for Dee, and Dee's actual ratings lean generous (Newsradio 5.0, Party of Five 5.0)."
+        },
+        {
+          "title": "Scrubs",
+          "reason": "Predicted 4.2 for Ana, 4.5 for Ben, 4.3 for Cam and 4.6 for Dee; Ana already rated ER 4.0 and Cam rated ER 4.0, so a comedy-drama in that vein should land well."
+        },
+        {
+          "title": "Fawlty Towers",
+          "reason": "Predicted 4.1 for Ana, 4.4 for Ben, 4.3 for Cam and 4.5 for Dee, and Cam's history of 5.0s for Frasier and I Love Lucy suggests a strong fit with her sitcom taste."
+        }
+      ]
+    },
+    {
+      "club_id": "R002",
+      "members": {
+        "m1": "Ana",
+        "m2": "Ben",
+        "m3": "Cam"
+      },
+      "picks": [
+        {
+          "title": "Freaks & Geeks",
+          "reason": "It has the highest predicted scores on the list, with Ben at 4.0, Ana at 3.6, and Cam at 3.1. Ben rated Monk at 4.0 and Dead Like Me at 5.0, and Cam rated Dead Like Me at 5.0, so the group has shared taste in this kind of show."
+        },
+        {
+          "title": "Battlestar Galactica",
+          "reason": "Ben (3.8) and Ana (3.5) are predicted to enjoy it, and Cam is at 3.0. Ben rated Babylon 5 at 5.0 and Farscape at 4.5, Ana rated Babylon 5 at 5.0, and Cam rated Farscape at 4.0."
+        },
+        {
+          "title": "Twin Peaks",
+          "reason": "Predicted scores are 3.8 for Ben, 3.5 for Ana, and 3.0 for Cam. Ben rated Buffy at 4.2 and Ana rated Babylon 5 at 5.0, which suggests they like offbeat genre dramas."
+        }
+      ]
+    },
+    {
+      "club_id": "R003",
+      "members": {
+        "m1": "Ana",
+        "m2": "Ben",
+        "m3": "Cam",
+        "m4": "Dee"
+      },
+      "picks": [
+        {
+          "title": "Arrested Development",
+          "reason": "Predicted 4.3 to 4.5 for everyone, and Ana gave Curb Your Enthusiasm a 5 and The King of Queens a 5, so she clearly enjoys sharp, character-driven comedy. Dee's 5 for Will & Grace points the same way."
+        },
+        {
+          "title": "Seinfeld",
+          "reason": "Predicted 4.3 to 4.5 across the group, and Ana's 5 for Curb Your Enthusiasm suggests she'll enjoy its observational humor. Ben gave The Office a 5, another sitcom he clearly loves."
+        },
+        {
+          "title": "Scrubs",
+          "reason": "Predicted 4.3 to 4.5 for all four members. Ben rated Friends 4.5 and Dee rated Frasier 4, so the club has a track record with lighter ensemble comedies."
+        }
+      ]
+    },
+    {
+      "club_id": "R004",
+      "members": {
+        "m1": "Ana",
+        "m2": "Ben",
+        "m3": "Cam"
+      },
+      "picks": [
+        {
+          "title": "Lost",
+          "reason": "Lost has the highest predicted scores on the slate (Ana 4.3, Ben 3.9, Cam 4.6). Ana's 4.8 for The Sopranos and Ben's 4.4 for The X-Files suggest the group enjoys serialized drama."
+        },
+        {
+          "title": "Deadwood",
+          "reason": "Predicted 4.0 for Ana, 3.6 for Ben and 4.2 for Cam. Ana rated The Sopranos 4.8, and Ben rated Six Feet Under 4.0, so the gritty prestige-drama style fits."
+        },
+        {
+          "title": "Arrested Development",
+          "reason": "Predicted 4.1 for Ana, 3.6 for Ben and 4.3 for Cam. Ana rated Chappelle's Show 5.0 and Family Guy 5.0, and Cam rated Married... with Children 4.5, so sharp, irreverent comedy lands well with the group."
+        }
+      ]
+    },
+    {
+      "club_id": "R005",
+      "members": {
+        "m1": "Ana",
+        "m2": "Ben",
+        "m3": "Cam"
+      },
+      "picks": [
+        {
+          "title": "Family Guy",
+          "reason": "Predicted highest across the group (Ana 4.2, Ben 4.3, Cam 4.4), and Cam already rates animated sitcom The Simpsons at 4.0 with Friends at 4.9, which suggests a taste for irreverent comedy."
+        },
+        {
+          "title": "Freaks & Geeks",
+          "reason": "Predicted 4.1 for Ana, 4.3 for Ben, and 4.4 for Cam. Ben's 4.5 for Dawson's Creek and 4.3 for Buffy point to a fondness for coming-of-age shows like this one."
+        },
+        {
+          "title": "Chappelle's Show",
+          "reason": "Predicted 4.1, 4.2, and 4.3, a steady pick for all three. Cam's 4.9 for Friends and 5.0 for Sex and the City show a fondness for sharp, funny comedy."
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,72 @@
+{
+  "paired_ndcg_tests_test_split": {
+    "Item-kNN": {
+      "clubrec_ndcg": 0.15263322923098804,
+      "baseline_ndcg": 0.1414403110498672,
+      "diff": 0.011192918181120837,
+      "rel_improvement": 0.07913527690966815,
+      "p_value": 0.0,
+      "share_users_clubrec_better": 0.22699057615258733,
+      "share_users_baseline_better": 0.19561537159302522
+    },
+    "Popularity": {
+      "clubrec_ndcg": 0.15263322923098804,
+      "baseline_ndcg": 0.10777496361449507,
+      "diff": 0.044858265616492976,
+      "rel_improvement": 0.41622157978126023,
+      "p_value": 0.0,
+      "share_users_clubrec_better": 0.24956266576378308,
+      "share_users_baseline_better": 0.15667851701371255
+    },
+    "SVD-MF": {
+      "clubrec_ndcg": 0.15263322923098804,
+      "baseline_ndcg": 0.08815261571249271,
+      "diff": 0.06448061351849534,
+      "rel_improvement": 0.7314656859281073,
+      "p_value": 0.0,
+      "share_users_clubrec_better": 0.28793521810281586,
+      "share_users_baseline_better": 0.1696010383161221
+    }
+  },
+  "n_users": 35442,
+  "rating_optimal_variant": {
+    "config_name": "T1_d64_bpr0.5_l2.05",
+    "config": {
+      "dim": 64,
+      "mlp_hidden": 128,
+      "dropout": 0.2,
+      "lr": 0.002,
+      "weight_decay": 1e-05,
+      "bpr_weight": 0.5,
+      "l2_emb": 0.05,
+      "l2_eng": null,
+      "batch_size": 4096,
+      "epochs": 30,
+      "patience": 5,
+      "use_mlp": true,
+      "use_bias": true,
+      "use_side": true,
+      "two_head": true
+    },
+    "val": {
+      "rmse": 1.0087960705846108,
+      "mae": 0.7588040017767296,
+      "precision@10": 0.03447275259706343,
+      "recall@10": 0.23476287686637584,
+      "ndcg@10": 0.13569946470203095,
+      "hit@10": 0.3098485288143462,
+      "coverage": 0.4119106699751861,
+      "n_eval_users": 34462
+    },
+    "test": {
+      "rmse": 1.0236341758486356,
+      "mae": 0.7724633251158786,
+      "precision@10": 0.030898369166525587,
+      "recall@10": 0.20728165871450377,
+      "ndcg@10": 0.11900560912326019,
+      "hit@10": 0.27896281248236554,
+      "coverage": 0.45161290322580644,
+      "n_eval_users": 35442
+    }
+  }
+}
