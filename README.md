@@ -36,7 +36,8 @@ jupyter lab ../notebooks/results_walkthrough.ipynb
 ```
 
 Full reproduction (data download, tuning, Claude evaluation): **[SETUP.md](SETUP.md)**.
-Try the deployed feature: open a club at **https://episodeclub.vercel.app** → *From the vault*.
+Live app: **https://episodeclub.vercel.app**. The *From the vault: Classic TV picks* section on each club page
+comes from this project (Episode Club branch `clubrec-classic-picks`).
 
 ## Video Links
 
@@ -233,15 +234,18 @@ src/                 all code (data prep, models, training, evaluation, Claude c
   prepare_data.py    Netflix Prize → TV shows, k-core, temporal split
   model.py, train.py ClubRec (custom PyTorch) + training loop
   baselines.py       Global mean, Popularity, Item-kNN, SVD-MF
-  run_experiments.py baselines / tuning / final / ablation stages
+  run_experiments.py baselines / tune / final / ablation / select stages
   error_analysis.py  error slices, popularity bias, failure cases
   groups.py          club simulation + average / least-misery / Borda
   claude_client.py   cached, rate-limited Anthropic client (structured outputs, retries, cost logging)
   claude_recs.py     Claude Haiku 5.5 × 3 prompt designs vs. ML on the same clubs
   foldin.py          fold-in for new users + export for the web app
+  significance.py    paired bootstrap tests vs. baselines + rating-optimal variant
+  fairness_check.py  baselines given the same history as the fold-in
   make_figures.py, report_tables.py
+scripts/             run_after_tuning.sh, run_after_ablation.sh (pipeline orchestration)
 data/processed/      ratings.parquet, shows.csv, summary.json (raw data is downloaded, see SETUP.md)
-models/              clubrec.pt (trained weights + config)
+models/              clubrec.pt (deployed no-MLP variant), clubrec_full.pt (full model); float16 weights
 results/             every metric as JSON/CSV, Claude response cache, training logs
 notebooks/           results_walkthrough.ipynb
 docs/                figures/, data_card.md, PLAN.md, results_tables.md
