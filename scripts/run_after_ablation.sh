@@ -19,6 +19,8 @@ $PY significance.py > $R/log_significance.txt 2>&1 &
 $PY fairness_check.py > $R/log_fairness.txt 2>&1 &
 wait
 echo "[pipeline] $(date) analyses done"
+$PY parity_fixture.py > $R/log_parity.txt 2>&1     # needs foldin.py's export (app/clubrec_shows.json)
+$PY inspect_model.py > $R/log_inspect.txt 2>&1
 $PY claude_recs.py --n-clubs 60 > $R/log_claude.txt 2>&1
 echo "[pipeline] $(date) claude done"
 $PY make_figures.py > /dev/null 2>&1

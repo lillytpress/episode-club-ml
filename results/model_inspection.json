@@ -23,10 +23,10 @@
     "engagement_dot_e": 2.3148
   },
   "latency_cpu_1_thread": {
-    "trained_model_full_catalog_256_users_ms": 23.753,
-    "trained_model_users_per_sec": 10778,
-    "foldin_one_member_ms": 0.113,
-    "club_of_5_foldin_plus_least_misery_top5_ms": 0.59,
+    "trained_model_full_catalog_256_users_ms": 23.443,
+    "trained_model_users_per_sec": 10920,
+    "foldin_one_member_ms": 0.114,
+    "club_of_5_foldin_plus_group_top5_ms": 0.591,
     "n_shows": 403,
     "dim": 128
   }

@@ -5,7 +5,7 @@
    the personalization. Also reports how much each part varies across shows for a typical user.
 2. Inference latency on CPU: (a) the trained model scoring the full catalog for a batch of users, and
    (b) what the web app does per request: fold in each member of a 5-person club from their ratings,
-   then least-misery top 5 (Python reference of the TypeScript route).
+   then the average-aggregated top 5 (Python reference of the TypeScript route).
 
     python src/inspect_model.py      # -> results/model_inspection.json
 
@@ -55,7 +55,7 @@ def main():
         dot_rating = model.user_emb(users) @ model.show_emb.weight.float().T
         dot_eng = model.eng_user(users) @ model.eng_show.weight.float().T
     out["std_across_shows"] = {
-        "show_bias_b_i": round(float(model.show_bias.weight.float().std()), 4),
+        "show_bias_b_i": round(float(model.show_bias.weight.detach().float().std()), 4),
         "rating_dot_pq": float(f"{float(dot_rating.std(dim=1).mean()):.3g}"),
         "engagement_dot_e": round(float(dot_eng.std(dim=1).mean()), 4),
     }
@@ -71,7 +71,7 @@ def main():
         "trained_model_full_catalog_256_users_ms": ms_batch,
         "trained_model_users_per_sec": round(256 / (ms_batch / 1e3)),
         "foldin_one_member_ms": timed(lambda: fold_in_scores(P, *members[0], lam=lam), repeats=200),
-        "club_of_5_foldin_plus_least_misery_top5_ms": timed(lambda: club_picks(P, lam, members), repeats=200),
+        "club_of_5_foldin_plus_group_top5_ms": timed(lambda: club_picks(P, lam, members), repeats=200),
         "n_shows": int(ds.n_shows), "dim": int(P["q"].shape[1]),
     }
     print(json.dumps(out, indent=2))

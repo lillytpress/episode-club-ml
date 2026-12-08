@@ -36,7 +36,7 @@
 | F_low_lr | 25 | 0.118 | 1.245 |
 | G_heavy_bpr | 3 | 0.151 | 1.122 |
 
-### Ablation (test set; each row retrains the selected config without one component)
+### Ablation (test set; each row retrains the tuning winner T6 without one component)
 
 |  | RMSE ↓ | NDCG@10 ↑ | R@10 ↑ | Hit@10 ↑ | Coverage | ΔNDCG vs full |
 |---|---|---|---|---|---|---|
@@ -54,11 +54,11 @@ hit = share of members with ≥ 1 loved show in the club's top 10; misery = shar
 
 |  | hit (like-minded) | hit (random) | ndcg (like-minded) | ndcg (random) | misery (like-minded) | misery (random) |
 |---|---|---|---|---|---|---|
+| ClubRec (personal lists) · individual | 0.269 | 0.270 | 0.120 | 0.111 | — | — |
+| ClubRec · average | 0.199 | 0.188 | 0.084 | 0.078 | 0.048 | 0.068 |
 | Popularity · average | 0.194 | 0.196 | 0.084 | 0.080 | 0.043 | 0.052 |
-| ClubRec · borda | 0.181 | 0.183 | 0.071 | 0.066 | 0.035 | 0.065 |
-| ClubRec (personal lists) · individual | 0.180 | 0.208 | 0.069 | 0.073 | — | — |
-| ClubRec · average | 0.178 | 0.179 | 0.071 | 0.065 | 0.045 | 0.072 |
-| ClubRec · least misery | 0.167 | 0.169 | 0.066 | 0.064 | 0.045 | 0.068 |
+| ClubRec · borda | 0.191 | 0.190 | 0.080 | 0.076 | 0.048 | 0.065 |
+| ClubRec · least misery | 0.166 | 0.171 | 0.069 | 0.068 | 0.045 | 0.068 |
 | Item-kNN · average | 0.149 | 0.159 | 0.066 | 0.062 | 0.022 | 0.052 |
 | Item-kNN · borda | 0.115 | 0.138 | 0.049 | 0.051 | 0.015 | 0.052 |
 | Item-kNN · least misery | 0.106 | 0.120 | 0.041 | 0.048 | 0.020 | 0.043 |
@@ -67,11 +67,11 @@ hit = share of members with ≥ 1 loved show in the club's top 10; misery = shar
 
 |  | hit@10 ↑ | NDCG@10 ↑ | hit@3 ↑ | misery@10 ↓ | in catalog | valid picks | grounded reasons | $/club | latency s |
 |---|---|---|---|---|---|---|---|---|---|
-| Claude: hybrid | **0.219** | **0.090** | **0.101** | 0.025 | 1.000 | 10.000 | 0.988 | 0.002 | 9.678 |
+| Claude: hybrid | **0.234** | **0.091** | **0.105** | 0.033 | 1.000 | 10.000 | 0.983 | 0.002 | 9.994 |
 | Popularity | 0.213 | 0.081 | 0.091 | 0.025 | 1.000 | 10.000 | — | 0.000 | — |
-| Claude: catalog | 0.212 | 0.075 | 0.070 | 0.033 | 1.000 | 9.950 | 1.000 | 0.002 | 12.408 |
-| ClubRec: average | 0.205 | 0.081 | 0.066 | 0.033 | 1.000 | 10.000 | — | 0.000 | — |
-| ClubRec: least misery | 0.173 | 0.070 | 0.067 | 0.042 | 1.000 | 10.000 | — | 0.000 | — |
+| Claude: catalog | 0.212 | 0.075 | 0.070 | 0.033 | 1.000 | 9.950 | 0.999 | 0.002 | 12.408 |
+| ClubRec: average | 0.186 | 0.088 | 0.095 | 0.033 | 1.000 | 10.000 | — | 0.000 | — |
+| ClubRec: least misery | 0.181 | 0.077 | 0.074 | 0.042 | 1.000 | 10.000 | — | 0.000 | — |
 | Item-kNN: average | 0.164 | 0.069 | 0.080 | 0.017 | 1.000 | 10.000 | — | 0.000 | — |
 | Claude: app | 0.108 | 0.048 | 0.071 | 0.008 | 0.495 | 4.942 | 1.000 | 0.003 | 18.127 |
 

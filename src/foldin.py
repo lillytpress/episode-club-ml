@@ -5,7 +5,8 @@ their ratings, holding show parameters fixed:
 
     rating head:     r - mu - b_i  ~=  b_u + <p_u, q_i>        (ridge regression, closed form)
     engagement head: e_u = mean of e_i over the shows they rated (centroid)
-    score(i)       = mu + b_i + b_u + <p_u, q_i> + <e_u, e_i> + c_i
+    stars(i)       = clip(mu + b_i + b_u + <p_u, q_i>, 1, 5)
+    score(i)       = stars(i) + <e_u, e_i> + c_i
 
 The MLP branch is dropped (it needs a learned user embedding); the ablation shows how much it adds.
 This file also exports the show parameters to JSON for the TypeScript port in Episode Club, and
@@ -25,8 +26,6 @@ from data import ROOT, load
 from groups import load_clubrec
 from metrics import evaluate_ranking, rmse
 
-LAMBDA = 5.0  # default ridge strength; main() replaces it with the best value on validation (20.0, results/foldin.json)
-
 
 def show_params(model) -> dict:
     W = lambda e: e.weight.detach().numpy().astype(np.float64)
@@ -37,7 +36,7 @@ def show_params(model) -> dict:
     return p
 
 
-def fold_in_user(P: dict, shows: np.ndarray, ratings: np.ndarray, lam: float = LAMBDA):
+def fold_in_user(P: dict, shows: np.ndarray, ratings: np.ndarray, lam: float):
     """Returns (b_u, p_u, e_u) for one user from their (show, rating) pairs."""
     q = P["q"][shows]
     X = np.hstack([np.ones((len(shows), 1)), q])
@@ -49,7 +48,7 @@ def fold_in_user(P: dict, shows: np.ndarray, ratings: np.ndarray, lam: float = L
     return w[0], w[1:], e_u
 
 
-def fold_in_scores(P: dict, shows: np.ndarray, ratings: np.ndarray, lam: float = LAMBDA):
+def fold_in_scores(P: dict, shows: np.ndarray, ratings: np.ndarray, lam: float):
     """(rank scores, predicted stars) over the whole catalog."""
     b_u, p_u, e_u = fold_in_user(P, shows, ratings, lam)
     stars = np.clip(P["mu"] + P["b"] + b_u + P["q"] @ p_u, 1, 5)
@@ -78,11 +77,11 @@ def evaluate_foldin(ds, P, split: str, lam: float, max_users: int | None = None)
     return out
 
 
-def export(ds, P, path):
+def export(ds, P, path, lam: float):
     shows = ds.shows
     payload = {
         "source": "ClubRec trained on Netflix Prize TV ratings (ECE 386 final project)",
-        "dim": int(P["q"].shape[1]), "mu": round(P["mu"], 4), "lambda": LAMBDA,
+        "dim": int(P["q"].shape[1]), "mu": round(P["mu"], 4), "lambda": lam,
         "shows": [{"name": n, "year": None if np.isnan(y) else int(y),
                    "b": round(float(P["b"][i]), 4), "c": round(float(P["c"][i]), 4),
                    "q": [round(float(x), 4) for x in P["q"][i]], "e": [round(float(x), 4) for x in P["e"][i]]}
@@ -94,19 +93,18 @@ def export(ds, P, path):
 
 
 def main():
-    global LAMBDA
     ds = load()
     model = load_clubrec(ds)
     P = show_params(model)
     sweep = {lam: evaluate_foldin(ds, P, "val", lam, max_users=5000) for lam in (1.0, 5.0, 20.0, 50.0)}
     for lam, r in sweep.items():
         print(f"lambda={lam:5.1f}  val ndcg@10={r['ndcg@10']:.4f} rmse={r['rmse']:.4f}")
-    LAMBDA = max(sweep, key=lambda l: sweep[l]["ndcg@10"])
-    test = evaluate_foldin(ds, P, "test", LAMBDA)
+    lam = max(sweep, key=lambda l: sweep[l]["ndcg@10"])
+    test = evaluate_foldin(ds, P, "test", lam)
     print("fold-in test:", json.dumps(test))
     (ROOT / "results" / "foldin.json").write_text(json.dumps(
-        {"lambda": LAMBDA, "val_sweep": {str(k): v for k, v in sweep.items()}, "test": test}, indent=2))
-    export(ds, P, ROOT / "app" / "clubrec_shows.json")
+        {"lambda": lam, "val_sweep": {str(k): v for k, v in sweep.items()}, "test": test}, indent=2))
+    export(ds, P, ROOT / "app" / "clubrec_shows.json", lam)
 
 
 if __name__ == "__main__":

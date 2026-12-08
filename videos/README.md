@@ -19,7 +19,8 @@ next to the file link.
    scroll to **From the vault: Classic TV picks** (built for this project) → "Dig up classic picks" →
    each pick shows every member's predicted stars → "Add to club".
 3. **The idea (45 s):** trained on 938k real TV ratings from Netflix Prize users; folds each club member in
-   from their own ratings; picks the show nobody will hate (least misery). Use a simple diagram, not code.
+   from their own ratings; picks the shows the whole club is most likely to enjoy (average of members). Use a
+   simple diagram, not code.
 4. **Results (60 s):** model-comparison figure (beats every baseline at ranking); Claude comparison figure
    (the hybrid, where the model proposes and Claude explains, did best; Claude alone suggests modern shows
    outside the catalog).
@@ -36,7 +37,8 @@ next to the file link.
    `src/run_experiments.py`); ablation shows the engagement head is essential and the MLP overfits, so the
    no-MLP variant was selected on validation.
 5. **Error analysis:** regression to the mean, heavy vs light users, popularity bias, a genre-jump failure.
-6. **Clubs:** random vs like-minded; average vs least misery (`src/groups.py`), with paired significance tests.
+6. **Clubs:** random vs like-minded; average vs least misery (`src/groups.py`), with paired significance tests;
+   why the app switched to average.
 7. **Claude:** 3 prompt designs, catalog-match problem, hybrid; cost and latency (`src/claude_recs.py`).
 8. **Production:** cached, rate-limited Claude client (`src/claude_client.py`); fold-in export and the
    TypeScript port, TTL cache, and token-bucket rate limiter in the app; unit tests.

@@ -57,7 +57,7 @@ nb.cells = [
        "was retrained and deployed. Its curves:"),
     code("print('tuned config:', final['winner'], '| deployed variant:', sel['variant'])\nprint(sel['selection_rule'])\n"
          "print(json.dumps(sel['config'], indent=1))\ndisplay(Image(F / 'training_curves.png'))"),
-    md("## 5. Ablation study\nEach row retrains the selected config with one component removed."),
+    md("## 5. Ablation study\nEach row retrains the tuning winner (T6) with one component removed."),
     code("a = j('ablation.json')\npd.DataFrame({k: v['test'] for k, v in a.items()}).T"
          "[['rmse','mae','ndcg@10','recall@10','hit@10','coverage']]"),
     code("display(Image(F / 'ablation.png'))"),

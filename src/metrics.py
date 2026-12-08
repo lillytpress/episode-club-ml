@@ -20,14 +20,17 @@ K = 10
 
 
 def rmse(y: np.ndarray, p: np.ndarray) -> float:
+    """Root mean squared error between true and predicted stars."""
     return float(np.sqrt(np.mean((np.asarray(y) - np.asarray(p)) ** 2)))
 
 
 def mae(y: np.ndarray, p: np.ndarray) -> float:
+    """Mean absolute error between true and predicted stars."""
     return float(np.mean(np.abs(np.asarray(y) - np.asarray(p))))
 
 
 def relevant_sets(heldout: pd.DataFrame) -> dict[int, set[int]]:
+    """user -> set of held-out shows they rated >= RELEVANT (4 stars)."""
     rel = heldout[heldout["rating"] >= RELEVANT]
     return rel.groupby("user_idx")["show_idx"].apply(set).to_dict()
 
@@ -45,6 +48,10 @@ def topk_from_scores(scores: np.ndarray, seen: sp.csr_matrix, users: np.ndarray,
 
 def ranking_metrics(topk: np.ndarray, users: np.ndarray, rel: dict[int, set[int]], n_shows: int,
                     k: int = K) -> dict[str, float]:
+    """Top-k metrics averaged over users (binary relevance):
+    precision = hits / k; recall = hits / |relevant|; hit = 1 if any relevant show is in the top k;
+    NDCG = sum of 1/log2(rank + 1) over hits, divided by the ideal value for min(|relevant|, k) hits;
+    coverage = distinct shows recommended across all users / catalog size."""
     discounts = 1.0 / np.log2(np.arange(2, k + 2))
     prec, rec, ndcg, hit = [], [], [], []
     for row, u in zip(topk, users):

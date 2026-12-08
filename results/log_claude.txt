@@ -1,31 +1,31 @@
                        member_hit  member_ndcg  all_satisfied  misery  member_hit@3  n_valid  in_catalog_rate  seen_violations  grounded_rate  cost_usd  latency_sec
 system                                                                                                                                                              
 Claude: app                0.1082       0.0482         0.0000  0.0083        0.0710   4.9417            0.495           0.0083         1.0000    0.0026      18.1271
-Claude: catalog            0.2118       0.0747         0.0083  0.0333        0.0703   9.9500            1.000           0.0500         1.0000    0.0018      12.4082
-Claude: hybrid             0.2190       0.0898         0.0083  0.0250        0.1007  10.0000            1.000           0.0000         0.9875    0.0017       9.6781
-ClubRec: average           0.2051       0.0808         0.0000  0.0333        0.0657  10.0000            1.000           0.0000            NaN    0.0000          NaN
-ClubRec: least misery      0.1732       0.0703         0.0000  0.0417        0.0669  10.0000            1.000           0.0000            NaN    0.0000          NaN
+Claude: catalog            0.2118       0.0747         0.0083  0.0333        0.0703   9.9500            1.000           0.0500         0.9992    0.0018      12.4082
+Claude: hybrid             0.2338       0.0912         0.0167  0.0333        0.1047  10.0000            1.000           0.0000         0.9825    0.0017       9.9943
+ClubRec: average           0.1862       0.0882         0.0000  0.0333        0.0947  10.0000            1.000           0.0000            NaN    0.0000          NaN
+ClubRec: least misery      0.1815       0.0771         0.0000  0.0417        0.0740  10.0000            1.000           0.0000            NaN    0.0000          NaN
 Item-kNN: average          0.1635       0.0688         0.0000  0.0167        0.0803  10.0000            1.000           0.0000            NaN    0.0000          NaN
 Popularity                 0.2131       0.0810         0.0083  0.0250        0.0908  10.0000            1.000           0.0000            NaN    0.0000          NaN
                                    member_hit  member_ndcg  all_satisfied  misery
 kind        system                                                               
 like-minded Claude: app                0.1108       0.0488         0.0000  0.0167
             Claude: catalog            0.2036       0.0776         0.0000  0.0333
-            Claude: hybrid             0.2303       0.1046         0.0000  0.0333
-            ClubRec: average           0.2158       0.0971         0.0000  0.0333
-            ClubRec: least misery      0.1817       0.0784         0.0000  0.0500
+            Claude: hybrid             0.2461       0.1014         0.0167  0.0333
+            ClubRec: average           0.1950       0.1002         0.0000  0.0333
+            ClubRec: least misery      0.1872       0.0854         0.0000  0.0500
             Item-kNN: average          0.1408       0.0689         0.0000  0.0167
             Popularity                 0.2169       0.0850         0.0000  0.0167
 random      Claude: app                0.1056       0.0475         0.0000  0.0000
             Claude: catalog            0.2200       0.0718         0.0167  0.0333
-            Claude: hybrid             0.2078       0.0751         0.0167  0.0167
-            ClubRec: average           0.1944       0.0644         0.0000  0.0333
-            ClubRec: least misery      0.1647       0.0622         0.0000  0.0333
+            Claude: hybrid             0.2214       0.0810         0.0167  0.0333
+            ClubRec: average           0.1775       0.0761         0.0000  0.0333
+            ClubRec: least misery      0.1758       0.0688         0.0000  0.0333
             Item-kNN: average          0.1861       0.0687         0.0000  0.0167
             Popularity                 0.2092       0.0770         0.0167  0.0333
-Claude usage this run: {"calls": 0, "cache_hits": 360, "errors": 0, "input_tokens": 0, "output_tokens": 0, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "cost_usd": 0.0}
-All responses (incl. cached): {"responses": 360, "cost_usd": 0.7316919399999999, "mean_latency_sec": 13.404472222222223}
-pruned 24 unused cache files
+Claude usage this run: {"calls": 120, "cache_hits": 240, "errors": 0, "input_tokens": 716383, "output_tokens": 275408, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, "cost_usd": 0.20934229999999998}
+All responses (incl. cached): {"responses": 360, "cost_usd": 0.73477424, "mean_latency_sec": 13.50988888888889}
+pruned 120 unused cache files
 {
  "ci": {
   "Claude: app": {
@@ -39,19 +39,19 @@ pruned 24 unused cache files
    "ci_high": 0.24805555555555556
   },
   "Claude: hybrid": {
-   "member_hit": 0.21902777777777777,
-   "ci_low": 0.17985069444444443,
-   "ci_high": 0.25875694444444436
+   "member_hit": 0.23375000000000004,
+   "ci_low": 0.19485069444444444,
+   "ci_high": 0.27278125
   },
   "ClubRec: average": {
-   "member_hit": 0.2051388888888889,
-   "ci_low": 0.16749305555555558,
-   "ci_high": 0.24222569444444444
+   "member_hit": 0.18625,
+   "ci_low": 0.1486076388888889,
+   "ci_high": 0.22181249999999997
   },
   "ClubRec: least misery": {
-   "member_hit": 0.17319444444444443,
-   "ci_low": 0.13957986111111112,
-   "ci_high": 0.20542013888888885
+   "member_hit": 0.18152777777777776,
+   "ci_low": 0.14748958333333329,
+   "ci_high": 0.21515277777777772
   },
   "Item-kNN: average": {
    "member_hit": 0.1634722222222222,
@@ -64,30 +64,30 @@ pruned 24 unused cache files
    "ci_high": 0.2514166666666665
   }
  },
- "paired_vs_ClubRec_LM": {
+ "paired_vs_ClubRec_avg": {
   "Claude: app": {
-   "diff_vs_clubrec_lm": -0.06499999999999999,
-   "p_value": 0.0008
+   "diff_vs_clubrec_avg": -0.07805555555555556,
+   "p_value": 0.0
   },
   "Claude: catalog": {
-   "diff_vs_clubrec_lm": 0.03861111111111111,
-   "p_value": 0.0624
+   "diff_vs_clubrec_avg": 0.025555555555555557,
+   "p_value": 0.2496
   },
   "Claude: hybrid": {
-   "diff_vs_clubrec_lm": 0.04583333333333333,
-   "p_value": 0.0088
+   "diff_vs_clubrec_avg": 0.047499999999999994,
+   "p_value": 0.0184
   },
-  "ClubRec: average": {
-   "diff_vs_clubrec_lm": 0.03194444444444444,
-   "p_value": 0.0004
+  "ClubRec: least misery": {
+   "diff_vs_clubrec_avg": -0.004722222222222221,
+   "p_value": 0.6888
   },
   "Item-kNN: average": {
-   "diff_vs_clubrec_lm": -0.00972222222222222,
-   "p_value": 0.5892
+   "diff_vs_clubrec_avg": -0.022777777777777775,
+   "p_value": 0.178
   },
   "Popularity": {
-   "diff_vs_clubrec_lm": 0.03986111111111111,
-   "p_value": 0.0092
+   "diff_vs_clubrec_avg": 0.026805555555555558,
+   "p_value": 0.0756
   }
  }
 }

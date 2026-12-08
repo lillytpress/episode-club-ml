@@ -1,7 +1,7 @@
 """Python reference picks for a few real clubs, used to check the TypeScript port in Episode Club.
 
 Reads the exact file the app ships (app/clubrec_shows.json), folds in each member with `foldin.py`, ranks
-unseen shows by least misery (min member score + 1e-3 * mean, same as groups.py), and writes the expected
+unseen shows by the average member score (`groups.aggregate(..., "average")`), and writes the expected
 top-5 picks and per-member predicted stars to app/parity_fixture.json. Episode Club's
 src/lib/clubrec/clubrec.test.ts loads a copy of that file and asserts `clubPicks()` returns the same picks.
 
@@ -17,6 +17,7 @@ import numpy as np
 
 from data import ROOT, load
 from foldin import fold_in_scores
+from groups import aggregate
 
 CLUB_SIZES = (3, 4, 5)  # one club of each size
 K = 5
@@ -30,11 +31,11 @@ def load_app_params(path) -> tuple[dict, list[str], float]:
 
 
 def club_picks(P: dict, lam: float, members: list[tuple[np.ndarray, np.ndarray]]) -> tuple[list[int], np.ndarray]:
-    """Least-misery top-K over shows no member has rated. Returns (show indices, stars[member, show])."""
+    """Average-aggregated top-K over shows no member has rated. Returns (show indices, stars[member, show])."""
     scored = [fold_in_scores(P, shows, np.clip(r, 1, 5), lam) for shows, r in members]
     rank = np.stack([s[0] for s in scored])
     stars = np.stack([s[1] for s in scored])
-    agg = rank.min(0) + 1e-3 * rank.mean(0)
+    agg = aggregate(rank, "average").copy()
     agg[np.concatenate([shows for shows, _ in members])] = -np.inf
     return list(np.argsort(-agg, kind="stable")[:K]), stars
 

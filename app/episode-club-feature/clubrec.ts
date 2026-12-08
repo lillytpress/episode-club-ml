@@ -1,12 +1,13 @@
-// ClubRec "classic picks": a TypeScript port of the fold-in + least-misery scoring from the
+// ClubRec "classic picks": a TypeScript port of the fold-in + group scoring from the
 // ECE 386 project (episode-club-ml: src/foldin.py, src/groups.py). Pure functions, no imports,
 // so they're unit-testable with plain `node --test`.
 //
 // The model was trained in PyTorch on Netflix Prize TV ratings (403 shows, pre-2006). For a club we
 // fit each member's user vector from their ratings of catalog shows, holding the show parameters
-// fixed, then score every show and keep the ones nobody would hate (least misery).
+// fixed, then score every show and average the members' scores. Average beat least misery in the project's
+// club simulation (higher member hit rate, no measurable drop in misery), so the app uses average.
 //
-// AI attribution: written with Claude Code (Claude Opus 5.5); see the project's ATTRIBUTION.md.
+// AI attribution: written with Claude Code (Claude Opus 5.5); see ATTRIBUTION.md in lillytpress/episode-club-ml.
 
 export type CatalogShow = { name: string; year: number | null; b: number; c: number; q: number[]; e: number[] };
 export type Catalog = { dim: number; mu: number; lambda: number; shows: CatalogShow[] };
@@ -15,7 +16,7 @@ export type MemberRatings = { id: string; ratings: { name: string; year: number 
 export type ClassicPick = {
   name: string;
   year: number | null;
-  /** Least-misery score: the lowest member's ranking score. */
+  /** Group score: the mean of the members' ranking scores. */
   score: number;
   /** Predicted stars (1-5) per member id, from the rating head. */
   stars: Record<string, number>;
@@ -103,7 +104,7 @@ export function scoreAll(catalog: Catalog, fold: FoldIn | null): { rank: number[
 }
 
 /**
- * Top-k shows for the club by least misery (min member score, mean as a tie-breaker),
+ * Top-k shows for the club by the average member score (same as `aggregate(..., "average")` in groups.py),
  * excluding anything the club has already added or any member has rated.
  */
 export function clubPicks(
@@ -136,7 +137,7 @@ export function clubPicks(
     .map((s, i) => {
       const ranks = scored.map((m) => m.rank[i]);
       const mean = ranks.reduce((a, b) => a + b, 0) / ranks.length;
-      return { i, agg: Math.min(...ranks) + 1e-3 * mean, score: Math.min(...ranks) };
+      return { i, agg: mean, score: mean };
     })
     .filter((x) => !excluded.has(x.i))
     .sort((a, b) => b.agg - a.agg)

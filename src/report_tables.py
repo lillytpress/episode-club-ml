@@ -90,8 +90,8 @@ def main():
         df = pd.DataFrame({k: v["test"] for k, v in a.items()}).T[["rmse", "ndcg@10", "recall@10", "hit@10", "coverage"]]
         df["ΔNDCG vs full"] = df["ndcg@10"] - df.loc["full", "ndcg@10"]
         df.columns = ["RMSE ↓", "NDCG@10 ↑", "R@10 ↑", "Hit@10 ↑", "Coverage", "ΔNDCG vs full"]
-        out += ["### Ablation (test set; each row retrains the selected config without one component)", "",
-                table(df, floatfmt="{:+.3f}" if False else "{:.3f}"), ""]
+        out += ["### Ablation (test set; each row retrains the tuning winner T6 without one component)", "",
+                table(df, floatfmt="{:.3f}"), ""]
 
     g = j("groups.json")
     if g:

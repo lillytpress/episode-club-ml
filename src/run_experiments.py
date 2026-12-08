@@ -1,6 +1,7 @@
 """Run baselines, hyperparameter tuning, the final ClubRec model, and the ablation study.
 
-    python src/run_experiments.py --stage all      # or: baselines | tune | final | ablation
+    python src/run_experiments.py --stage all      # or: baselines | tune | final | ablation | select
+    python src/run_experiments.py --stage tune --grid v1   # round 1 (v1 single-head) -> tuning_v1_single_head.json
 
 Writes results/*.json and models/clubrec.pt. Figures come from src/make_figures.py.
 Selection uses validation only; the test split is touched once per model for the final table.
@@ -101,33 +102,44 @@ def stage_baselines(ds):
     dump("baselines.json", res)
 
 
-def stage_tune(ds, device, epochs, only=None):
+def stage_tune(ds, device, epochs, only=None, grid="v2"):
     """Runs each config not yet finished. With --only, runs just those (for parallel processes);
-    every run is saved to results/tuning_runs/<name>.json and merged into results/tuning.json."""
-    runs = RESULTS / "tuning_runs"
+    every run is saved to results/tuning_runs/<name>.json and merged into results/tuning.json.
+    grid="v1" runs round 1 (single-head, 25 epochs) into tuning_runs_v1/ -> tuning_v1_single_head.json."""
+    if grid == "v1":
+        configs, runs, out, epochs = TUNING_GRID_V1, RESULTS / "tuning_runs_v1", "tuning_v1_single_head.json", 25
+    else:
+        configs, runs, out = TUNING_GRID, RESULTS / "tuning_runs", "tuning.json"
     runs.mkdir(parents=True, exist_ok=True)
-    for name, params in TUNING_GRID.items():
+    for name, params in configs.items():
         if (only and name not in only) or (runs / f"{name}.json").exists():
             continue
         print(f"[tune] {name} {params}", flush=True)
         cfg = ClubRecConfig(**{**params, "epochs": epochs})
-        model, hist = train_clubrec(ds, cfg, device)
+        _, hist = train_clubrec(ds, cfg, device)
         best = max(hist, key=lambda h: h["val_ndcg@10"])
         rec = {"config": cfg.to_dict(), "history": hist, "best_epoch": best["epoch"],
                "val_ndcg@10": best["val_ndcg@10"], "val_rmse": best["val_rmse"]}
         (runs / f"{name}.json").write_text(json.dumps(rec, indent=2))
-    merged = {n: json.loads((runs / f"{n}.json").read_text()) for n in TUNING_GRID if (runs / f"{n}.json").exists()}
-    dump("tuning.json", merged)
-    if merged:
+    merged = {n: json.loads((runs / f"{n}.json").read_text()) for n in configs if (runs / f"{n}.json").exists()}
+    if merged:  # never overwrite saved results with an empty merge
+        dump(out, merged)
         winner = max(merged, key=lambda k: merged[k]["val_ndcg@10"])
         print("[tune] best so far:", winner, merged[winner]["val_ndcg@10"])
 
 
-def best_config(epochs) -> ClubRecConfig:
+def best_config(epochs) -> tuple[ClubRecConfig, str]:
     tune = load_json("tuning.json")
     winner = max(tune, key=lambda k: tune[k]["val_ndcg@10"])
     cfg = ClubRecConfig(**{**tune[winner]["config"], "epochs": epochs})
     return cfg, winner
+
+
+def save_model(model, cfg, ds, path) -> None:
+    """Saves weights as float16 (half the size; metrics identical to 4 decimals) plus the config."""
+    sd = {k: v.half() if v.is_floating_point() else v for k, v in model.state_dict().items()}
+    torch.save({"state_dict": sd, "config": cfg.to_dict(), "n_users": ds.n_users, "n_shows": ds.n_shows,
+                "mu": float(model.mu), "note": "weights stored as float16"}, path)
 
 
 def stage_final(ds, device, epochs):
@@ -135,8 +147,7 @@ def stage_final(ds, device, epochs):
     print(f"[final] training {winner}: {cfg}", flush=True)
     model, hist = train_clubrec(ds, cfg, device, val_users=None)
     MODELS.mkdir(exist_ok=True)
-    torch.save({"state_dict": model.state_dict(), "config": cfg.to_dict(), "n_users": ds.n_users,
-                "n_shows": ds.n_shows, "mu": float(model.mu)}, MODELS / "clubrec.pt")
+    save_model(model, cfg, ds, MODELS / "clubrec.pt")
     res = {"winner": winner, "config": cfg.to_dict(), "history": hist,
            "val": clubrec_eval(ds, model, device, "val"), "test": clubrec_eval(ds, model, device, "test")}
     print("[final] test:", json.dumps(res["test"]))
@@ -166,8 +177,8 @@ def stage_ablation(ds, device, epochs, only=None):
 
 def stage_select(ds, device, epochs):
     """Model selection after the ablation, on validation only: the variant with the best val NDCG@10
-    whose val RMSE is at most 0.02 worse than the full model's (a calibration guard, since least-misery
-    aggregation needs meaningful star predictions). Retrains it and saves it as models/clubrec.pt;
+    whose val RMSE is at most 0.02 worse than the full model's (a calibration guard: the app shows each
+    member's predicted stars, so they must stay meaningful). Retrains it and saves it as models/clubrec.pt;
     the full model is kept as models/clubrec_full.pt."""
     ab = load_json("ablation.json")
     full_rmse = ab["full"]["val"]["rmse"]
@@ -184,8 +195,7 @@ def stage_select(ds, device, epochs):
         cfg, _ = best_config(epochs)
         cfg = replace(cfg, **ABLATIONS[winner])
         model, hist = train_clubrec(ds, cfg, device, val_users=None)
-        torch.save({"state_dict": model.state_dict(), "config": cfg.to_dict(), "n_users": ds.n_users,
-                    "n_shows": ds.n_shows, "mu": float(model.mu)}, MODELS / "clubrec.pt")
+        save_model(model, cfg, ds, MODELS / "clubrec.pt")
         res = {"variant": winner, "winner": f"{load_json('final.json')['winner']} − {winner}",
                "config": cfg.to_dict(), "history": hist,
                "val": clubrec_eval(ds, model, device, "val"), "test": clubrec_eval(ds, model, device, "test")}
@@ -199,6 +209,7 @@ def main():
     ap.add_argument("--stage", default="all", choices=["all", "baselines", "tune", "final", "ablation", "select"])
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--only", nargs="*", help="tune/ablation: run only these names")
+    ap.add_argument("--grid", default="v2", choices=["v2", "v1"], help="tune: round 2 (two-head) or round 1 (v1)")
     ap.add_argument("--threads", type=int, default=0, help="torch threads (0 = default)")
     args = ap.parse_args()
     if args.threads:
@@ -210,7 +221,7 @@ def main():
     if args.stage in ("all", "baselines"):
         stage_baselines(ds)
     if args.stage in ("all", "tune"):
-        stage_tune(ds, device, args.epochs, args.only)
+        stage_tune(ds, device, args.epochs, args.only, args.grid)
     if args.stage in ("all", "final"):
         stage_final(ds, device, args.epochs)
     if args.stage in ("all", "ablation"):

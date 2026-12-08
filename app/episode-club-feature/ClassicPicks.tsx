@@ -13,8 +13,8 @@ type Member = { id: string; name: string; avatar: string | null };
 
 /**
  * "From the vault": classic-TV picks from ClubRec, the PyTorch recommender from the ECE 386 project.
- * Least-misery aggregation, so every member's predicted rating is shown next to each pick.
- * AI attribution: written with Claude Code (Claude Opus 5.5); see the project's ATTRIBUTION.md.
+ * Picks maximize the club's average predicted enjoyment; every member's predicted rating is shown next to each pick.
+ * AI attribution: written with Claude Code (Claude Opus 5.5); see ATTRIBUTION.md in lillytpress/episode-club-ml.
  */
 export function ClassicPicks({ clubId, members, onBill }: { clubId: string; members: Member[]; onBill: number[] }) {
   const [data, setData] = useState<ClassicPicksPayload | null>(null);
@@ -45,8 +45,8 @@ export function ClassicPicks({ clubId, members, onBill }: { clubId: string; memb
         <div className="text-center">
           <Icon name="film" className="mx-auto size-10 text-amber" />
           <p className="mt-3 text-muted">
-            Our own recommender, trained on 938,000 real TV ratings, finds classic shows (pre-2006) that nobody in the
-            club would hate.
+            Our own recommender, trained on 938,000 real TV ratings, finds classic shows (pre-2006) your whole club
+            is likely to enjoy.
           </p>
           <button type="button" onClick={load} disabled={loading} className="btn btn-soft mt-4 min-h-11 px-5">
             {loading ? "Digging through the vault…" : "Dig up classic picks"}
@@ -65,7 +65,7 @@ export function ClassicPicks({ clubId, members, onBill }: { clubId: string; memb
             ))}
           </ul>
           <p className="mt-6 text-xs text-muted">
-            ClubRec · two-head PyTorch model trained on Netflix Prize TV ratings (1998–2005) · least-misery group pick
+            ClubRec · two-head PyTorch model trained on Netflix Prize TV ratings (1998–2005) · picks ranked by the club&apos;s average predicted score
           </p>
         </>
       )}

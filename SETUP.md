@@ -38,9 +38,9 @@ Run from the `src/` directory (modules import each other by name). Every script 
 ```bash
 cd src
 python run_experiments.py --stage baselines   # ~10 s
-python run_experiments.py --stage tune        # 8 two-head configs, ~40 min (resumable; --only/--threads for parallel workers)
+python run_experiments.py --stage tune        # 8 two-head configs, ~40 min; skips runs already saved in results/tuning_runs/
 python run_experiments.py --stage final       # trains the best tuning config
-python run_experiments.py --stage ablation    # 6 variants, ~25 min with 3 parallel workers
+python run_experiments.py --stage ablation    # 6 variants, ~25 min; skips runs already saved in results/ablation_runs/
 python run_experiments.py --stage select      # picks the best ablation variant on validation, retrains -> models/clubrec.pt
 python error_analysis.py
 python groups.py                              # 800 simulated clubs + group aggregation + paired tests (~10 s)
@@ -55,8 +55,10 @@ python make_figures.py && python report_tables.py
 
 Or, after tuning, run the rest in one go from the repo root: `bash scripts/run_after_tuning.sh`, then
 `bash scripts/run_after_ablation.sh` (activate the venv first, or set `PY=$PWD/.venv/bin/python`).
-The round-1 (v1 single-head) grid is `TUNING_GRID_V1` in `run_experiments.py`, kept as a record of the
-first iteration; its results are in `results/tuning_v1_single_head.json`.
+Tuning and ablation runs are saved one file per config, so the committed results make those stages finish in
+seconds; delete `results/tuning_runs/` or `results/ablation_runs/` to retrain (use `--only NAME ...` and
+`--threads N` to split runs across parallel processes). Round 1 (the v1 single-head model) is
+`python run_experiments.py --stage tune --grid v1` → `results/tuning_v1_single_head.json`.
 
 `results/` holds every metric as JSON/CSV; `results/log_*.txt` are the console logs. `models/clubrec.pt` is
 the selected (deployed) model; `models/clubrec_full.pt` is the full T6 model behind the "full" rows, kept so
@@ -70,7 +72,7 @@ they can be re-checked without retraining.
   `.env` file at the repo root, then run a small fresh evaluation and restore the reported results afterwards:
 
   ```bash
-  cd src
+  cd src                                     # skip if you're already in src/
   mv ../results/claude_cache ../results/claude_cache.reported
   python claude_recs.py --n-clubs 2          # 4 clubs x 3 prompts = 12 live calls, about $0.03
   rm -rf ../results/claude_cache && mv ../results/claude_cache.reported ../results/claude_cache

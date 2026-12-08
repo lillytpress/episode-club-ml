@@ -7,7 +7,7 @@ the JSON the live app sends):
               instead of 3 so it can be scored @10. Free-text titles are matched to the catalog;
               anything not in the catalog counts as a miss (Claude may suggest post-2005 shows).
 2. catalog    Same rules + the full 403-show catalog in a cached system prompt; must pick from it.
-3. hybrid     ClubRec proposes its least-misery top 30 with every member's predicted rating; Claude
+3. hybrid     ClubRec proposes its average-aggregated top 30 with every member's predicted rating; Claude
               re-ranks to 10 and explains (LLM as a re-ranker / explainer on top of the ML model).
 
 Scored with the same group metrics as src/groups.py on held-out test ratings, plus: catalog-match
@@ -16,7 +16,8 @@ rate, already-watched violations, and how often reasons cite a member *and* a sh
     python src/claude_recs.py --n-clubs 60     # 60 random + 60 like-minded = 120 clubs, 3 prompts each
 
 AI attribution: written with Claude Code (Claude Opus 5.5). The "app" system prompt is copied from
-Episode Club (written by the student for its watch-next feature before this project began). See ATTRIBUTION.md.
+Episode Club (written by the student in Nov 2026 for its watch-next feature, before the ML work in this repo
+started). See ATTRIBUTION.md.
 """
 from __future__ import annotations
 
@@ -158,11 +159,16 @@ def club_payload(ds, members: list[int], seen) -> tuple[dict, dict]:
 
 
 def grounded(reason: str, names: dict, club_show_names: set[str]) -> bool:
+    """True if the reason names a club member AND one of the club's shows, as whole words
+    (so short titles like "V", "ER", or "24" don't match inside other words)."""
     r = reason.lower()
-    return any(n.lower() in r for n in names.values()) and any(s.lower() in r for s in club_show_names)
+    has = lambda t: re.search(rf"(?<![a-z0-9]){re.escape(t.lower())}(?![a-z0-9])", r) is not None
+    return any(has(n) for n in names.values()) and any(has(s) for s in club_show_names)
 
 
 def main():
+    """Build the clubs' prompts, query Claude (3 designs, cached), score Claude and the ML systems on
+    the same clubs, then add bootstrap CIs and paired tests and write results/claude_eval.json."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-clubs", type=int, default=60, help="per club kind (60 -> 120 clubs, as reported)")
     ap.add_argument("--workers", type=int, default=6)
@@ -195,7 +201,7 @@ def main():
         S = clubrec(np.array(members))  # ranking scores (rating + engagement heads)
         with torch.no_grad():  # calibrated star predictions (rating head) shown to Claude
             stars = model.rating_all(torch.as_tensor(members, dtype=torch.long)).numpy()
-        cand = topk_for_club(aggregate(S, "least_misery"), excluded, k=30)
+        cand = topk_for_club(aggregate(S, "average"), excluded, k=30)  # same aggregator as the deployed app
         cand_json = json.dumps([{"title": names_by_idx[s],
                                  "year": None if pd.isna(year_by_idx[s]) else int(year_by_idx[s]),
                                  "predicted": {names[f"m{j + 1}"]: round(float(stars[j, s]), 1) for j in range(len(members))}}
@@ -274,22 +280,23 @@ def main():
     print("All responses (incl. cached):", json.dumps(totals))
     if args.prune_cache:
         print("pruned", prune_cache(claude), "unused cache files")
-    # Uncertainty: bootstrap CIs over clubs, and paired tests against ClubRec (least misery).
+    # Uncertainty: bootstrap CIs over clubs, and paired tests against ClubRec (average), which is also the
+    # hybrid's candidate source, so hybrid vs. this reference measures what Claude's re-ranking adds.
     ci = {}
     for system, g in df.groupby("system"):
         m, lo, hi = bootstrap_ci(g["member_hit"])
         ci[system] = {"member_hit": m, "ci_low": lo, "ci_high": hi}
-    ref = df[df["system"] == "ClubRec: least misery"].set_index("club_id")["member_hit"]
+    ref = df[df["system"] == "ClubRec: average"].set_index("club_id")["member_hit"]
     paired = {}
     for system, g in df.groupby("system"):
-        if system == "ClubRec: least misery":
+        if system == "ClubRec: average":
             continue
         a = g.set_index("club_id")["member_hit"].reindex(ref.index)
         diff, p = paired_bootstrap_p(a.to_numpy(), ref.to_numpy())
-        paired[system] = {"diff_vs_clubrec_lm": diff, "p_value": p}
-    print(json.dumps({"ci": ci, "paired_vs_ClubRec_LM": paired}, indent=1))
+        paired[system] = {"diff_vs_clubrec_avg": diff, "p_value": p}
+    print(json.dumps({"ci": ci, "paired_vs_ClubRec_avg": paired}, indent=1))
     out = {"overall": summary.reset_index().to_dict(orient="records"), "ci_member_hit": ci,
-           "paired_vs_clubrec_least_misery": paired,
+           "paired_vs_clubrec_average": paired,
            "by_kind": summary_kind.reset_index().to_dict(orient="records"),
            "usage_this_run": claude.stats, "totals_all_responses": totals, "n_clubs": len(clubs), "examples": examples,
            "errors": df["error"].dropna().tolist() if "error" in df else []}

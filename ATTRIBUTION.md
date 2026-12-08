@@ -11,8 +11,9 @@
 ## Project history
 - **Episode Club** (https://episodeclub.vercel.app) is my app. I started it in Nov 2026, during the semester,
   as a personal project that I also planned to use as the deployed app for this final project. Core features
-  built then: auth, clubs, episode tracking, reviews, the Claude Haiku "What should we watch next?" feature,
-  discussion questions, mixtapes, and the per-club cooldown. Its production watch-next prompt is reused as
+  built then (Nov 5–8, 2026): auth, clubs, episode tracking, reviews, the Claude Haiku "What should we watch
+  next?" feature, discussion questions, and the per-club cooldown. Added later and unrelated to this project
+  (Dec 7): Show Mixtapes, the finished/dropped shelf, and account deletion. Its production watch-next prompt is reused as
   prompt design #1 ("app") in `src/claude_recs.py`.
 - **Built for this final project:** everything in this repo (data pipeline, baselines, ClubRec model,
   experiments, Claude evaluation), plus the Classic Picks feature in Episode Club (merged in PR #3: `src/lib/clubrec/*`, the
@@ -50,7 +51,7 @@ comparison, not a development tool).
 | Experiments | Wrote tuning, ablation, error analysis, group simulation, figures | Picked the hyperparameter grid, the ablations, and the group metrics (misery@10, all-satisfied) |
 | Model selection | Proposed the validation-only selection rule with an RMSE guard after the ablation showed the MLP branch overfits | Approved deploying the no-MLP variant |
 | Rigor checks | Wrote paired bootstrap tests (`significance.py`), the equal-history fold-in comparison (`fairness_check.py`), and a Python vs TypeScript parity check | — |
-| Claude evaluation | Wrote the cached, rate-limited client and the 3 prompt designs | Prompt #1 is the app's production prompt, which I wrote for Episode Club's watch-next feature in Nov 2026, before starting this repo; I decided to give the catalog and hybrid variants |
+| Claude evaluation | Wrote the cached, rate-limited client and the 3 prompt designs | Prompt #1 is the app's production prompt, which I wrote for Episode Club's watch-next feature in Nov 2026, before starting this repo; I chose to add the catalog and hybrid variants |
 | Web app feature | Ported fold-in to TypeScript; wrote route, component, tests | Decided on the "From the vault" feature and its UX; reviewed the code before deploying |
 | Docs | Drafted README, SETUP, data card, this file | Edited for accuracy; recorded the videos myself |
 | Debugging | Found the `brotlicffi` / `httpx2` incompatibility behind `APIConnectionError` | — |
@@ -77,6 +78,14 @@ and README numbers are copied from those tables and the JSON files in `results/`
   the README re-synced to the new results.
 - **Stale or wrong statements caught in review** and corrected: the direction of the heavy-user rating bias,
   the share of ≤ 2★ ratings, an out-of-date failure example, and the early-stopping epoch wording.
+- **A second-pass code review (by Claude Code subagents I asked to audit the repo against the rubric) found
+  real bugs, which were fixed and re-run:** the club simulation clamped ClubRec's *ranking* score to 1–5,
+  which tied about 50 shows per member and differed from what the app ranks by (fixed in `groups.py`; §6–§7
+  re-run, 120 hybrid prompts re-queried for $0.21); the "grounded reasons" metric used substring matching, so
+  short titles like "V" or "ER" matched inside any word (now whole-word); the app route answered non-members
+  with a 500 instead of a 404 and its cache key ignored newly added shows.
+- **Least misery → average in the app.** With the corrected simulation, least misery was clearly worse than
+  average and didn't reduce misery, so the deployed feature and the hybrid's candidate list switched to average.
 - **TypeScript port:** Node's type-stripping mode rejected TypeScript parameter properties in `limits.ts`;
   rewritten with explicit fields. Python ↔ TypeScript agreement is now a committed unit test
   (`src/parity_fixture.py` + `app/episode-club-feature/clubrec.test.ts`).

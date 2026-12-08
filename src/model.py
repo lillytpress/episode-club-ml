@@ -12,16 +12,16 @@ Ranking score used for top-K:  s(u, i) = r_hat(u, i) + e_hat(u, i)
 
 Loss = MSE(r_hat, r)                                              (rating head only)
      + lambda_bpr * BPR( s(u, watched) - s(u, random unwatched) )  (r_hat detached -> trains engagement only)
-     + l2_emb * mean squared norm of the embeddings in the batch
+     + l2_emb * ||rating-head params in the batch||^2 + l2_eng * ||engagement-head params in the batch||^2
 
 Why two heads: in v1 (single head, BPR applied to r_hat) the sampled negatives include each user's
 *future* shows, so BPR pushed predicted ratings of unseen shows down. Ranking improved but RMSE exploded
 (val RMSE 1.53, worse than the global mean). Detaching the rating head inside BPR keeps r_hat a
-calibrated star rating (needed for least-misery group aggregation) while the engagement head learns
+calibrated star rating (shown to each club member in the app) while the engagement head learns
 what users choose to watch. `two_head=False` reproduces v1 for the ablation.
 
-Regularization: per-batch L2 on embeddings (l2_emb), AdamW weight decay, dropout in the MLP, early
-stopping on validation NDCG@10.
+Regularization: per-batch L2 set separately per head (l2_emb, l2_eng), AdamW weight decay, dropout in the
+MLP, early stopping on validation NDCG@10.
 
 AI attribution: architecture designed by the student with Claude Code (Claude Opus 5.5) as a coding
 assistant; see ATTRIBUTION.md.

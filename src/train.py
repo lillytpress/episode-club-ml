@@ -71,6 +71,7 @@ def train_clubrec(ds: Dataset, cfg: ClubRecConfig, device=None, val_users: int =
         for i in range(0, n, cfg.batch_size):
             idx = perm[i:i + cfg.batch_size]
             u, s, r = u_all[idx].to(device), s_all[idx].to(device), r_all[idx].to(device)
+            # Uniform negatives (may occasionally hit a show the user rated): standard for BPR, cheap, unbiased.
             neg = torch.randint(0, ds.n_shows, (len(idx),), device=device)
             loss, m, b = loss_fn(model, u, s, r, neg, r >= RELEVANT, cfg.bpr_weight)
             opt.zero_grad(set_to_none=True)

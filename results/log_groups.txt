@@ -1,16 +1,16 @@
        kind                    model       method  member_hit  member_ndcg  all_satisfied  misery
-like-minded                  ClubRec      average      0.1781       0.0711         0.0050  0.0450
-like-minded                  ClubRec        borda      0.1808       0.0713         0.0000  0.0350
-like-minded                  ClubRec least_misery      0.1665       0.0664         0.0025  0.0450
-like-minded ClubRec (personal lists)   individual      0.1805       0.0686         0.0000     NaN
+like-minded                  ClubRec      average      0.1987       0.0837         0.0050  0.0475
+like-minded                  ClubRec        borda      0.1909       0.0802         0.0075  0.0475
+like-minded                  ClubRec least_misery      0.1662       0.0690         0.0000  0.0450
+like-minded ClubRec (personal lists)   individual      0.2685       0.1205         0.0050     NaN
 like-minded                 Item-kNN      average      0.1491       0.0660         0.0000  0.0225
 like-minded                 Item-kNN        borda      0.1149       0.0487         0.0000  0.0150
 like-minded                 Item-kNN least_misery      0.1056       0.0413         0.0025  0.0200
 like-minded               Popularity      average      0.1942       0.0842         0.0025  0.0425
-     random                  ClubRec      average      0.1791       0.0649         0.0000  0.0725
-     random                  ClubRec        borda      0.1833       0.0663         0.0000  0.0650
-     random                  ClubRec least_misery      0.1686       0.0641         0.0025  0.0675
-     random ClubRec (personal lists)   individual      0.2080       0.0734         0.0025     NaN
+     random                  ClubRec      average      0.1876       0.0778         0.0000  0.0675
+     random                  ClubRec        borda      0.1902       0.0759         0.0000  0.0650
+     random                  ClubRec least_misery      0.1711       0.0683         0.0025  0.0675
+     random ClubRec (personal lists)   individual      0.2702       0.1114         0.0050     NaN
      random                 Item-kNN      average      0.1587       0.0617         0.0000  0.0525
      random                 Item-kNN        borda      0.1383       0.0513         0.0000  0.0525
      random                 Item-kNN least_misery      0.1199       0.0482         0.0000  0.0425
@@ -18,12 +18,12 @@ like-minded               Popularity      average      0.1942       0.0842      
 {
  "random": {
   "member_hit": {
-   "least_misery_minus_average": -0.010541666666666666,
-   "p_value": 0.0288
+   "least_misery_minus_average": -0.016541666666666666,
+   "p_value": 0.0108
   },
   "misery": {
-   "least_misery_minus_average": -0.005,
-   "p_value": 0.574
+   "least_misery_minus_average": 0.0,
+   "p_value": 1.0
   },
   "all_satisfied": {
    "least_misery_minus_average": 0.0025,
@@ -31,50 +31,50 @@ like-minded               Popularity      average      0.1942       0.0842      
   },
   "member_hit_ci": {
    "average": [
-    0.179125,
-    0.15920729166666664,
-    0.198125
+    0.187625,
+    0.16912395833333335,
+    0.2061270833333333
    ],
    "least_misery": [
-    0.16858333333333334,
-    0.14978541666666664,
-    0.1872083333333333
+    0.17108333333333334,
+    0.15137499999999998,
+    0.189878125
    ],
    "borda": [
-    0.18333333333333332,
-    0.1636239583333333,
-    0.2028416666666666
+    0.19024999999999997,
+    0.1711208333333333,
+    0.20992187499999998
    ]
   }
  },
  "like-minded": {
   "member_hit": {
-   "least_misery_minus_average": -0.011624999999999998,
-   "p_value": 0.028
+   "least_misery_minus_average": -0.03241666666666666,
+   "p_value": 0.0
   },
   "misery": {
-   "least_misery_minus_average": 0.0,
-   "p_value": 1.0
+   "least_misery_minus_average": -0.0025,
+   "p_value": 0.8448
   },
   "all_satisfied": {
-   "least_misery_minus_average": -0.0025,
-   "p_value": 0.7272
+   "least_misery_minus_average": -0.005,
+   "p_value": 0.2548
   },
   "member_hit_ci": {
    "average": [
-    0.17808333333333334,
-    0.15916458333333333,
-    0.19858645833333333
+    0.19866666666666666,
+    0.17912395833333333,
+    0.21921249999999998
    ],
    "least_misery": [
-    0.16645833333333332,
-    0.14858229166666664,
-    0.18633958333333328
+    0.16625,
+    0.14875,
+    0.18575208333333335
    ],
    "borda": [
-    0.18075,
-    0.16212395833333332,
-    0.19941874999999998
+    0.19091666666666665,
+    0.17162291666666668,
+    0.21183437500000002
    ]
   }
  }

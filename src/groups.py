@@ -4,9 +4,9 @@ Clubs are built from users who have at least one held-out show they loved (test 
 - random clubs:      3-5 users drawn uniformly (mixed tastes, the hard case)
 - like-minded clubs: 3-5 users from the same k-means cluster of ClubRec user embeddings
 
-Each member's model scores are aggregated into one club list:
-- average:       mean predicted rating across members (maximizes total happiness)
-- least misery:  min predicted rating across members (nobody hates the pick)
+Each member's model scores (for ClubRec, the ranking score s = r_hat + e_hat) are aggregated into one list:
+- average:       mean member score (maximizes total predicted enjoyment)
+- least misery:  min member score (the unhappiest member decides)
 - borda:         sum of per-member rank points (rank-based compromise)
 Shows any member already rated (train + val) are excluded: the club wants something new.
 
@@ -74,9 +74,10 @@ def make_clubs(ds: Dataset, model: ClubRec, n_each: int = 400, seed: int = 386) 
 # ── scoring ──────────────────────────────────────────────────────────
 
 def clubrec_scorer(model: ClubRec) -> Callable[[np.ndarray], np.ndarray]:
+    """Per-member ranking scores s(u, i) = r_hat + e_hat (unclamped), the same score the web app ranks by."""
     def score(members: np.ndarray) -> np.ndarray:
         with torch.no_grad():
-            return model.score_all(torch.as_tensor(members, dtype=torch.long)).clamp(1, 5).numpy()
+            return model.score_all(torch.as_tensor(members, dtype=torch.long)).numpy()
     return score
 
 

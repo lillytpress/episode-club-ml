@@ -3,36 +3,36 @@
     "kind":"like-minded",
     "model":"ClubRec",
     "method":"average",
-    "member_hit":0.1781,
-    "member_ndcg":0.0711,
+    "member_hit":0.1987,
+    "member_ndcg":0.0837,
     "all_satisfied":0.005,
-    "misery":0.045
+    "misery":0.0475
   },
   {
     "kind":"like-minded",
     "model":"ClubRec",
     "method":"borda",
-    "member_hit":0.1808,
-    "member_ndcg":0.0713,
-    "all_satisfied":0.0,
-    "misery":0.035
+    "member_hit":0.1909,
+    "member_ndcg":0.0802,
+    "all_satisfied":0.0075,
+    "misery":0.0475
   },
   {
     "kind":"like-minded",
     "model":"ClubRec",
     "method":"least_misery",
-    "member_hit":0.1665,
-    "member_ndcg":0.0664,
-    "all_satisfied":0.0025,
+    "member_hit":0.1662,
+    "member_ndcg":0.069,
+    "all_satisfied":0.0,
     "misery":0.045
   },
   {
     "kind":"like-minded",
     "model":"ClubRec (personal lists)",
     "method":"individual",
-    "member_hit":0.1805,
-    "member_ndcg":0.0686,
-    "all_satisfied":0.0,
+    "member_hit":0.2685,
+    "member_ndcg":0.1205,
+    "all_satisfied":0.005,
     "misery":null
   },
   {
@@ -75,17 +75,17 @@
     "kind":"random",
     "model":"ClubRec",
     "method":"average",
-    "member_hit":0.1791,
-    "member_ndcg":0.0649,
+    "member_hit":0.1876,
+    "member_ndcg":0.0778,
     "all_satisfied":0.0,
-    "misery":0.0725
+    "misery":0.0675
   },
   {
     "kind":"random",
     "model":"ClubRec",
     "method":"borda",
-    "member_hit":0.1833,
-    "member_ndcg":0.0663,
+    "member_hit":0.1902,
+    "member_ndcg":0.0759,
     "all_satisfied":0.0,
     "misery":0.065
   },
@@ -93,8 +93,8 @@
     "kind":"random",
     "model":"ClubRec",
     "method":"least_misery",
-    "member_hit":0.1686,
-    "member_ndcg":0.0641,
+    "member_hit":0.1711,
+    "member_ndcg":0.0683,
     "all_satisfied":0.0025,
     "misery":0.0675
   },
@@ -102,9 +102,9 @@
     "kind":"random",
     "model":"ClubRec (personal lists)",
     "method":"individual",
-    "member_hit":0.208,
-    "member_ndcg":0.0734,
-    "all_satisfied":0.0025,
+    "member_hit":0.2702,
+    "member_ndcg":0.1114,
+    "all_satisfied":0.005,
     "misery":null
   },
   {

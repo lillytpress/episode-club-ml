@@ -13,7 +13,7 @@ show a whole club will like, better than an LLM can?** To answer it, I turn the 
 competition data into a TV-show dataset, train ClubRec (a two-head PyTorch recommender that predicts each
 member's taste), combine members' tastes into one club pick (average vs. least misery), and test everything on
 800 simulated clubs of real users against baselines and Claude Haiku 5.5 with three prompt designs. The
-winning pieces ship in Episode Club as "From the vault: Classic TV picks". The approach builds on biased
+trained model ships in Episode Club as "From the vault: Classic TV picks". The approach builds on biased
 matrix factorization from the Netflix Prize (Koren et al., 2009), BPR ranking loss (Rendle et al., 2009),
 Neural Collaborative Filtering (He et al., 2017), and group-recommendation strategies (Masthoff, 2011).
 
@@ -55,15 +55,17 @@ the list), all-satisfied (every member has a hit).
 
 ### Headline results
 - **ClubRec beats every baseline on ranking:** test NDCG@10 **0.153** vs. 0.141 for Item-kNN, the strongest
-  baseline (+7.9%, paired bootstrap over 35k users, p < 0.001). Its rating error (RMSE 1.046) ties
-  Popularity and SVD-MF. The rating-optimal config reaches the best RMSE of any model (**1.021**).
+  baseline (+7.9%, paired bootstrap over 35k users, p < 0.001). Its rating error (RMSE 1.046) is close to
+  Popularity (1.045) and SVD-MF (1.039). The rating-optimal config reaches the best RMSE of any model (**1.021**).
 - **The fold-in the web app runs works for new users:** NDCG **0.177** vs. 0.155 for Item-kNN. Both see each
   user's train+val history (the trained model saw only train, hence the higher numbers; `fairness_check.py`).
 - **For clubs, the hybrid scores highest:** ClubRec proposes 30 candidates and **Claude Haiku 5.5 re-ranks and
-  explains** (member hit@10 **0.219**). It is statistically tied with Popularity and catalog-constrained
-  Claude at 120 clubs, but it is the only option that also explains its picks. Claude with the production
-  prompt scores 0.108, because half its picks are shows that don't exist in the 1998–2005 catalog.
-- **Least misery didn't pay off:** it slightly lowered member hit rate without measurably reducing misery.
+  explains** (member hit@10 **0.234**, +0.048 over ClubRec's own list, p = 0.018). It is statistically tied with
+  Popularity and catalog-constrained Claude at 120 clubs, and unlike Popularity or ClubRec alone it explains
+  each pick. Claude with the production prompt scores 0.108, because half its picks aren't in the 1998–2005
+  catalog.
+- **Average beats least misery:** least misery lowered member hit by 0.017–0.032 (p ≤ 0.011) without reducing
+  misery, so the app ranks a club's picks by the members' average score.
 
 ### 1. Model comparison (test set)
 
@@ -93,8 +95,8 @@ ranking score    s(u,i) = r̂(u,i) + ê(u,i)
 improved, but rating calibration collapsed: val RMSE rose to 1.53 for the best-ranking config, *worse than
 predicting the mean*. The reason is that BPR's sampled "negatives" include each user's *future* shows, so the
 model learned to predict low ratings for everything unseen. Weight decay up to 0.1 didn't help (round 1
-below). v2 detaches the rating head inside the BPR term, so stars stay calibrated (which least misery needs)
-while a separate head learns what people choose to watch.
+below). v2 detaches the rating head inside the BPR term, so stars stay calibrated (the app shows each member's
+predicted stars) while a separate head learns what people choose to watch.
 
 ![v1 failure](docs/figures/tuning_v1_single_head.png)
 
@@ -169,67 +171,72 @@ ended training at epoch 23):
 
 ### 6. Clubs: average vs. least misery
 800 simulated clubs of 3–5 real users (400 random, 400 like-minded via k-means on embeddings), scored on the
-members' held-out future ratings. Aggregators (Masthoff, 2011): **average** maximizes total predicted enjoyment,
-**least misery** maximizes the unhappiest member's score, and **Borda** sums rank points so no member's star
-scale dominates. "Personal lists" is a no-compromise reference: each member scored on their own top 10.
+members' held-out future ratings. Each member's ClubRec ranking score (rating + engagement heads) is
+aggregated (Masthoff, 2011): **average** maximizes total predicted enjoyment, **least misery** maximizes the
+unhappiest member's score, and **Borda** sums rank points so no member's scale dominates. "Personal lists" is
+a no-compromise reference: each member scored on their own top 10.
 
 |  | hit (like-minded) | hit (random) | misery (like-minded) | misery (random) |
 |---|---|---|---|---|
-| Popularity | **0.194** | 0.196 | 0.043 | 0.052 |
-| ClubRec · personal lists (no compromise) | 0.180 | **0.208** | — | — |
-| ClubRec · Borda | 0.181 | 0.183 | 0.035 | 0.065 |
-| ClubRec · average | 0.178 | 0.179 | 0.045 | 0.072 |
-| ClubRec · least misery | 0.167 | 0.169 | 0.045 | 0.068 |
+| ClubRec · personal lists (no compromise) | **0.269** | **0.270** | — | — |
+| **ClubRec · average** | **0.199** | 0.188 | 0.048 | 0.068 |
+| Popularity | 0.194 | **0.196** | 0.043 | 0.052 |
+| ClubRec · Borda | 0.191 | 0.190 | 0.048 | 0.065 |
+| ClubRec · least misery | 0.166 | 0.171 | 0.045 | 0.068 |
 | Item-kNN · average | 0.149 | 0.159 | 0.022 | 0.052 |
 
 ![Groups](docs/figures/groups.png)
 
-- Least misery is slightly *worse* than average for member hit (−0.011 in both random and like-minded clubs,
-  p = 0.03), and the misery reduction is not significant (p = 0.57): ≤ 2★ ratings are rare (15% of all
-  ratings), so there is little misery to prevent.
+- **Least misery is worse than average** for member hit (−0.032 in like-minded clubs, p < 0.001; −0.017 in
+  random clubs, p = 0.011) and does not reduce misery (difference 0.000 and −0.003, p ≥ 0.84): ≤ 2★ ratings are
+  rare (15% of all ratings), so there is little misery to prevent. **Design decision:** the app ranks by
+  average.
 - **All-satisfied** is ≤ 0.5% for every method (and ≤ 0.8% for Claude in §7): a show that every member later
   rated ≥ 4★ is rare in this data, so member hit@10 is the main group metric and misery@10 the guard.
-- Aggregating mixed tastes pulls the list toward crowd favorites, which is why Popularity is hard to beat for
-  groups even though ClubRec's personal lists beat it per person. Group recommendation is genuinely harder
-  than individual recommendation.
+- **Compromise is expensive:** members find a loved show in their *personal* top 10 27% of the time, but in a
+  shared club list only 19–20%. Aggregating mixed tastes pulls the list toward crowd favorites, so Popularity
+  is as good as ClubRec-average for random clubs; ClubRec-average is best for like-minded clubs.
 
 ### 7. Claude Haiku 5.5 vs. ClubRec (3 prompt designs, 120 clubs)
 The first 60 random + 60 like-minded clubs from §6 (so absolute numbers differ from §6). Prompts: **app** = the
 production watch-next prompt; **catalog** = the full 403-show catalog in a cached system prompt; **hybrid** =
-ClubRec's top 30 with each member's predicted stars, for Claude to re-rank and explain (an LLM re-ranking
-retrieved candidates). Qualitative examples: `results/claude_eval.json` → `examples`.
+ClubRec's average-aggregated top 30 with each member's predicted stars, for Claude to re-rank and explain (an
+LLM re-ranking retrieved candidates: a two-stage pipeline). Qualitative examples: `results/claude_eval.json` → `examples`.
 
 |  | hit@10 ↑ | NDCG@10 ↑ | hit@3 ↑ | misery@10 ↓ | picks in catalog | $/club | latency |
 |---|---|---|---|---|---|---|---|
-| **Claude: hybrid** (ClubRec top 30 → Claude re-ranks) | **0.219** | **0.090** | **0.101** | 0.025 | 100% | $0.0017 | 9.7 s |
+| **Claude: hybrid** (ClubRec top 30 → Claude re-ranks) | **0.234** | **0.091** | **0.105** | 0.033 | 100% | $0.0017 | 10.0 s |
 | Popularity | 0.213 | 0.081 | 0.091 | 0.025 | 100% | — | — |
 | Claude: catalog-constrained | 0.212 | 0.075 | 0.070 | 0.033 | 100% | $0.0018 | 12.4 s |
-| ClubRec · average | 0.205 | 0.081 | 0.066 | 0.033 | 100% | — | — |
-| ClubRec · least misery | 0.173 | 0.070 | 0.067 | 0.042 | 100% | — | — |
+| ClubRec · average | 0.186 | 0.088 | 0.095 | 0.033 | 100% | — | — |
+| ClubRec · least misery | 0.181 | 0.077 | 0.074 | 0.042 | 100% | — | — |
 | Item-kNN · average | 0.164 | 0.069 | 0.080 | 0.017 | 100% | — | — |
 | Claude: app (production prompt) | 0.108 | 0.048 | 0.071 | 0.008 | 50% | $0.0026 | 18.1 s |
 
 ![Claude comparison](docs/figures/claude_comparison.png)
 
-- **Hybrid > ClubRec least misery** (+0.046, p = 0.009). Hybrid, catalog-Claude, Popularity, and ClubRec-average
-  overlap within their 95% CIs (±0.035), so with 120 clubs they are statistically tied.
-- **The production prompt fails on catalog, not taste:** half its picks are post-2005 shows (it knows
-  modern TV), which count as misses here. When constrained to the catalog, Claude roughly matches the ML models.
-- **Claude adds explanations:** 99–100% of reasons cite a specific member and show from the data
-  ("Ana's 5.0 for Six Feet Under…"), which no ML baseline provides. One weakness: the deployed model's star
+- **Claude's re-ranking adds value:** the hybrid beats its own candidate list, ClubRec-average (+0.048,
+  p = 0.018, paired over clubs). Hybrid, catalog-Claude, and Popularity overlap within their 95% CIs
+  (±0.035–0.040), so with 120 clubs they are statistically tied.
+- **The production prompt fails on catalog, not taste:** half its picks aren't in the 403-show catalog (it
+  knows modern TV and suggests many post-2005 shows), and those count as misses. When constrained to the
+  catalog, Claude roughly matches the ML models.
+- **Claude adds explanations:** 98–100% of reasons name a club member *and* one of the club's shows as whole
+  words ("Ana's 5.0 for Six Feet Under…"), which no ML baseline provides. One weakness: the deployed model's star
   predictions barely vary between candidates (see §4), so Claude leans on members' real ratings to justify picks.
-- **Cost:** 360 Claude responses for **$0.73** total, computed from the logged token usage of every cached
-  response; the 11k-token catalog prompt is sent with prompt caching.
+- **Cost:** the 360 Claude responses behind these numbers cost **$0.73**, computed from the logged token usage
+  of every cached response (about $1 in total including re-runs after fixes); the ~5.6k-token catalog system
+  prompt is sent with prompt caching.
 
 ### 8. Deployment and production features
 - **Episode Club "From the vault: Classic TV picks"** (new API route + UI; code mirrored in [app/](app/)):
   each member is folded in from their ratings of catalog shows (ridge regression for the rating head, centroid
-  for the engagement head), then unseen shows are ranked by least misery. Least misery is kept as a product
-  choice (the feature promises shows *nobody* will hate; §6 shows it costs about 1 point of member hit).
+  for the engagement head), then unseen shows are ranked by the members' average score (chosen from §6).
 - **Python ↔ TypeScript parity is tested:** `src/parity_fixture.py` writes reference picks for 3 real clubs,
   and a unit test asserts the TypeScript route code returns the same picks and stars.
-- **Latency** (`results/model_inspection.json`, CPU, 1 thread): a 5-member club's fold-in + least-misery top 5
-  takes **0.6 ms**; the trained model scores the full catalog for about 11k users/s.
+- **Latency** (`results/model_inspection.json`, CPU, 1 thread): a 5-member club's fold-in + top 5 takes
+  **0.6 ms** (Python reference of the app's route); the trained model scores the full catalog for about 11k
+  users/s.
 - **Caching:** 10-minute TTL cache keyed by club + hash of the club's ratings (new ratings invalidate it);
   the evaluation's Claude responses are cached on disk (re-running costs $0); prompt caching for the catalog prompt.
 - **Rate limiting:** per-user token bucket on the new route (burst 5, then 10/min, `Retry-After` on 429);
@@ -241,9 +248,9 @@ retrieved candidates). Qualitative examples: `results/claude_eval.json` → `exa
 - The Netflix Prize catalog ends in 2005, so the in-app picks are "classics" and modern shows a club rates
   can't be matched. A modern public TV ratings dataset would fix this.
 - Clubs are simulated from individual renters, not observed groups; misery events are rare in held-out data.
-- Next: deploy the hybrid (ClubRec candidates → Claude re-rank) in the app, since it scored best; try average
-  aggregation in the app (one-line change); pass the engagement-based match score (not just stars) to Claude;
-  calibrate the rating head with lighter L2 now that the two heads are separated.
+- Next: deploy the hybrid (ClubRec candidates → Claude re-rank) in the app, since it scored best; pass the
+  engagement-based match score (not just stars) to Claude; calibrate the rating head with lighter L2 now that
+  the two heads are separated, so per-member stars become personalized again.
 
 ## Individual Contributions
 

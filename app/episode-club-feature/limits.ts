@@ -5,7 +5,7 @@
 // That's fine here: scoring is cheap (no paid API), and the guards exist to absorb refresh-spamming
 // and repeated TMDB lookups. The Claude route keeps its database-backed cooldown.
 //
-// AI attribution: written with Claude Code (Claude Opus 5.5); see the project's ATTRIBUTION.md.
+// AI attribution: written with Claude Code (Claude Opus 5.5); see ATTRIBUTION.md in lillytpress/episode-club-ml.
 
 export class TtlCache<V> {
   private store = new Map<string, { value: V; expires: number }>();
@@ -56,11 +56,19 @@ export class RateLimiter {
     b.tokens = Math.min(this.burst, b.tokens + ((t - b.last) / 60_000) * this.perMinute);
     b.last = t;
     this.buckets.set(key, b);
+    this.prune(t);
     if (b.tokens >= 1) {
       b.tokens -= 1;
       return 0;
     }
     return Math.ceil(((1 - b.tokens) * 60) / this.perMinute);
+  }
+
+  /** Drops buckets that have refilled completely, so the map doesn't grow with every user ever seen. */
+  private prune(t: number) {
+    if (this.buckets.size < 1000) return;
+    const refillMs = (this.burst / this.perMinute) * 60_000;
+    for (const [k, b] of this.buckets) if (t - b.last > refillMs) this.buckets.delete(k);
   }
 }
 
