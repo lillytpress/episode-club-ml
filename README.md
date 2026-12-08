@@ -1,28 +1,23 @@
 # What Should Our Club Watch Next?
-### Group TV recommendations with a custom PyTorch model vs. Claude, deployed in Episode Club
 
-ECE 386 (Intro to Applied ML) final project · Duke · Fall 2026
+A custom PyTorch recommender, trained on real people's Netflix Prize TV ratings, picks the next show for a
+group of friends, and is compared against baselines and Claude Haiku 5.5. The model is deployed as the
+"Classic TV picks" feature of [Episode Club](https://episodeclub.vercel.app), a TV-watching club web app.
+*ECE 386 (Intro to Applied ML) final project · Duke · Fall 2026.*
 
 ## What it Does
 
-[Episode Club](https://episodeclub.vercel.app) is a web app where friends watch TV shows together like a
-book club: they track episodes, rate and review them, and ask Claude Haiku "what should we watch next?".
-(The app predates this course; see [ATTRIBUTION.md](ATTRIBUTION.md).)
-
-This project asks whether **a recommender trained on real people's TV ratings beats an LLM** at
-picking the club's next show, and how to combine several people's tastes fairly. It:
-
-1. **Builds a TV dataset** from the public **Netflix Prize** data: 964 season DVDs collapsed into 403 TV shows,
-   938k ratings from 43.7k users, split per user by time (predict each person's *next* shows).
-2. **Trains ClubRec**, a custom two-head PyTorch recommender: a rating head (biases + matrix factorization
-   + MLP with show features, trained with MSE) and an engagement head (trained with BPR). It is compared
-   with 4 baselines using 7 metrics, 8+8 tuning runs, a 6-way ablation, and an error analysis.
-3. **Simulates 800 friend-group "clubs"** of real users and compares group strategies
-   (**average vs. least misery** vs. Borda).
-4. **Benchmarks Claude Haiku 5.5** (the app's production model) on the same clubs with **3 prompt designs**:
-   the production prompt, a catalog-constrained prompt, and a hybrid where ClubRec proposes and Claude re-ranks.
-5. **Ships the model** in Episode Club as **"From the vault: Classic TV picks"**: a TypeScript port of
-   ClubRec's fold-in and least-misery scoring behind an authenticated API route with caching and rate limiting.
+[Episode Club](https://episodeclub.vercel.app) is my web app where friends watch TV together like a book club
+(see [ATTRIBUTION.md](ATTRIBUTION.md) for its history), and this project asks whether **a recommender trained
+on real people's TV ratings beats an LLM** at picking a club's next show, and how to combine several people's
+tastes fairly. It builds a TV dataset from the public **Netflix Prize** data (964 season DVDs collapsed into
+**403 shows**, 938k ratings from 43.7k users, split per user by time); trains **ClubRec**, a custom two-head
+PyTorch model (a rating head trained with MSE and an engagement head trained with BPR) and compares it with
+4 baselines using 7 metrics, 16 tuning runs, a 6-way ablation, and an error analysis; simulates **800
+friend-group "clubs"** of real users to compare **average vs. least-misery** aggregation; benchmarks **Claude
+Haiku 5.5** on the same clubs with **3 prompt designs** (the app's production prompt, a catalog-constrained
+prompt, and a hybrid where ClubRec proposes and Claude re-ranks); and **ships the model** in Episode Club as
+"From the vault: Classic TV picks", an authenticated API route with caching and rate limiting.
 
 ## Quick Start
 
@@ -41,8 +36,8 @@ comes from this project (Episode Club branch `clubrec-classic-picks`).
 
 ## Video Links
 
-- Demo video: _TODO: add link_
-- Technical walkthrough: _TODO: add link_
+- **Project demo (3–5 min):** [videos/demo.mp4](videos/demo.mp4) · _TODO: add streaming link_
+- **Technical walkthrough (5–10 min):** [videos/technical_walkthrough.mp4](videos/technical_walkthrough.mp4) · _TODO: add streaming link_
 
 ## Evaluation
 
@@ -227,6 +222,11 @@ T6 was selected. Training curves of the deployed model (early-stopped at epoch 1
 - Next: pass the engagement-based match score (not just stars) to Claude in the hybrid; a popularity-aware
   group aggregator; calibrate the rating head with lighter L2 now that the two heads are separated.
 
+## Individual Contributions
+
+Solo project: all design, experiments, and writing were done by me. AI-tool usage (Claude Code) and all
+external datasets and libraries are documented in detail in [ATTRIBUTION.md](ATTRIBUTION.md).
+
 ## Repository structure
 
 ```
@@ -250,5 +250,5 @@ results/             every metric as JSON/CSV, Claude response cache, training l
 notebooks/           results_walkthrough.ipynb
 docs/                figures/, data_card.md, PLAN.md, results_tables.md
 app/                 clubrec_shows.json (model export used by Episode Club)
-videos/              video outlines (links above)
+videos/              demo + technical walkthrough videos (outline in videos/README.md)
 ```

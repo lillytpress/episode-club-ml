@@ -69,7 +69,7 @@ key reproduces the reported numbers from the cache** with zero API calls.
 
 ## 5. Web app (Episode Club)
 
-Episode Club is a separate Next.js app (it predates this course): https://episodeclub.vercel.app.
+Episode Club is a separate Next.js app (my own; see ATTRIBUTION.md for its history): https://episodeclub.vercel.app.
 This project adds the **"From the vault: Classic TV picks"** section to each club page:
 
 - `src/lib/clubrec/clubrec.ts`: TypeScript port of the fold-in + least-misery scoring

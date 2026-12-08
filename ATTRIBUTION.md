@@ -7,15 +7,15 @@
 - **TMDB**: posters and show lookups in Episode Club use the TMDB API. This product uses the TMDB API but is
   not endorsed or certified by TMDB.
 
-## Pre-existing work (not part of this course's grade)
-- **Episode Club** (`episode-club`, live at https://episodeclub.vercel.app) was built by me *before* ECE 386
-  (first commit 2026-11-05): auth, clubs, episode tracking, reviews, the Claude-powered "What should we watch
-  next?" feature (Claude Haiku 5.5, structured outputs), discussion questions, mixtapes, the per-club 60 s
-  cooldown, and the saved-picks table. Its production watch-next prompt is reused verbatim as prompt design
-  #1 ("app") in `src/claude_recs.py`.
-- **New for this course** (in the `clubrec-classic-picks` branch of Episode Club): `src/lib/clubrec/*`
-  (fold-in scoring, TTL cache, rate limiter, tests), the `classic-picks` API route, and the `ClassicPicks`
-  component.
+## Project history
+- **Episode Club** (https://episodeclub.vercel.app) is my app. I started it in Nov 2026, during the semester,
+  as a personal project that I also planned to use as the deployed app for this final project. Core features
+  built then: auth, clubs, episode tracking, reviews, the Claude Haiku "What should we watch next?" feature,
+  discussion questions, mixtapes, and the per-club cooldown. Its production watch-next prompt is reused as
+  prompt design #1 ("app") in `src/claude_recs.py`.
+- **Built for this final project:** everything in this repo (data pipeline, baselines, ClubRec model,
+  experiments, Claude evaluation), plus the Classic Picks feature in Episode Club (`clubrec-classic-picks`
+  branch: `src/lib/clubrec/*`, the `classic-picks` API route, and the `ClassicPicks` component).
 
 ## Methods and libraries
 - PyTorch, NumPy, pandas, SciPy, scikit-learn (k-means), matplotlib, Anthropic Python SDK, Pydantic.
@@ -45,7 +45,7 @@ comparison, not a development tool).
 | Experiments | Wrote tuning, ablation, error analysis, group simulation, figures | Picked the hyperparameter grid, the ablations, and the group metrics (misery@10, all-satisfied) |
 | Model selection | Proposed the validation-only selection rule with an RMSE guard after the ablation showed the MLP branch overfits | Approved deploying the no-MLP variant |
 | Rigor checks | Wrote paired bootstrap tests (`significance.py`), the equal-history fold-in comparison (`fairness_check.py`), and a Python vs TypeScript parity check | — |
-| Claude evaluation | Wrote the cached, rate-limited client and the 3 prompt designs | Prompt #1 is my pre-existing production prompt; I decided to give the catalog and hybrid variants |
+| Claude evaluation | Wrote the cached, rate-limited client and the 3 prompt designs | Prompt #1 is the app's production prompt, which I wrote before this project; I decided to give the catalog and hybrid variants |
 | Web app feature | Ported fold-in to TypeScript; wrote route, component, tests | Decided on the "From the vault" feature and its UX; reviewed the code before deploying |
 | Docs | Drafted README, SETUP, data card, this file | Edited for accuracy; recorded the videos myself |
 | Debugging | Found the `brotlicffi` / `httpx2` incompatibility behind `APIConnectionError` | — |
