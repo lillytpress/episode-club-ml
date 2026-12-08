@@ -3,7 +3,9 @@
 > **Original plan, written before any experiments (drafted with Claude Code; see ATTRIBUTION.md).** Kept as a
 > record of how the project started; the README describes what was built. Changes since: a two-head model
 > (BPR moved to a separate engagement head), 16 tuning runs, 6 ablations, misery@10 / all-satisfied as group
-> metrics, the Claude hybrid prompt, and Classic Picks as its own API route rather than part of watch-next.
+> metrics, the Claude hybrid prompt, Classic Picks as its own API route rather than part of watch-next, and
+> average (not least-misery) aggregation for the app and the hybrid's candidates, after least misery scored
+> worse (README §6).
 
 Deadline: Tue Dec 8, 11:59 PM ET. Live app: https://episodeclub.vercel.app
 

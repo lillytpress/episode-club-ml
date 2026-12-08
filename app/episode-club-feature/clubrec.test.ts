@@ -41,7 +41,7 @@ test("no ratings falls back to the popularity prior", () => {
   assert.equal(rank.indexOf(Math.max(...rank)), 3); // Friends: highest b + c
 });
 
-test("clubPicks excludes rated and already-added shows and uses least misery", () => {
+test("clubPicks excludes rated and already-added shows and ranks by the average score", () => {
   const res = clubPicks(
     catalog,
     [

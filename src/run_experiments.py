@@ -122,6 +122,8 @@ def stage_tune(ds, device, epochs, only=None, grid="v2"):
                "val_ndcg@10": best["val_ndcg@10"], "val_rmse": best["val_rmse"]}
         (runs / f"{name}.json").write_text(json.dumps(rec, indent=2))
     merged = {n: json.loads((runs / f"{n}.json").read_text()) for n in configs if (runs / f"{n}.json").exists()}
+    if grid == "v1" and (RESULTS / out).exists():
+        merged = {**load_json(out), **merged}  # keep committed round-1 runs that weren't re-run here
     if merged:  # never overwrite saved results with an empty merge
         dump(out, merged)
         winner = max(merged, key=lambda k: merged[k]["val_ndcg@10"])

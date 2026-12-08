@@ -9,7 +9,7 @@ project are mirrored here so graders can read and test them.
 | `clubrec_shows.json` | show parameters exported by `src/foldin.py` (403 shows, 128-d; the app ships this exact file) |
 | `parity_fixture.json` | Python reference picks for 3 real clubs, written by `src/parity_fixture.py` |
 | `episode-club-feature/clubrec.ts` | TypeScript fold-in + average-score group ranking (port of `src/foldin.py` / `src/groups.py`) |
-| `episode-club-feature/limits.ts` | 10-min TTL cache (keyed by club + hash of ratings) and per-user token-bucket rate limiter |
+| `episode-club-feature/limits.ts` | 10-min TTL cache (keyed by club + hash of ratings and added shows) and per-user token-bucket rate limiter |
 | `episode-club-feature/route.ts` | `GET /api/clubs/[clubId]/classic-picks` (in the app: `src/app/api/clubs/[clubId]/classic-picks/route.ts`) |
 | `episode-club-feature/ClassicPicks.tsx` | UI component (in the app: `src/components/ClassicPicks.tsx`) |
 | `episode-club-feature/*.test.ts` | unit tests, including a parity test: TypeScript picks and stars match Python on the fixture |

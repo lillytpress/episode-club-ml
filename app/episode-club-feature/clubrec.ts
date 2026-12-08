@@ -137,10 +137,10 @@ export function clubPicks(
     .map((s, i) => {
       const ranks = scored.map((m) => m.rank[i]);
       const mean = ranks.reduce((a, b) => a + b, 0) / ranks.length;
-      return { i, agg: mean, score: mean };
+      return { i, score: mean };
     })
     .filter((x) => !excluded.has(x.i))
-    .sort((a, b) => b.agg - a.agg)
+    .sort((a, b) => b.score - a.score)
     .slice(0, k)
     .map(({ i, score }) => ({
       name: catalog.shows[i].name,

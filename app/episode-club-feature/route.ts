@@ -21,7 +21,7 @@ type TasteData = {
 export type ClassicPickWithPoster = ClassicPick & { tmdb_id: number | null; poster_path: string | null };
 export type ClassicPicksPayload = { picks: ClassicPickWithPoster[]; matched: Record<string, number>; cached: boolean };
 
-// Cache key includes a hash of the club's ratings, so a new rating changes the picks immediately.
+// Cache key hashes the club's ratings and added shows, so a new rating or added show changes the picks immediately.
 const cache = new TtlCache<Omit<ClassicPicksPayload, "cached">>(10 * 60_000);
 const limiter = new RateLimiter(10, 5); // per signed-in user: bursts of 5, then 10 per minute
 

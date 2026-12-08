@@ -74,7 +74,8 @@ def make_clubs(ds: Dataset, model: ClubRec, n_each: int = 400, seed: int = 386) 
 # ── scoring ──────────────────────────────────────────────────────────
 
 def clubrec_scorer(model: ClubRec) -> Callable[[np.ndarray], np.ndarray]:
-    """Per-member ranking scores s(u, i) = r_hat + e_hat (unclamped), the same score the web app ranks by."""
+    """Per-member ranking scores s(u, i) = r_hat + e_hat, unclamped (the app clips r_hat to 1-5 before adding
+    e_hat, which rarely binds for this model)."""
     def score(members: np.ndarray) -> np.ndarray:
         with torch.no_grad():
             return model.score_all(torch.as_tensor(members, dtype=torch.long)).numpy()

@@ -188,10 +188,10 @@ a no-compromise reference: each member scored on their own top 10.
 ![Groups](docs/figures/groups.png)
 
 - **Least misery is worse than average** for member hit (−0.032 in like-minded clubs, p < 0.001; −0.017 in
-  random clubs, p = 0.011) and does not reduce misery (difference 0.000 and −0.003, p ≥ 0.84): ≤ 2★ ratings are
+  random clubs, p = 0.011) and does not reduce misery (difference −0.0025 and 0.000, p ≥ 0.84): ≤ 2★ ratings are
   rare (15% of all ratings), so there is little misery to prevent. **Design decision:** the app ranks by
   average.
-- **All-satisfied** is ≤ 0.5% for every method (and ≤ 0.8% for Claude in §7): a show that every member later
+- **All-satisfied** is ≤ 0.75% for every method (and ≤ 1.7% for every system in §7): a show that every member later
   rated ≥ 4★ is rare in this data, so member hit@10 is the main group metric and misery@10 the guard.
 - **Compromise is expensive:** members find a loved show in their *personal* top 10 27% of the time, but in a
   shared club list only 19–20%. Aggregating mixed tastes pulls the list toward crowd favorites, so Popularity
@@ -237,7 +237,7 @@ LLM re-ranking retrieved candidates: a two-stage pipeline). Qualitative examples
 - **Latency** (`results/model_inspection.json`, CPU, 1 thread): a 5-member club's fold-in + top 5 takes
   **0.6 ms** (Python reference of the app's route); the trained model scores the full catalog for about 11k
   users/s.
-- **Caching:** 10-minute TTL cache keyed by club + hash of the club's ratings (new ratings invalidate it);
+- **Caching:** 10-minute TTL cache keyed by club + hash of the club's ratings and added shows (either change invalidates it);
   the evaluation's Claude responses are cached on disk (re-running costs $0); prompt caching for the catalog prompt.
 - **Rate limiting:** per-user token bucket on the new route (burst 5, then 10/min, `Retry-After` on 429);
   token bucket in the Python Claude client; the app's existing per-club 60 s cooldown on Claude picks.
