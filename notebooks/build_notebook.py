@@ -13,7 +13,7 @@ md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 
 nb.cells = [
     md("# What should our club watch next? Results walkthrough\n\n"
-       "ECE 386 final project. This notebook **loads saved results** from `results/` (no retraining) and "
+       "ECE 386 final project. This notebook **loads saved results** from `docs/results/` (no retraining) and "
        "shows every table and figure, then runs a live demo on one simulated club.\n\n"
        "Pipeline: `src/prepare_data.py` → `src/run_experiments.py` → `src/error_analysis.py` → "
        "`src/groups.py` → `src/foldin.py` → `src/significance.py` / `src/fairness_check.py` / "
@@ -22,7 +22,7 @@ nb.cells = [
        "See ATTRIBUTION.md.*"),
     code("import json, sys\nfrom pathlib import Path\nimport pandas as pd\nfrom IPython.display import Image, display\n"
          "ROOT = Path.cwd().parent if Path.cwd().name == 'notebooks' else Path.cwd()\n"
-         "sys.path.insert(0, str(ROOT / 'src'))\nR, F = ROOT / 'results', ROOT / 'docs' / 'figures'\n"
+         "sys.path.insert(0, str(ROOT / 'src'))\nR, F = ROOT / 'docs' / 'results', ROOT / 'docs' / 'figures'\n"
          "j = lambda n: json.loads((R / n).read_text())\npd.set_option('display.precision', 4)"),
     md("## 1. Data: Netflix Prize, TV series only\nSeasons are collapsed into shows, then k-core filtered; "
        "the split is per-user temporal (latest 10% → test). See `docs/data_card.md`."),

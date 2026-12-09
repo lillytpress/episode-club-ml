@@ -168,7 +168,7 @@ def grounded(reason: str, names: dict, club_show_names: set[str]) -> bool:
 
 def main():
     """Build the clubs' prompts, query Claude (3 designs, cached), score Claude and the ML systems on
-    the same clubs, then add bootstrap CIs and paired tests and write results/claude_eval.json."""
+    the same clubs, then add bootstrap CIs and paired tests and write docs/results/claude_eval.json."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-clubs", type=int, default=60, help="per club kind (60 -> 120 clubs, as reported)")
     ap.add_argument("--workers", type=int, default=6)
@@ -177,7 +177,7 @@ def main():
 
     ds = load()
     model = load_clubrec(ds)
-    clubs_all = json.loads((ROOT / "results" / "clubs.json").read_text())
+    clubs_all = json.loads((ROOT / "docs" / "results" / "clubs.json").read_text())
     clubs = ([c for c in clubs_all if c["kind"] == "random"][: args.n_clubs]
              + [c for c in clubs_all if c["kind"] == "like-minded"][: args.n_clubs])
     seen, loved, hated = club_context(ds)
@@ -266,7 +266,7 @@ def main():
                          "seen_violations": 0, "cost_usd": 0.0})
 
     df = pd.DataFrame(rows)
-    df.to_csv(ROOT / "results" / "claude_per_club.csv", index=False)
+    df.to_csv(ROOT / "docs" / "results" / "claude_per_club.csv", index=False)
     cols = ["member_hit", "member_ndcg", "all_satisfied", "misery", "member_hit@3", "n_valid",
             "in_catalog_rate", "seen_violations", "grounded_rate", "cost_usd", "latency_sec"]
     summary = df.groupby("system")[cols].mean().round(4)
@@ -300,7 +300,7 @@ def main():
            "by_kind": summary_kind.reset_index().to_dict(orient="records"),
            "usage_this_run": claude.stats, "totals_all_responses": totals, "n_clubs": len(clubs), "examples": examples,
            "errors": df["error"].dropna().tolist() if "error" in df else []}
-    (ROOT / "results" / "claude_eval.json").write_text(json.dumps(out, indent=2, default=float))
+    (ROOT / "docs" / "results" / "claude_eval.json").write_text(json.dumps(out, indent=2, default=float))
 
 
 if __name__ == "__main__":

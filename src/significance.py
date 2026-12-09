@@ -58,7 +58,7 @@ def main():
                        "share_users_baseline_better": float((scores["ClubRec"] < v).mean())}
     print(json.dumps(tests, indent=1))
 
-    tune = json.loads((ROOT / "results" / "tuning.json").read_text())
+    tune = json.loads((ROOT / "docs" / "results" / "tuning.json").read_text())
     best_rmse = min(tune, key=lambda k: tune[k]["val_rmse"])
     cfg = ClubRecConfig(**tune[best_rmse]["config"])
     print("retraining rating-optimal config", best_rmse, flush=True)
@@ -67,7 +67,7 @@ def main():
                     "val": clubrec_eval(ds, m2, torch.device("cpu"), "val"),
                     "test": clubrec_eval(ds, m2, torch.device("cpu"), "test")}
     print(json.dumps(rmse_variant["test"]))
-    (ROOT / "results" / "significance.json").write_text(json.dumps(
+    (ROOT / "docs" / "results" / "significance.json").write_text(json.dumps(
         {"paired_ndcg_tests_test_split": tests, "n_users": int(len(users)), "rating_optimal_variant": rmse_variant},
         indent=2))
 

@@ -7,7 +7,7 @@
    (b) what the web app does per request: fold in each member of a 5-person club from their ratings,
    then the average-aggregated top 5 (Python reference of the TypeScript route).
 
-    python src/inspect_model.py      # -> results/model_inspection.json
+    python src/inspect_model.py      # -> docs/results/model_inspection.json
 
 AI attribution: written with Claude Code (Claude Opus 5.5). See ATTRIBUTION.md.
 """
@@ -63,7 +63,7 @@ def main():
     batch = torch.arange(256)
     with torch.no_grad():
         ms_batch = timed(lambda: model.score_all(batch), repeats=20)
-    P, _, lam = load_app_params(ROOT / "app" / "clubrec_shows.json")
+    P, _, lam = load_app_params(ROOT / "models" / "clubrec_shows.json")
     hist = ds.ratings[ds.ratings["split"].isin(["train", "val"])]
     groups = list(hist.groupby("user_idx"))[:5]
     members = [(g["show_idx"].to_numpy(), g["rating"].to_numpy(dtype=np.float64)) for _, g in groups]
@@ -75,7 +75,7 @@ def main():
         "n_shows": int(ds.n_shows), "dim": int(P["q"].shape[1]),
     }
     print(json.dumps(out, indent=2))
-    (ROOT / "results" / "model_inspection.json").write_text(json.dumps(out, indent=2))
+    (ROOT / "docs" / "results" / "model_inspection.json").write_text(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":

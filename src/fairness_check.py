@@ -20,6 +20,6 @@ out = {}
 for cls in (ItemKNN, Popularity):
     m = cls().fit(R_tv)
     out[f"{m.name} (train+val history)"] = evaluate_ranking(m.score, R_tv, ds.test, ds.n_shows)
-out["Fold-in ClubRec (train+val history)"] = json.loads((ROOT / "results" / "foldin.json").read_text())["test"]
+out["Fold-in ClubRec (train+val history)"] = json.loads((ROOT / "docs" / "results" / "foldin.json").read_text())["test"]
 print(json.dumps(out, indent=1))
-(ROOT / "results" / "foldin_fairness.json").write_text(json.dumps(out, indent=2))
+(ROOT / "docs" / "results" / "foldin_fairness.json").write_text(json.dumps(out, indent=2))

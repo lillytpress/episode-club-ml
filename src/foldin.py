@@ -12,7 +12,7 @@ The MLP branch is dropped (it needs a learned user embedding); the ablation show
 This file also exports the show parameters to JSON for the TypeScript port in Episode Club, and
 evaluates the fold-in on test users to check it against the full model.
 
-    python src/foldin.py                 # evaluate + export app/clubrec_shows.json
+    python src/foldin.py                 # evaluate + export models/clubrec_shows.json
 
 AI attribution: written with Claude Code (Claude Opus 5.5). See ATTRIBUTION.md.
 """
@@ -102,9 +102,9 @@ def main():
     lam = max(sweep, key=lambda l: sweep[l]["ndcg@10"])
     test = evaluate_foldin(ds, P, "test", lam)
     print("fold-in test:", json.dumps(test))
-    (ROOT / "results" / "foldin.json").write_text(json.dumps(
+    (ROOT / "docs" / "results" / "foldin.json").write_text(json.dumps(
         {"lambda": lam, "val_sweep": {str(k): v for k, v in sweep.items()}, "test": test}, indent=2))
-    export(ds, P, ROOT / "app" / "clubrec_shows.json", lam)
+    export(ds, P, ROOT / "models" / "clubrec_shows.json", lam)
 
 
 if __name__ == "__main__":

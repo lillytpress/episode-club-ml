@@ -16,7 +16,7 @@ Group metrics on held-out test ratings (per club, then averaged):
 - all-satisfied@10:    1 if every member has a hit (strict fairness)
 - misery@10:           fraction of clubs whose top 10 includes a show some member rated <= 2 stars
 
-    python src/groups.py               # reuses results/clubs.json; add --new-clubs to rebuild it
+    python src/groups.py               # reuses docs/results/clubs.json; add --new-clubs to rebuild it
 
 AI attribution: written with Claude Code (Claude Opus 5.5). See ATTRIBUTION.md.
 """
@@ -167,9 +167,9 @@ def individual_reference(ds: Dataset, clubs: list[dict], scorer) -> pd.DataFrame
 def main():
     ds = load()
     model = load_clubrec(ds)
-    # The club roster is canonical once created (results/clubs.json, committed), so every evaluation and the
+    # The club roster is canonical once created (docs/results/clubs.json, committed), so every evaluation and the
     # Claude response cache refer to exactly the same clubs. Pass --new-clubs to regenerate it.
-    path = ROOT / "results" / "clubs.json"
+    path = ROOT / "docs" / "results" / "clubs.json"
     if path.exists() and "--new-clubs" not in sys.argv:
         clubs = json.loads(path.read_text())
     else:
@@ -180,11 +180,11 @@ def main():
     scorers = {"ClubRec": clubrec_scorer(model), "Item-kNN": knn.score, "Popularity": pop.score}
     df = run_strategies(ds, clubs, scorers, normalize={"Item-kNN": True})
     df = pd.concat([df, individual_reference(ds, clubs, clubrec_scorer(model))], ignore_index=True)
-    df.to_csv(ROOT / "results" / "groups_per_club.csv", index=False)
+    df.to_csv(ROOT / "docs" / "results" / "groups_per_club.csv", index=False)
     summary = (df.groupby(["kind", "model", "method"])[["member_hit", "member_ndcg", "all_satisfied", "misery"]]
                .mean().round(4).reset_index())
     print(summary.to_string(index=False))
-    (ROOT / "results" / "groups.json").write_text(summary.to_json(orient="records", indent=2))
+    (ROOT / "docs" / "results" / "groups.json").write_text(summary.to_json(orient="records", indent=2))
     # Average vs least misery for ClubRec: paired over the same clubs.
     tests = {}
     for kind in ("random", "like-minded"):
@@ -195,7 +195,7 @@ def main():
             tests[kind][metric] = {"least_misery_minus_average": diff, "p_value": p}
         tests[kind]["member_hit_ci"] = {m: bootstrap_ci(d[("member_hit", m)]) for m in ("average", "least_misery", "borda")}
     print(json.dumps(tests, indent=1))
-    (ROOT / "results" / "groups_tests.json").write_text(json.dumps(tests, indent=2))
+    (ROOT / "docs" / "results" / "groups_tests.json").write_text(json.dumps(tests, indent=2))
 
 
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ cd .. && jupyter lab notebooks/results_walkthrough.ipynb
 Try the deployed model at **https://episodeclub.vercel.app** (create an account and a club, add and rate a
 pre-2005 show such as *The Sopranos*, then open the club page: *From the vault: Classic TV picks*). Full
 reproduction, grader walkthrough, and repository layout: **[SETUP.md](SETUP.md)**. App code for the feature:
-[app/](app/).
+[src/app/](src/app/).
 
 <p align="center"><img src="docs/figures/app_classic_picks.png" width="300"
 alt="Episode Club's Classic TV picks panel: five picks, each with both members' predicted stars"></p>
@@ -156,7 +156,7 @@ ended training at epoch 23):
 - **The MLP branch overfits:** removing it improves both NDCG and RMSE. Following the validation-only rule
   (best val NDCG among variants with val RMSE ≤ full + 0.02), the **no-MLP variant was selected and
   deployed**. Side features help a little with coverage but not accuracy.
-- **What the selected model learned** (`src/inspect_model.py` → `results/model_inspection.json`): with strong
+- **What the selected model learned** (`src/inspect_model.py` → `docs/results/model_inspection.json`): with strong
   rating-head L2, the rating factors shrink to near zero (mean ‖q_i‖ = 0.010, ‖p_u‖ = 0.021), so ⟨p_u, q_i⟩
   varies by only 0.00003★ across shows, and predicted stars are effectively μ + b_u + b_i (show quality +
   member generosity; b_i varies by 0.22★). All personalization lives in the engagement head (mean ‖e_i‖ = 5.6;
@@ -208,7 +208,7 @@ a no-compromise reference: each member scored on their own top 10.
 The first 60 random + 60 like-minded clubs from §6 (so absolute numbers differ from §6). Prompts: **app** = the
 production watch-next prompt; **catalog** = the full 403-show catalog in a cached system prompt; **hybrid** =
 ClubRec's average-aggregated top 30 with each member's predicted stars, for Claude to re-rank and explain (an
-LLM re-ranking retrieved candidates: a two-stage pipeline). Qualitative examples: `results/claude_eval.json` → `examples`.
+LLM re-ranking retrieved candidates: a two-stage pipeline). Qualitative examples: `docs/results/claude_eval.json` → `examples`.
 
 |  | hit@10 ↑ | NDCG@10 ↑ | hit@3 ↑ | misery@10 ↓ | picks in catalog | $/club | latency |
 |---|---|---|---|---|---|---|---|
@@ -236,12 +236,12 @@ LLM re-ranking retrieved candidates: a two-stage pipeline). Qualitative examples
   prompt is sent with prompt caching.
 
 ### 8. Deployment and production features
-- **Episode Club "From the vault: Classic TV picks"** (new API route + UI; code mirrored in [app/](app/)):
+- **Episode Club "From the vault: Classic TV picks"** (new API route + UI; code mirrored in [src/app/](src/app/)):
   each member is folded in from their ratings of catalog shows (ridge regression for the rating head, centroid
   for the engagement head), then unseen shows are ranked by the members' average score (chosen from §6).
 - **Python ↔ TypeScript parity is tested:** `src/parity_fixture.py` writes reference picks for 3 real clubs,
   and a unit test asserts the TypeScript route code returns the same picks and stars.
-- **Latency** (`results/model_inspection.json`, CPU, 1 thread): a 5-member club's fold-in + top 5 takes
+- **Latency** (`docs/results/model_inspection.json`, CPU, 1 thread): a 5-member club's fold-in + top 5 takes
   **0.6 ms** (Python reference of the app's route); the trained model scores the full catalog for about 11k
   users/s.
 - **Caching:** 10-minute TTL cache keyed by club + hash of the club's ratings and added shows (either change invalidates it);

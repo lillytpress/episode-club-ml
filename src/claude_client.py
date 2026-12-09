@@ -2,7 +2,7 @@
 
 Features
 - **Response cache** on disk (sha256 of model + system + messages + schema): re-running the evaluation
-  costs nothing and is reproducible. Cache files live in results/claude_cache/.
+  costs nothing and is reproducible. Cache files live in data/claude_cache/.
 - **Prompt caching**: large static system prompts (the show catalog) are sent with cache_control so
   repeated calls read them from Anthropic's prompt cache.
 - **Rate limiting**: a thread-safe token bucket (requests/minute) shared by worker threads.
@@ -32,7 +32,7 @@ from data import ROOT
 MODEL = "claude-haiku-5-5"  # the model Episode Club uses in production (src/lib/claude.ts)
 # USD per million tokens (Anthropic pricing for Claude Haiku 5.5, prompts <= 100K tokens).
 PRICE = {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125}
-CACHE_DIR = ROOT / "results" / "claude_cache"
+CACHE_DIR = ROOT / "data" / "claude_cache"
 
 
 def _load_key() -> None:

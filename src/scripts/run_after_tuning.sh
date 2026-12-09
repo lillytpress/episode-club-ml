@@ -1,11 +1,11 @@
 #!/bin/bash
-# First half of the pipeline after hyperparameter tuning: merge tuning runs, final model, ablations. Logs go to results/log_<stage>.txt.
-# Usage: bash scripts/run_after_tuning.sh   (waits for any running tuning workers first)
+# First half of the pipeline after hyperparameter tuning: merge tuning runs, final model, ablations. Logs go to docs/results/log_<stage>.txt.
+# Usage: bash src/scripts/run_after_tuning.sh   (waits for any running tuning workers first)
 # AI attribution: written with Claude Code (Claude Opus 5.5). See ATTRIBUTION.md.
-set -uo pipefail   # keep going if one stage fails; check results/log_*.txt
-cd "$(dirname "$0")/../src"
+set -uo pipefail   # keep going if one stage fails; check docs/results/log_*.txt
+cd "$(dirname "$0")/.."   # -> src/
 PY=${PY:-python}   # e.g. PY=../.venv/bin/python
-R=../results
+R=../docs/results
 
 # Only needed when tuning/ablation workers were launched in parallel by hand:
 while pgrep -f "run_experiments.py --stage tune" > /dev/null; do sleep 20; done
@@ -22,4 +22,4 @@ $PY run_experiments.py --stage ablation --threads 3 --only no_side_features no_l
 wait
 $PY run_experiments.py --stage ablation --only NONE > $R/log_ablation_merge.txt 2>&1
 echo "[pipeline] $(date) ablation done"
-echo "[pipeline] next: bash scripts/run_after_ablation.sh"
+echo "[pipeline] next: bash src/scripts/run_after_ablation.sh"

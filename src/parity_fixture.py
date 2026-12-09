@@ -1,8 +1,8 @@
 """Python reference picks for a few real clubs, used to check the TypeScript port in Episode Club.
 
-Reads the exact file the app ships (app/clubrec_shows.json), folds in each member with `foldin.py`, ranks
+Reads the exact file the app ships (models/clubrec_shows.json), folds in each member with `foldin.py`, ranks
 unseen shows by the average member score (`groups.aggregate(..., "average")`), and writes the expected
-top-5 picks and per-member predicted stars to app/parity_fixture.json. Episode Club's
+top-5 picks and per-member predicted stars to src/app/parity_fixture.json. Episode Club's
 src/lib/clubrec/clubrec.test.ts loads a copy of that file and asserts `clubPicks()` returns the same picks.
 
     python src/parity_fixture.py
@@ -42,7 +42,7 @@ def club_picks(P: dict, lam: float, members: list[tuple[np.ndarray, np.ndarray]]
 
 def main():
     ds = load()
-    P, names, lam = load_app_params(ROOT / "app" / "clubrec_shows.json")
+    P, names, lam = load_app_params(ROOT / "models" / "clubrec_shows.json")
     hist = ds.ratings[ds.ratings["split"].isin(["train", "val"])]
     by_user = {u: (g["show_idx"].to_numpy(), g["rating"].to_numpy(dtype=np.float64)) for u, g in hist.groupby("user_idx")}
     rng = np.random.default_rng(386)
@@ -59,7 +59,7 @@ def main():
             "stars": [[round(float(stars[m, i]), 1) for m in range(len(users))] for i in picks],
         })
         print(f"club of {size}: {clubs[-1]['expected']}")
-    out = ROOT / "app" / "parity_fixture.json"
+    out = ROOT / "src" / "app" / "parity_fixture.json"
     out.write_text(json.dumps({"lambda": lam, "k": K, "clubs": clubs}))
     print(f"wrote {out}")
 

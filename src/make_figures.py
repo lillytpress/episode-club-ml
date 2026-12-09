@@ -1,4 +1,4 @@
-"""Render every figure in docs/figures/ from results/*.json (run after the experiments).
+"""Render every figure in docs/figures/ from docs/results/*.json (run after the experiments).
 
     python src/make_figures.py
 
@@ -15,7 +15,7 @@ import pandas as pd
 
 from data import ROOT
 
-RES, FIG = ROOT / "results", ROOT / "docs" / "figures"
+RES, FIG = ROOT / "docs" / "results", ROOT / "docs" / "figures"
 BLUE, ORANGE, AQUA, VIOLET = "#2a78d6", "#eb6834", "#1baf7a", "#6250d6"
 GRAY, INK, MUTED, GRID = "#b4b2aa", "#0b0b0b", "#52514e", "#e6e5e0"
 

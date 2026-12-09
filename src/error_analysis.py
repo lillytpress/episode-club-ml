@@ -95,7 +95,7 @@ def main():
                       "recommended": [names[s] for s in tops[i][:5]]})
     res["failure_cases"] = fails
     res["overall_hit@10"] = float(hits.mean())
-    (ROOT / "results" / "error_analysis.json").write_text(json.dumps(res, indent=2, default=float))
+    (ROOT / "docs" / "results" / "error_analysis.json").write_text(json.dumps(res, indent=2, default=float))
     print(json.dumps({k: res[k] for k in ("by_user_activity", "by_true_rating", "popularity_bias", "hit10_by_user_activity")}, indent=1, default=float))
 
 

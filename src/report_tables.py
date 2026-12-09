@@ -1,4 +1,4 @@
-"""Generate Markdown result tables from results/*.json into docs/results_tables.md (pasted into README).
+"""Generate Markdown result tables from docs/results/*.json into docs/results_tables.md (pasted into README).
 
     python src/report_tables.py
 
@@ -12,7 +12,7 @@ import pandas as pd
 
 from data import ROOT
 
-RES = ROOT / "results"
+RES = ROOT / "docs" / "results"
 
 
 def j(name):

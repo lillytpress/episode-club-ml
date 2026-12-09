@@ -3,7 +3,7 @@
     python src/run_experiments.py --stage all      # or: baselines | tune | final | ablation | select
     python src/run_experiments.py --stage tune --grid v1   # round 1 (v1 single-head) -> tuning_v1_single_head.json
 
-Writes results/*.json and models/clubrec.pt. Figures come from src/make_figures.py.
+Writes docs/results/*.json and models/clubrec.pt. Figures come from src/make_figures.py.
 Selection uses validation only; the test split is touched once per model for the final table.
 
 AI attribution: written with Claude Code (Claude Opus 5.5). See ATTRIBUTION.md.
@@ -23,10 +23,10 @@ from metrics import evaluate_ranking, rmse, mae
 from model import ClubRecConfig
 from train import make_score_fn, pick_device, predict_pairs, train_clubrec
 
-RESULTS = ROOT / "results"
+RESULTS = ROOT / "docs" / "results"
 MODELS = ROOT / "models"
 
-# Round 1 (v1 single-head model; results kept in results/tuning_v1_single_head.json). It revealed
+# Round 1 (v1 single-head model; results kept in docs/results/tuning_v1_single_head.json). It revealed
 # that BPR on the rating head destroys rating calibration and that weight decay does not stop
 # memorization, which motivated the two-head design and explicit L2 below.
 TUNING_GRID_V1 = {
@@ -104,7 +104,7 @@ def stage_baselines(ds):
 
 def stage_tune(ds, device, epochs, only=None, grid="v2"):
     """Runs each config not yet finished. With --only, runs just those (for parallel processes);
-    every run is saved to results/tuning_runs/<name>.json and merged into results/tuning.json.
+    every run is saved to docs/results/tuning_runs/<name>.json and merged into docs/results/tuning.json.
     grid="v1" runs round 1 (single-head, 25 epochs) into tuning_runs_v1/ -> tuning_v1_single_head.json."""
     if grid == "v1":
         configs, runs, out, epochs = TUNING_GRID_V1, RESULTS / "tuning_runs_v1", "tuning_v1_single_head.json", 25
