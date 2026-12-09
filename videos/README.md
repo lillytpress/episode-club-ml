@@ -7,10 +7,9 @@ This folder holds the two required videos. Both are linked from the top-level RE
 | `demo.mp4` | 3–5 min | non-specialist: what the project does and why it matters (no code) |
 | `technical_walkthrough.mp4` | 5–10 min | ML engineer / grader: how it works, where the ML is, what was hard |
 
-**File size:** GitHub rejects files over 100 MB. Export at 1080p (QuickTime: File → Export As → 1080p), or
-compress with `ffmpeg -i in.mov -vcodec libx264 -crf 28 -preset slow -acodec aac out.mp4`. Also upload each
-video somewhere it streams (YouTube unlisted, Google Drive, or Duke Box) and paste that link into the README
-next to the file link.
+**File size:** GitHub rejects files over 100 MB. `demo.mp4` was converted from the raw QuickTime recording
+with macOS's built-in `avconvert -p Preset1280x720` (720p H.264 + AAC, 94 MB). The raw `.mov` recordings are
+git-ignored.
 
 ## Outline: project demo (3–5 min, no code)
 1. **Hook (30 s):** "My friends and I run a TV club. Every few weeks: what do we watch next?" Why it's hard:

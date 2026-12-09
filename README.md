@@ -36,7 +36,7 @@ and repository layout: **[SETUP.md](SETUP.md)**. App code for the feature: [app/
 
 ## Video Links
 
-- **Project demo (3–5 min):** [videos/demo.mp4](videos/demo.mp4) · _TODO: add streaming link_
+- **Project demo (3:50):** [videos/demo.mp4](videos/demo.mp4)
 - **Technical walkthrough (5–10 min):** [videos/technical_walkthrough.mp4](videos/technical_walkthrough.mp4) · _TODO: add streaming link_
 
 ## Evaluation

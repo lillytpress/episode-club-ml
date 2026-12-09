@@ -8,3 +8,6 @@ __pycache__/
 # Raw Netflix Prize archive (697 MB) — download with the command in SETUP.md
 data/raw/
 .ruff_cache/
+
+# raw screen recordings (only the compressed .mp4 files are committed)
+*.mov
