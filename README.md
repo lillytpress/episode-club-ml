@@ -31,8 +31,15 @@ cd .. && jupyter lab notebooks/results_walkthrough.ipynb
 ```
 
 Try the deployed model at **https://episodeclub.vercel.app** (create an account and a club, add and rate a
-show, then open the club page: *From the vault: Classic TV picks*). Full reproduction, grader walkthrough,
-and repository layout: **[SETUP.md](SETUP.md)**. App code for the feature: [app/](app/).
+pre-2005 show such as *The Sopranos*, then open the club page: *From the vault: Classic TV picks*). Full
+reproduction, grader walkthrough, and repository layout: **[SETUP.md](SETUP.md)**. App code for the feature:
+[app/](app/).
+
+<p align="center"><img src="docs/figures/app_classic_picks.png" width="300"
+alt="Episode Club's Classic TV picks panel: five picks, each with both members' predicted stars"></p>
+<p align="center"><sub>The deployed feature for a two-member club in which one member has rated <i>The Sopranos</i>:
+ClubRec folds that rating in, so the two members' predicted stars differ (left avatar vs. right), and
+HBO dramas such as <i>Six Feet Under</i> and <i>Oz</i> rank in the club's top 5.</sub></p>
 
 ## Video Links
 
