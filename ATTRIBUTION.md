@@ -50,11 +50,11 @@ comparison, not a development tool).
 | Model (`model.py`, `train.py`) | Implemented ClubRec, training loop, early stopping | Diagnosed with the AI that v1's BPR-on-ratings broke calibration (round-1 curves) and chose the two-head fix; chose the regularization strategy |
 | Experiments | Wrote tuning, ablation, error analysis, group simulation, figures | Picked the hyperparameter grid, the ablations, and the group metrics (misery@10, all-satisfied) |
 | Model selection | Proposed the validation-only selection rule with an RMSE guard after the ablation showed the MLP branch overfits | Approved deploying the no-MLP variant |
-| Rigor checks | Wrote paired bootstrap tests (`significance.py`), the equal-history fold-in comparison (`fairness_check.py`), and a Python vs TypeScript parity check | — |
+| Rigor checks | Wrote paired bootstrap tests (`significance.py`), the equal-history fold-in comparison (`fairness_check.py`), and a Python vs TypeScript parity check | Required repeated audits of the whole repo against the course rubric before submission; the review they triggered found the group-scoring clamp bug, and I kept the corrected result even though it reversed the least-misery conclusion. Tested the deployed feature myself while signed in |
 | Claude evaluation | Wrote the cached, rate-limited client and the 3 prompt designs | Prompt #1 is the app's production prompt, which I wrote for Episode Club's watch-next feature in Nov 2026, before starting this repo; I chose to add the catalog and hybrid variants |
 | Web app feature | Ported fold-in to TypeScript; wrote route, component, tests | Decided on the "From the vault" feature and its UX; reviewed the code before deploying |
 | Docs | Drafted README, SETUP, data card, this file | Edited for accuracy; recorded the videos myself |
-| Debugging | Found the `brotlicffi` / `httpx2` incompatibility behind `APIConnectionError` | — |
+| Debugging | Found the `brotlicffi` / `httpx2` incompatibility behind `APIConnectionError`, and the hotspot packet-size (MTU) problem behind failed GitHub pushes | When pushes of the model weights kept failing, I switched between Wi-Fi and my phone hotspot to test whether the network was the cause and tried the MTU fix on the hotspot myself; the pushes went through back on Wi-Fi |
 
 Every source file that the AI helped write has an `AI attribution:` line in its header docstring/comment
 (Python modules, scripts, the notebook generator and notebook, and the Episode Club feature files and tests).
