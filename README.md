@@ -44,7 +44,7 @@ HBO dramas such as <i>Six Feet Under</i> and <i>Oz</i> rank in the club's top 5.
 ## Video Links
 
 - **Project demo (3:50):** [videos/demo.mp4](videos/demo.mp4)
-- **Technical walkthrough (5–10 min):** [videos/technical_walkthrough.mp4](videos/technical_walkthrough.mp4) · _TODO: add streaming link_
+- **Technical walkthrough (8:52):** [videos/technical_walkthrough.mp4](videos/technical_walkthrough.mp4)
 
 ## Evaluation
 
